@@ -211,7 +211,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
 
         {/* Main Content */}
-        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+        <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+          <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+          <footer className="border-t border-slate-200/80 px-4 py-4 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400 sm:px-6 lg:px-8">
+            Website được phát triển bởi <span className="font-semibold text-slate-700 dark:text-slate-200">Hoàng Đình Dũng – 11A1</span>.
+          </footer>
+        </div>
       </div>
     </div>
   );
