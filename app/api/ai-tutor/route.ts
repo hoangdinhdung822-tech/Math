@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { buildUserInstruction, MATH_TUTOR_SYSTEM_PROMPT } from "@/lib/ai/systemPrompt";
 import { checkRateLimit } from "@/lib/ai/rateLimit";
-import { buildLocalTutorReply } from "@/lib/ai/localFallback";
-import { callGemini } from "@/lib/ai/geminiClient";
+import { runOfflineTutor } from "@/lib/ai/tutorEngine";
 
 const RequestSchema = z.object({
   prompt: z.string().max(4000).default(""),
@@ -15,7 +13,7 @@ const RequestSchema = z.object({
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  const rl = checkRateLimit(`tutor:${ip}`, 20, 60_000);
+  const rl = checkRateLimit(`tutor:${ip}`, 40, 60_000);
   if (!rl.allowed) {
     return NextResponse.json(
       { error: `Bạn gửi yêu cầu quá nhanh. Vui lòng thử lại sau ${rl.retryAfterSec} giây.` },
@@ -32,64 +30,35 @@ export async function POST(req: NextRequest) {
 
   const parsed = RequestSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Dữ liệu đầu vào không hợp lệ.", details: parsed.error.flatten() }, { status: 400 });
+    return NextResponse.json(
+      { error: "Dữ liệu đầu vào không hợp lệ.", details: parsed.error.flatten() },
+      { status: 400 }
+    );
   }
 
-  const { prompt, hintLevel, action, imageBase64, imageMimeType } = parsed.data;
+  const { prompt, hintLevel, action, imageBase64 } = parsed.data;
   if (!prompt.trim() && !imageBase64) {
-    return NextResponse.json({ error: "Vui lòng nhập câu hỏi hoặc tải ảnh đề bài." }, { status: 400 });
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
-
-  if (!apiKey) {
-    const reply = buildLocalTutorReply(prompt, hintLevel, action, Boolean(imageBase64));
-    return NextResponse.json({ reply, mode: "local" });
+    return NextResponse.json({ error: "Vui lòng nhập câu hỏi hoặc đề bài Toán 12." }, { status: 400 });
   }
 
   try {
-    const userText = buildUserInstruction(
-      action,
+    const result = await runOfflineTutor({
+      prompt,
       hintLevel,
-      prompt.trim() || "Hãy đọc đề bài trong hình ảnh đính kèm và hỗ trợ theo đúng cấp độ gợi ý đã chọn."
-    );
-
-    const parts: Record<string, unknown>[] = [{ text: userText }];
-    if (imageBase64 && imageMimeType) {
-      parts.push({
-        inlineData: {
-          mimeType: imageMimeType,
-          data: imageBase64,
-        },
-      });
-    }
-
-    const result = await callGemini({
-      apiKey,
-      model,
-      systemPrompt: MATH_TUTOR_SYSTEM_PROMPT,
-      parts,
-      temperature: 0.25,
-      maxOutputTokens: 2048,
+      action,
+      hasImage: Boolean(imageBase64),
     });
 
-    if (!result.ok) {
-      const msg =
-        result.status === 429
-          ? "Máy chủ AI đang quá tải hoặc hết hạn mức miễn phí tạm thời. Vui lòng thử lại sau ít phút."
-          : result.status === 401 || result.status === 403
-            ? "GEMINI_API_KEY không hợp lệ hoặc đã hết hạn. Vui lòng kiểm tra lại trong file .env.local."
-            : "Không thể kết nối máy chủ AI lúc này. Vui lòng kiểm tra GEMINI_API_KEY hoặc thử lại sau.";
-      return NextResponse.json({ error: msg }, { status: 502 });
-    }
-
-    const reply =
-      result.text || "AI chưa trả về nội dung. Vui lòng diễn đạt lại câu hỏi rõ ràng hơn.";
-
-    return NextResponse.json({ reply, mode: "gemini" });
+    return NextResponse.json({
+      reply: result.reply,
+      mode: result.mode,
+      sourceLabel: result.sourceLabel,
+    });
   } catch (err) {
-    console.error("AI Tutor route exception:", err);
-    return NextResponse.json({ error: "Đã xảy ra lỗi kết nối khi gọi AI Gia sư." }, { status: 500 });
+    console.error("Offline Tutor error:", err);
+    return NextResponse.json(
+      { error: "Đã xảy ra lỗi khi xử lý bài toán cục bộ. Vui lòng thử diễn đạt lại đề bài." },
+      { status: 500 }
+    );
   }
 }

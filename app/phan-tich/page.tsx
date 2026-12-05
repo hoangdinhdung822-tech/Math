@@ -12,7 +12,7 @@ export default function AnalyticsPage() {
   const { data } = useStore();
   const analytics = useMemo(() => computeAnalytics(data.attempts), [data.attempts]);
   const [aiReport, setAiReport] = useState<string | null>(null);
-  const [aiMode, setAiMode] = useState<"gemini" | "local" | null>(null);
+  const [aiMode, setAiMode] = useState<"local" | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -102,7 +102,7 @@ export default function AnalyticsPage() {
           <div className="mb-2 flex items-center justify-between">
             <span className="text-sm font-bold text-tech-600 dark:text-tech-400">Báo cáo cố vấn học tập AI</span>
             <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] dark:bg-navy-800">
-              {aiMode === "gemini" ? "Gemini AI" : "Phân tích cục bộ"}
+              {aiMode === "local" ? "Phân tích cục bộ (Offline)" : "Phân tích cục bộ"}
             </span>
           </div>
           <MathText text={aiReport} className="text-sm" />

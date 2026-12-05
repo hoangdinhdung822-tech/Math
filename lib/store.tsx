@@ -30,7 +30,7 @@ export interface AIChatMessage {
   text: string;
   imagePreview?: string;
   hintLevel?: 1 | 2 | 3 | 4;
-  mode?: "gemini" | "local";
+  mode?: "solver" | "knowledge" | "local" | "webllm" | "gemini";
   ts: number;
 }
 

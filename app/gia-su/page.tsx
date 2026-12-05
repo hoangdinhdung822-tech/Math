@@ -225,7 +225,13 @@ function TutorContent() {
                       <Bot className="h-3.5 w-3.5" />
                       <span>MATHVERSE AI</span>
                       <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] text-slate-500 dark:bg-navy-800 dark:text-slate-300">
-                        {m.mode === "gemini" ? "Gemini AI trực tuyến" : "Trợ lý cục bộ"}
+                        {m.mode === "solver"
+                          ? "Bộ máy giải Toán (Math.js + Nerdamer)"
+                          : m.mode === "knowledge"
+                            ? "Ngân hàng kiến thức Toán 12"
+                            : m.mode === "webllm"
+                              ? "AI cục bộ (WebLLM)"
+                              : "Trợ lý Toán 12 ngoại tuyến"}
                       </span>
                     </div>
                   )}
@@ -290,7 +296,9 @@ function TutorContent() {
         {imagePreview && (
           <div className="mt-3 flex items-center gap-3 rounded-xl border border-electric/30 bg-electric/5 p-2">
             <img src={imagePreview} alt="Xem trước" className="h-14 w-14 rounded-lg object-cover" />
-            <div className="flex-1 text-xs">Đã đính kèm ảnh đề bài (hỗ trợ nhận diện ảnh qua Gemini Vision).</div>
+            <div className="flex-1 text-xs">
+              Đã đính kèm ảnh đề bài. Hãy nhập thêm nội dung/biểu thức vào ô bên dưới để bộ máy giải Toán ngoại tuyến tính toán chính xác.
+            </div>
             <button
               type="button"
               onClick={() => {

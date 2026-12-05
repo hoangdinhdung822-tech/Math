@@ -1,0 +1,342 @@
+[
+  {
+    "id": "KB-A01",
+    "chapter": "ks-ham",
+    "topic": "Tính đơn điệu của hàm số",
+    "problemType": "Xét khoảng đồng biến, nghịch biến",
+    "title": "Cách xét tính đơn điệu của hàm số bằng đạo hàm",
+    "keywords": ["đơn điệu", "đồng biến", "nghịch biến", "xét dấu đạo hàm", "bảng biến thiên", "don dieu", "dong bien", "nghich bien"],
+    "formulas": [
+      "f'(x) > 0 \\ \\forall x \\in K \\Rightarrow f \\text{ đồng biến trên } K",
+      "f'(x) < 0 \\ \\forall x \\in K \\Rightarrow f \\text{ nghịch biến trên } K"
+    ],
+    "steps": [
+      "Tìm tập xác định $D$ của hàm số.",
+      "Tính đạo hàm $f'(x)$ và tìm các điểm tại đó $f'(x)=0$ hoặc $f'(x)$ không xác định.",
+      "Lập bảng xét dấu $f'(x)$ (bảng biến thiên) trên từng khoảng thuộc $D$.",
+      "Kết luận các khoảng đồng biến (nơi $f'(x)>0$) và nghịch biến (nơi $f'(x)<0$)."
+    ],
+    "example": {
+      "problem": "Tìm các khoảng đồng biến, nghịch biến của $y = x^3 - 3x + 1$.",
+      "solution": "TXĐ: $D = \\mathbb{R}$. $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. $y' > 0$ trên $(-\\infty;-1)$ và $(1;+\\infty)$; $y' < 0$ trên $(-1;1)$.",
+      "answer": "Đồng biến trên $(-\\infty;-1)$ và $(1;+\\infty)$; nghịch biến trên $(-1;1)$."
+    },
+    "commonError": "Không được dùng dấu hợp $\\cup$ giữa các khoảng đơn điệu; phải viết tách bằng chữ 'và' hoặc dấu phẩy.",
+    "alternativeMethod": "Với bài trắc nghiệm, có thể thử một giá trị $x_0$ thuộc khoảng đáp án vào $y'(x_0)$ để loại nhanh phương án sai."
+  },
+  {
+    "id": "KB-A02",
+    "chapter": "ks-ham",
+    "topic": "Cực trị của hàm số",
+    "problemType": "Tìm điểm cực đại, cực tiểu và giá trị cực trị",
+    "title": "Quy tắc tìm cực trị của hàm số",
+    "keywords": ["cực trị", "cực đại", "cực tiểu", "điểm cực trị", "giá trị cực trị", "cuc tri", "cuc dai", "cuc tieu"],
+    "formulas": [
+      "f'(x_0)=0 \\text{ và } f' \\text{ đổi dấu } (+ \\to -) \\Rightarrow x_0 \\text{ là điểm cực đại}",
+      "f'(x_0)=0 \\text{ và } f' \\text{ đổi dấu } (- \\to +) \\Rightarrow x_0 \\text{ là điểm cực tiểu}",
+      "f'(x_0)=0,\\ f''(x_0)<0 \\Rightarrow \\text{cực đại};\\quad f''(x_0)>0 \\Rightarrow \\text{cực tiểu}"
+    ],
+    "steps": [
+      "Tìm tập xác định $D$ và tính đạo hàm $f'(x)$.",
+      "Giải phương trình $f'(x)=0$ để tìm các điểm dừng $x_i$.",
+      "Xét dấu $f'(x)$ qua từng $x_i$ (hoặc tính $f''(x_i)$ theo quy tắc II).",
+      "Phân biệt rõ: điểm cực trị là $x_0$, giá trị cực trị là $y(x_0)$, điểm cực trị của đồ thị là $(x_0; y(x_0))$."
+    ],
+    "example": {
+      "problem": "Tìm cực trị của $y = x^3 - 3x^2 + 2$.",
+      "solution": "$y' = 3x^2 - 6x = 0 \\Leftrightarrow x=0$ hoặc $x=2$. $y''=6x-6$. $y''(0)=-6<0$ (cực đại, $y_{CĐ}=2$); $y''(2)=6>0$ (cực tiểu, $y_{CT}=-2$).",
+      "answer": "Cực đại $y_{CĐ}=2$ tại $x=0$; cực tiểu $y_{CT}=-2$ tại $x=2$."
+    },
+    "commonError": "Nhầm điểm cực trị $x_0$ với giá trị cực trị $y(x_0)$, hoặc cho rằng nghiệm bội chẵn của $f'(x)=0$ là cực trị.",
+    "alternativeMethod": "Dùng đạo hàm cấp hai $f''(x_0)$ rất nhanh cho hàm đa thức và lượng giác."
+  },
+  {
+    "id": "KB-A03",
+    "chapter": "ks-ham",
+    "topic": "Giá trị lớn nhất và giá trị nhỏ nhất",
+    "problemType": "Tìm GTLN, GTNN trên đoạn [a;b]",
+    "title": "Phương pháp tìm GTLN – GTNN của hàm số trên đoạn",
+    "keywords": ["gtln", "gtnn", "giá trị lớn nhất", "giá trị nhỏ nhất", "max", "min", "trên đoạn", "gia tri lon nhat", "gia tri nho nhat"],
+    "formulas": [
+      "M = \\max_{[a;b]} f(x) = \\max\\{f(a),\\ f(b),\\ f(x_1),\\dots,f(x_k)\\}",
+      "m = \\min_{[a;b]} f(x) = \\min\\{f(a),\\ f(b),\\ f(x_1),\\dots,f(x_k)\\}"
+    ],
+    "steps": [
+      "Kiểm tra hàm số liên tục trên đoạn $[a;b]$.",
+      "Tính đạo hàm $f'(x)$ và tìm các nghiệm $x_i \\in (a;b)$ của $f'(x)=0$ (loại nghiệm ngoài đoạn).",
+      "Tính giá trị $f(a)$, $f(b)$ và $f(x_i)$.",
+      "So sánh các giá trị vừa tính để kết luận GTLN $M$ và GTNN $m$."
+    ],
+    "example": {
+      "problem": "Tìm GTLN, GTNN của $y = x^3 - 3x + 1$ trên $[0;2]$.",
+      "solution": "$y' = 3x^2-3=0 \\Rightarrow x=1 \\in (0;2)$ (loại $x=-1$). Tính $y(0)=1$, $y(1)=-1$, $y(2)=3$.",
+      "answer": "$\\max_{[0;2]} y = 3$ tại $x=2$; $\\min_{[0;2]} y = -1$ tại $x=1$."
+    },
+    "commonError": "Quên tính giá trị tại hai đầu mút $a, b$ hoặc nhận cả nghiệm nằm ngoài đoạn $[a;b]$.",
+    "alternativeMethod": "Với hàm phân thức bậc nhất trên bậc nhất $y=\\frac{ax+b}{cx+d}$ liên tục trên $[a;b]$, hàm luôn đơn điệu nên GTLN, GTNN luôn đạt tại hai đầu mút $a$ và $b$."
+  },
+  {
+    "id": "KB-A04",
+    "chapter": "ks-ham",
+    "topic": "Đường tiệm cận của đồ thị hàm số",
+    "problemType": "Tìm tiệm cận đứng, ngang, xiên",
+    "title": "Cách tìm tiệm cận đứng, tiệm cận ngang và tiệm cận xiên",
+    "keywords": ["tiệm cận", "tiệm cận đứng", "tiệm cận ngang", "tiệm cận xiên", "tcd", "tcn", "tcx", "tiem can"],
+    "formulas": [
+      "\\text{TCN } y=y_0 \\Leftrightarrow \\lim_{x\\to+\\infty}f(x)=y_0 \\text{ hoặc } \\lim_{x\\to-\\infty}f(x)=y_0",
+      "\\text{TCĐ } x=x_0 \\Leftrightarrow \\lim_{x\\to x_0^{\\pm}}f(x)=\\pm\\infty",
+      "\\text{TCX } y=ax+b \\ (a\\neq 0):\\ a=\\lim_{x\\to\\pm\\infty}\\frac{f(x)}{x},\\ b=\\lim_{x\\to\\pm\\infty}(f(x)-ax)"
+    ],
+    "steps": [
+      "Tìm tập xác định và rút gọn tối đa phân thức (nếu có nhân tử chung ở tử và mẫu).",
+      "Tiệm cận ngang: tính giới hạn của $f(x)$ khi $x \\to +\\infty$ và $x \\to -\\infty$.",
+      "Tiệm cận đứng: xét các nghiệm của mẫu số sau khi rút gọn; kiểm tra giới hạn một phía bằng $\\pm\\infty$.",
+      "Tiệm cận xiên (hàm bậc 2/bậc 1): chia đa thức viết dạng $y = ax + b + \\frac{r}{cx+d}$, suy ra TCX là $y = ax + b$."
+    ],
+    "example": {
+      "problem": "Tìm tiệm cận xiên của $y = \\frac{x^2+2x+3}{x-1}$.",
+      "solution": "Chia đa thức: $y = x + 3 + \\frac{6}{x-1}$. Khi $x\\to\\pm\\infty$, $\\frac{6}{x-1}\\to 0$.",
+      "answer": "Tiệm cận xiên: $y = x + 3$; tiệm cận đứng: $x = 1$."
+    },
+    "commonError": "Đếm nhầm nghiệm của mẫu là TCĐ khi chưa rút gọn nhân tử chung với tử số."
+  },
+  {
+    "id": "KB-B01",
+    "chapter": "oxyz-vecto",
+    "topic": "Tọa độ điểm và vectơ trong Oxyz",
+    "problemType": "Phép toán vectơ, trung điểm, trọng tâm, hình chiếu",
+    "title": "Công thức tọa độ điểm, vectơ và tích vô hướng trong Oxyz",
+    "keywords": ["vectơ", "tọa độ", "trung điểm", "trọng tâm", "độ dài", "tích vô hướng", "góc giữa hai vectơ", "hình chiếu", "oxyz", "vecto", "toa do"],
+    "formulas": [
+      "\\overrightarrow{AB}=(x_B-x_A;\\ y_B-y_A;\\ z_B-z_A)",
+      "\\vec a\\cdot\\vec b = x_1x_2+y_1y_2+z_1z_2 = |\\vec a||\\vec b|\\cos(\\vec a,\\vec b)",
+      "\\vec a \\perp \\vec b \\Leftrightarrow x_1x_2+y_1y_2+z_1z_2 = 0"
+    ],
+    "steps": [
+      "Xác định tọa độ các điểm hoặc vectơ theo công thức $\\overrightarrow{AB} = B - A$.",
+      "Tính tổng, hiệu, nhân với số theo từng tọa độ $x, y, z$.",
+      "Áp dụng công thức độ dài $|\\vec a|=\\sqrt{x^2+y^2+z^2}$ hoặc tích vô hướng để tính góc/kiểm tra vuông góc."
+    ],
+    "example": {
+      "problem": "Cho $\\vec a=(1;1;0)$ và $\\vec b=(0;1;1)$. Tính góc giữa $\\vec a$ và $\\vec b$.",
+      "solution": "$\\vec a\\cdot\\vec b = 1$, $|\\vec a|=\\sqrt2$, $|\\vec b|=\\sqrt2 \\Rightarrow \\cos\\varphi = \\frac{1}{2} \\Rightarrow \\varphi = 60^\\circ$.",
+      "answer": "$60^\\circ$."
+    },
+    "commonError": "Nhầm thứ tự $A-B$ thay vì $B-A$ khi tính $\\overrightarrow{AB}$, hoặc quên dấu căn khi tính độ dài."
+  },
+  {
+    "id": "KB-B02",
+    "chapter": "oxyz-vecto",
+    "topic": "Tích có hướng và ứng dụng",
+    "problemType": "Tính tích có hướng, diện tích tam giác, thể tích tứ diện",
+    "title": "Công thức tích có hướng của hai vectơ trong không gian",
+    "keywords": ["tích có hướng", "diện tích tam giác", "thể tích tứ diện", "đồng phẳng", "tich co huong"],
+    "formulas": [
+      "[\\vec a,\\vec b] = (a_2b_3-a_3b_2;\\ a_3b_1-a_1b_3;\\ a_1b_2-a_2b_1)",
+      "S_{\\triangle ABC} = \\frac{1}{2}|[\\overrightarrow{AB},\\overrightarrow{AC}]|",
+      "V_{ABCD} = \\frac{1}{6}|[\\overrightarrow{AB},\\overrightarrow{AC}]\\cdot\\overrightarrow{AD}|"
+    ],
+    "steps": [
+      "Viết hai hàng tọa độ của $\\vec a$ và $\\vec b$.",
+      "Tính 3 định thức cấp 2 theo quy tắc che cột 1, cột 2 (đổi dấu), cột 3.",
+      "Kiểm tra nhanh: $[\\vec a,\\vec b]$ phải vuông góc với cả $\\vec a$ và $\\vec b$ (tích vô hướng bằng 0)."
+    ],
+    "example": {
+      "problem": "Tính $[\\vec a,\\vec b]$ với $\\vec a=(1;2;0)$, $\\vec b=(0;1;2)$.",
+      "solution": "$(2\\cdot2-0\\cdot1;\\ 0\\cdot0-1\\cdot2;\\ 1\\cdot1-2\\cdot0)=(4;-2;1)$. Thử lại: $4\\cdot1-2\\cdot2+0=0$ và $0-2+2=0$.",
+      "answer": "$(4;-2;1)$."
+    },
+    "commonError": "Quên đổi dấu ở thành phần thứ hai (tọa độ $y$)."
+  },
+  {
+    "id": "KB-C01",
+    "chapter": "so-dac-trung",
+    "topic": "Khoảng biến thiên và khoảng tứ phân vị",
+    "problemType": "Tính R, Q1, Q2 (trung vị), Q3, Delta Q của mẫu ghép nhóm",
+    "title": "Cách tính tứ phân vị và khoảng tứ phân vị mẫu ghép nhóm",
+    "keywords": ["ghép nhóm", "tứ phân vị", "khoảng tứ phân vị", "trung vị", "khoảng biến thiên", "q1", "q3", "delta q", "tu phan vi", "trung vi"],
+    "formulas": [
+      "R = u_{k+1} - u_1",
+      "Q_1 = u_m + \\frac{\\frac{n}{4} - C_{m-1}}{n_m}(u_{m+1}-u_m)",
+      "Q_3 = u_p + \\frac{\\frac{3n}{4} - C_{p-1}}{n_p}(u_{p+1}-u_p),\\quad \\Delta_Q = Q_3 - Q_1"
+    ],
+    "steps": [
+      "Tính tổng cỡ mẫu $n$ và cột tần số tích lũy $C_i$.",
+      "Xác định nhóm chứa $Q_1$ (nhóm đầu tiên có $C_m \\ge n/4$) và nhóm chứa $Q_3$ ($C_p \\ge 3n/4$).",
+      "Thay vào công thức nội suy tuyến tính để tìm $Q_1, Q_3$ và tính $\\Delta_Q = Q_3 - Q_1$."
+    ],
+    "example": {
+      "problem": "Mẫu $[0;10):5;\\ [10;20):10;\\ [20;30):15;\\ [30;40):10$. Tính $Q_1, Q_3, \\Delta_Q$.",
+      "solution": "$n=40$, $n/4=10 \\Rightarrow Q_1=10+\\frac{10-5}{10}\\cdot10=15$. $3n/4=30 \\Rightarrow Q_3=20+\\frac{30-15}{15}\\cdot10=30$.",
+      "answer": "$Q_1=15$, $Q_3=30$, $\\Delta_Q=15$."
+    },
+    "commonError": "Dùng sai tần số tích lũy $C_{m-1}$ (lấy của nhóm hiện tại thay vì nhóm liền trước)."
+  },
+  {
+    "id": "KB-C02",
+    "chapter": "so-dac-trung",
+    "topic": "Phương sai và độ lệch chuẩn mẫu ghép nhóm",
+    "problemType": "Tính số trung bình, phương sai, độ lệch chuẩn",
+    "title": "Cách tính số trung bình, phương sai và độ lệch chuẩn mẫu ghép nhóm",
+    "keywords": ["phương sai", "độ lệch chuẩn", "số trung bình", "mẫu ghép nhóm", "giá trị đại diện", "phuong sai", "do lech chuan"],
+    "formulas": [
+      "c_i = \\frac{u_i+u_{i+1}}{2},\\quad \\bar x = \\frac{1}{n}\\sum n_i c_i",
+      "s^2 = \\frac{1}{n}\\sum n_i c_i^2 - \\bar x^2,\\quad s = \\sqrt{s^2}"
+    ],
+    "steps": [
+      "Tính giá trị đại diện $c_i$ (trung điểm) của từng nhóm $[u_i; u_{i+1})$.",
+      "Tính số trung bình $\\bar x = \\frac{1}{n}\\sum n_i c_i$.",
+      "Tính phương sai $s^2 = \\frac{1}{n}\\sum n_i c_i^2 - \\bar x^2$ và độ lệch chuẩn $s = \\sqrt{s^2}$."
+    ],
+    "example": {
+      "problem": "Mẫu $[0;2):2;\\ [2;4):6;\\ [4;6):2$. Tính $\\bar x$ và $s^2$.",
+      "solution": "Đại diện $1;3;5$. $\\bar x = \\frac{2+18+10}{10}=3$. $s^2=\\frac{2\\cdot1+6\\cdot9+2\\cdot25}{10}-9=10{,}6-9=1{,}6$.",
+      "answer": "$\\bar x=3$, $s^2=1{,}6$, $s\\approx 1{,}26$."
+    },
+    "commonError": "Quên trừ $\\bar x^2$ trong công thức rút gọn hoặc dùng đầu mút thay vì giá trị đại diện."
+  },
+  {
+    "id": "KB-D01",
+    "chapter": "nguyen-ham-tp",
+    "topic": "Nguyên hàm cơ bản và phương pháp tính",
+    "problemType": "Tìm nguyên hàm của hàm số",
+    "title": "Bảng nguyên hàm cơ bản và phương pháp đổi biến, từng phần",
+    "keywords": ["nguyên hàm", "từng phần", "đổi biến", "nguyen ham", "tung phan", "doi bien"],
+    "formulas": [
+      "\\int x^\\alpha dx = \\frac{x^{\\alpha+1}}{\\alpha+1}+C \\ (\\alpha\\neq -1),\\quad \\int \\frac{1}{x}dx = \\ln|x|+C",
+      "\\int e^{ax}dx = \\frac{1}{a}e^{ax}+C,\\quad \\int \\sin x\\,dx = -\\cos x+C,\\quad \\int \\cos x\\,dx = \\sin x+C",
+      "\\int u\\,dv = uv - \\int v\\,du"
+    ],
+    "steps": [
+      "Biến đổi hàm dưới dấu tích phân về tổng/hiệu các hàm sơ cấp cơ bản.",
+      "Nếu có hàm hợp $f(u(x))u'(x)$, đặt $u=u(x)$; nếu là tích đa thức với $e^x, \\sin x, \\cos x, \\ln x$, dùng nguyên hàm từng phần.",
+      "Luôn cộng hằng số $+C$ và kiểm tra lại bằng cách lấy đạo hàm kết quả."
+    ],
+    "example": {
+      "problem": "Tìm nguyên hàm của $f(x)=xe^x$.",
+      "solution": "Đặt $u=x, dv=e^xdx \\Rightarrow du=dx, v=e^x$. $\\int xe^xdx = xe^x - \\int e^xdx = (x-1)e^x + C$.",
+      "answer": "$(x-1)e^x + C$."
+    },
+    "commonError": "Nhầm dấu giữa nguyên hàm của $\\sin x$ (ra $-\\cos x$) và $\\cos x$ (ra $+\\sin x$); quên $+C$."
+  },
+  {
+    "id": "KB-D02",
+    "chapter": "nguyen-ham-tp",
+    "topic": "Tích phân và ứng dụng hình học",
+    "problemType": "Tính tích phân xác định, diện tích hình phẳng, thể tích khối tròn xoay",
+    "title": "Công thức Newton–Leibniz, diện tích hình phẳng và thể tích tròn xoay",
+    "keywords": ["tích phân", "diện tích hình phẳng", "thể tích", "tròn xoay", "quãng đường", "thiết diện", "tich phan", "dien tich", "the tich"],
+    "formulas": [
+      "\\int_a^b f(x)\\,dx = F(b) - F(a)",
+      "S = \\int_a^b |f(x)-g(x)|\\,dx",
+      "V_{Ox} = \\pi \\int_a^b [f(x)]^2\\,dx,\\quad V_{\\text{vật thể}} = \\int_a^b S(x)\\,dx"
+    ],
+    "steps": [
+      "Tìm cận tích phân $a, b$ (giải phương trình hoành độ giao điểm nếu đề chưa cho cận).",
+      "Với diện tích hình phẳng, xét dấu $f(x)-g(x)$ trên $[a;b]$ để phá trị tuyệt đối.",
+      "Với thể tích tròn xoay quanh $Ox$, bình phương $f(x)$ rồi nhân thêm $\\pi$."
+    ],
+    "example": {
+      "problem": "Tính diện tích hình phẳng giới hạn bởi $y=x^2$ và $y=x$.",
+      "solution": "Giao điểm $x=0, x=1$. Trên $[0;1]$, $x \\ge x^2$. $S=\\int_0^1(x-x^2)dx=\\left[\\frac{x^2}{2}-\\frac{x^3}{3}\\right]_0^1=\\frac16$.",
+      "answer": "$S = \\frac{1}{6}$."
+    },
+    "commonError": "Quên nhân $\\pi$ hoặc quên bình phương $f(x)$ khi tính thể tích khối tròn xoay."
+  },
+  {
+    "id": "KB-E01",
+    "chapter": "oxyz-pt",
+    "topic": "Phương trình mặt phẳng và khoảng cách",
+    "problemType": "Viết phương trình mặt phẳng, tính khoảng cách, góc giữa 2 mặt phẳng",
+    "title": "Phương trình mặt phẳng và công thức khoảng cách trong Oxyz",
+    "keywords": ["mặt phẳng", "pháp tuyến", "vtpt", "khoảng cách", "đoạn chắn", "trung trực", "mat phang", "phap tuyen", "khoang cach"],
+    "formulas": [
+      "A(x-x_0)+B(y-y_0)+C(z-z_0)=0",
+      "d(M,(P)) = \\frac{|Ax_M+By_M+Cz_M+D|}{\\sqrt{A^2+B^2+C^2}}",
+      "\\cos((P),(Q)) = \\frac{|\\vec n_P\\cdot\\vec n_Q|}{|\\vec n_P||\\vec n_Q|}"
+    ],
+    "steps": [
+      "Tìm một điểm đi qua $M_0(x_0;y_0;z_0)$ và một vectơ pháp tuyến $\\vec n=(A;B;C)$.",
+      "Nếu mặt phẳng chứa hai vectơ chỉ phương $\\vec u, \\vec v$ không cùng phương thì lấy $\\vec n = [\\vec u, \\vec v]$.",
+      "Rút gọn phương trình và thử lại tọa độ điểm đi qua."
+    ],
+    "example": {
+      "problem": "Viết phương trình mặt phẳng qua $A(1;2;3)$ có VTPT $\\vec n=(1;-2;1)$.",
+      "solution": "$1(x-1)-2(y-2)+1(z-3)=0 \\Leftrightarrow x-2y+z=0$.",
+      "answer": "$x - 2y + z = 0$."
+    },
+    "commonError": "Quên trị tuyệt đối ở tử số hoặc quên dấu căn ở mẫu số trong công thức khoảng cách."
+  },
+  {
+    "id": "KB-E02",
+    "chapter": "oxyz-pt",
+    "topic": "Phương trình đường thẳng và mặt cầu",
+    "problemType": "Viết phương trình đường thẳng, mặt cầu, vị trí tương đối",
+    "title": "Phương trình đường thẳng và mặt cầu trong không gian Oxyz",
+    "keywords": ["đường thẳng", "chỉ phương", "vtcp", "mặt cầu", "bán kính", "tâm mặt cầu", "tiếp xúc", "giao điểm", "duong thang", "mat cau"],
+    "formulas": [
+      "d: \\begin{cases}x=x_0+at\\\\y=y_0+bt\\\\z=z_0+ct\\end{cases},\\quad \\frac{x-x_0}{a}=\\frac{y-y_0}{b}=\\frac{z-z_0}{c}",
+      "(S):(x-a)^2+(y-b)^2+(z-c)^2=R^2,\\quad R=\\sqrt{a^2+b^2+c^2-d}",
+      "\\sin(d,(P)) = \\frac{|\\vec u_d\\cdot\\vec n_P|}{|\\vec u_d||\\vec n_P|}"
+    ],
+    "steps": [
+      "Với đường thẳng: xác định điểm đi qua $M_0$ và vectơ chỉ phương $\\vec u=(a;b;c)$.",
+      "Với mặt cầu: xác định tâm $I(a;b;c)$ và bán kính $R$ (nếu tiếp xúc $(P)$ thì $R=d(I,(P))$).",
+      "Nếu $(P)$ cắt $(S)$ theo đường tròn bán kính $r$: dùng hệ thức Pitago $r = \\sqrt{R^2 - d^2}$."
+    ],
+    "example": {
+      "problem": "Tìm tâm và bán kính mặt cầu $x^2+y^2+z^2-2x+4y-6z+5=0$.",
+      "solution": "Chia hệ số của $x,y,z$ cho $-2$: $I(1;-2;3)$, $d=5$. $R=\\sqrt{1+4+9-5}=3$.",
+      "answer": "Tâm $I(1;-2;3)$, bán kính $R=3$."
+    },
+    "commonError": "Nhầm $\\cos$ với $\\sin$ khi tính góc giữa đường thẳng và mặt phẳng, hoặc quên trừ $d$ khi tính $R$."
+  },
+  {
+    "id": "KB-F01",
+    "chapter": "xs-dk",
+    "topic": "Xác suất có điều kiện và công thức nhân",
+    "problemType": "Tính P(A|B), P(AB), biến cố độc lập",
+    "title": "Công thức xác suất có điều kiện và quy tắc nhân xác suất",
+    "keywords": ["xác suất có điều kiện", "xác suất", "p(a|b)", "biến cố độc lập", "không hoàn lại", "xac suat", "dieu kien"],
+    "formulas": [
+      "P(A|B) = \\frac{P(AB)}{P(B)} \\ (P(B)>0)",
+      "P(AB) = P(B)\\cdot P(A|B) = P(A)\\cdot P(B|A)",
+      "A, B \\text{ độc lập} \\Leftrightarrow P(AB)=P(A)P(B) \\Leftrightarrow P(A|B)=P(A)"
+    ],
+    "steps": [
+      "Đọc kỹ cụm từ 'biết rằng...' hoặc 'với điều kiện...' để xác định đúng biến cố điều kiện $B$.",
+      "Xác định $P(B)$ và $P(AB)$ (hoặc thu hẹp trực tiếp không gian mẫu về $B$).",
+      "Tính $P(A|B)=\\frac{P(AB)}{P(B)}$ và kiểm tra kết quả phải nằm trong đoạn $[0;1]$."
+    ],
+    "example": {
+      "problem": "Cho $P(A)=0{,}5$, $P(B)=0{,}4$, $P(AB)=0{,}2$. Tính $P(A|B)$.",
+      "solution": "$P(A|B) = \\frac{P(AB)}{P(B)} = \\frac{0{,}2}{0{,}4} = 0{,}5$.",
+      "answer": "$0{,}5$."
+    },
+    "commonError": "Nhầm $P(A|B)$ với $P(B|A)$ (chia nhầm cho $P(A)$ thay vì $P(B)$)."
+  },
+  {
+    "id": "KB-F02",
+    "chapter": "xs-dk",
+    "topic": "Công thức xác suất toàn phần và công thức Bayes",
+    "problemType": "Sơ đồ cây, xác suất toàn phần, xác suất hậu nghiệm Bayes",
+    "title": "Công thức xác suất toàn phần và công thức Bayes",
+    "keywords": ["bayes", "toàn phần", "xác suất toàn phần", "sơ đồ cây", "tỉ lệ lỗi", "dương tính", "toan phan", "so do cay"],
+    "formulas": [
+      "P(A) = P(B)P(A|B) + P(\\overline{B})P(A|\\overline{B})",
+      "P(B|A) = \\frac{P(B)P(A|B)}{P(A)}"
+    ],
+    "steps": [
+      "Gọi hệ đầy đủ các biến cố (ví dụ $B$ và $\\overline{B}$, hoặc máy $A, B$) và biến cố kết quả $L$.",
+      "Vẽ sơ đồ cây: nhân xác suất dọc theo từng nhánh để tìm $P(BL)$ và $P(\\overline{B}L)$.",
+      "Cộng các nhánh dẫn đến $L$ để có xác suất toàn phần $P(L)$.",
+      "Áp dụng công thức Bayes $P(B|L) = \\frac{P(BL)}{P(L)}$ để tính xác suất nguyên nhân."
+    ],
+    "example": {
+      "problem": "Máy A làm 60% sản phẩm (lỗi 2%), máy B làm 40% (lỗi 5%). Biết sản phẩm lỗi, tính xác suất do máy A làm.",
+      "solution": "$P(L)=0{,}6\\cdot0{,}02+0{,}4\\cdot0{,}05=0{,}032$. $P(A|L)=\\frac{0{,}012}{0{,}032}=0{,}375$.",
+      "answer": "$0{,}375$ (hay $37{,}5\\%$)."
+    },
+    "commonError": "Quên tính mẫu số bằng công thức xác suất toàn phần, hoặc nhầm $P(A|L)$ với $P(L|A)$."
+  }
+]
