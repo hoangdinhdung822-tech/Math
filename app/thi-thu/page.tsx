@@ -1,26 +1,58 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { AlertCircle, CheckCircle2, ClipboardCheck, Clock, Flag, Play, Shuffle } from "lucide-react";
-import { OFFICIAL_FORMAT, buildExam, gradeAnswer, isAnswered, weightOf } from "@/lib/grading";
+import {
+  AlertCircle,
+  Award,
+  CheckCircle2,
+  ClipboardCheck,
+  Clock,
+  Flag,
+  Flame,
+  Play,
+  Shuffle,
+  Sparkles,
+  Target,
+  Zap,
+} from "lucide-react";
+import {
+  OFFICIAL_FORMAT,
+  buildExam,
+  gradeAnswer,
+  isAnswered,
+  weightOf,
+  type BuildExamOptions,
+  type ExamFormat,
+} from "@/lib/grading";
 import type { Answer, Question } from "@/lib/types";
 import { useStore } from "@/lib/store";
 import { QuestionCard } from "@/components/QuestionCard";
 import { topicShortName } from "@/lib/data/lessons";
+import { EXAM_PRESETS, findExamFormatById, type ExamCategory } from "@/lib/data/exams";
 
 const DRAFT_KEY = "mathverse_exam_draft_v1";
 
 interface DraftState {
   title: string;
+  formatId?: string;
   questionIds: string[];
   answers: Record<string, Answer>;
   flagged: string[];
   remainingSec: number;
 }
 
+const CATEGORY_TABS: { id: ExamCategory | "all"; label: string }[] = [
+  { id: "all", label: "Tất cả bộ đề" },
+  { id: "standard", label: "Đề chuẩn THPT 90p" },
+  { id: "advanced", label: "Chuyên sâu & 9+" },
+  { id: "sprint", label: "Tốc độ & Nền tảng" },
+];
+
 export default function ExamPage() {
   const { allQuestions, data, recordAttempt, toggleFavorite } = useStore();
+  const [category, setCategory] = useState<ExamCategory | "all">("all");
   const [activeTitle, setActiveTitle] = useState<string | null>(null);
+  const [activeFormat, setActiveFormat] = useState<ExamFormat>(OFFICIAL_FORMAT);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [flagged, setFlagged] = useState<string[]>([]);
@@ -44,6 +76,7 @@ export default function ExamPage() {
     if (!activeTitle || submitted || questions.length === 0) return;
     const draft: DraftState = {
       title: activeTitle,
+      formatId: activeFormat.id,
       questionIds: questions.map((q) => q.id),
       answers,
       flagged,
@@ -54,7 +87,7 @@ export default function ExamPage() {
     } catch {
       // ignore
     }
-  }, [activeTitle, questions, answers, flagged, remainingSec, submitted]);
+  }, [activeTitle, activeFormat, questions, answers, flagged, remainingSec, submitted]);
 
   // Đồng hồ đếm ngược
   useEffect(() => {
@@ -79,15 +112,21 @@ export default function ExamPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remainingSec]);
 
-  const startExam = (title: string, seed?: number) => {
-    const built = buildExam(allQuestions, OFFICIAL_FORMAT, seed);
+  const startExam = (
+    title: string,
+    seed?: number,
+    format: ExamFormat = OFFICIAL_FORMAT,
+    options?: BuildExamOptions
+  ) => {
+    const built = buildExam(allQuestions, format, seed, options);
     setActiveTitle(title);
+    setActiveFormat(format);
     setQuestions(built.questions);
     setMissingNote(built.missing);
     setAnswers({});
     setFlagged([]);
     setCurrentIdx(0);
-    setRemainingSec(OFFICIAL_FORMAT.durationMin * 60);
+    setRemainingSec(format.durationMin * 60);
     setSubmitted(false);
   };
 
@@ -101,6 +140,7 @@ export default function ExamPage() {
         .filter((q): q is Question => Boolean(q));
       if (!qs.length) return;
       setActiveTitle(d.title);
+      setActiveFormat(findExamFormatById(d.formatId));
       setQuestions(qs);
       setAnswers(d.answers);
       setFlagged(d.flagged);
@@ -120,7 +160,7 @@ export default function ExamPage() {
     } catch {
       // ignore
     }
-    const spent = OFFICIAL_FORMAT.durationMin * 60 - remainingSec;
+    const spent = Math.max(1, activeFormat.durationMin * 60 - remainingSec);
     const perQ = Math.max(1, Math.round(spent / questions.length));
     recordAttempt(
       {
@@ -136,7 +176,7 @@ export default function ExamPage() {
           kind: q.kind,
           type: q.type,
           fraction: gradeAnswer(q, answers[q.id]),
-          weight: weightOf(q.type, OFFICIAL_FORMAT),
+          weight: weightOf(q.type, activeFormat),
           timeSec: perQ,
           answer: answers[q.id] ?? null,
           skipped: !isAnswered(q, answers[q.id]),
@@ -153,7 +193,7 @@ export default function ExamPage() {
     const byTopic = new Map<string, { total: number; frac: number }>();
     for (const q of questions) {
       const f = gradeAnswer(q, answers[q.id]);
-      const w = weightOf(q.type, OFFICIAL_FORMAT);
+      const w = weightOf(q.type, activeFormat);
       earned += f * w;
       maxW += w;
       const name = topicShortName[q.topic];
@@ -163,8 +203,36 @@ export default function ExamPage() {
       byTopic.set(name, cur);
     }
     const score10 = maxW > 0 ? Math.round((earned / maxW) * 100) / 10 : 0;
-    return { earned: Math.round(earned * 100) / 100, maxW: Math.round(maxW * 100) / 100, score10, byTopic: [...byTopic.entries()] };
-  }, [submitted, questions, answers]);
+    return {
+      earned: Math.round(earned * 100) / 100,
+      maxW: Math.round(maxW * 100) / 100,
+      score10,
+      byTopic: [...byTopic.entries()],
+    };
+  }, [submitted, questions, answers, activeFormat]);
+
+  const examHistory = useMemo(
+    () => data.attempts.filter((a) => a.mode === "exam"),
+    [data.attempts]
+  );
+
+  // Best score per exam title
+  const bestScoreByTitle = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const a of examHistory) {
+      const earned = a.items.reduce((s, i) => s + i.fraction * i.weight, 0);
+      const maxW = a.items.reduce((s, i) => s + i.weight, 0);
+      const score10 = maxW > 0 ? Math.round((earned / maxW) * 100) / 10 : 0;
+      const prev = map.get(a.title);
+      if (prev === undefined || score10 > prev) map.set(a.title, score10);
+    }
+    return map;
+  }, [examHistory]);
+
+  const visiblePresets = useMemo(
+    () => (category === "all" ? EXAM_PRESETS : EXAM_PRESETS.filter((p) => p.category === category)),
+    [category]
+  );
 
   const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
@@ -177,7 +245,7 @@ export default function ExamPage() {
             Phòng thi thử tốt nghiệp THPT
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Mô phỏng áp lực thời gian 90 phút theo cấu trúc chính thức áp dụng từ kỳ thi năm 2025 (GDPT 2018).
+            Kho {EXAM_PRESETS.length} bộ đề thi thử đa dạng — từ đề chuẩn Bộ GD&ĐT 90 phút, đề Sở GD, đề mục tiêu 9+ đến đề chuyên sâu Oxyz và tốc độ 45 phút.
           </p>
         </div>
 
@@ -207,44 +275,187 @@ export default function ExamPage() {
           </div>
         )}
 
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="glass-card flex flex-col justify-between p-5">
-            <div>
-              <span className="rounded-lg bg-electric/15 px-2.5 py-1 text-xs font-bold text-electric">Đề chuẩn #01</span>
-              <h2 className="mt-2 text-lg font-bold">Đề thi thử THPT — Mã đề 101</h2>
-              <p className="mt-1 text-xs text-slate-500">Bao phủ đủ 6 chuyên đề Toán 12 theo cấu trúc 22 câu – 90 phút.</p>
-            </div>
-            <button type="button" onClick={() => startExam("Đề thi thử THPT — Mã đề 101", 101)} className="btn-primary mt-4 w-full">
-              <Play className="h-4 w-4" />
-              Bắt đầu thi
-            </button>
+        {/* CATEGORY FILTER + RANDOM GENERATOR */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {CATEGORY_TABS.map((tab) => {
+              const active = category === tab.id;
+              const count =
+                tab.id === "all"
+                  ? EXAM_PRESETS.length
+                  : EXAM_PRESETS.filter((p) => p.category === tab.id).length;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setCategory(tab.id)}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                    active
+                      ? "bg-gradient-to-r from-electric to-tech text-white shadow-sm"
+                      : "border border-slate-200 bg-white text-slate-600 hover:border-electric/40 dark:border-white/10 dark:bg-navy-900 dark:text-slate-300"
+                  }`}
+                >
+                  {tab.label} ({count})
+                </button>
+              );
+            })}
           </div>
 
-          <div className="glass-card flex flex-col justify-between p-5">
-            <div>
-              <span className="rounded-lg bg-tech/15 px-2.5 py-1 text-xs font-bold text-tech">Đề chuẩn #02</span>
-              <h2 className="mt-2 text-lg font-bold">Đề thi thử THPT — Mã đề 202</h2>
-              <p className="mt-1 text-xs text-slate-500">Tổ hợp câu hỏi khác, rèn tốc độ xử lý dạng Đúng/Sai và Trả lời ngắn.</p>
-            </div>
-            <button type="button" onClick={() => startExam("Đề thi thử THPT — Mã đề 202", 202)} className="btn-primary mt-4 w-full">
-              <Play className="h-4 w-4" />
-              Bắt đầu thi
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() =>
+              startExam(`Đề ngẫu nhiên #${Math.floor(Math.random() * 900 + 100)}`, undefined, OFFICIAL_FORMAT)
+            }
+            className="btn-secondary border-emerald-500/40 text-xs font-bold text-emerald-700 dark:text-emerald-300"
+          >
+            <Shuffle className="h-3.5 w-3.5" />
+            Sinh đề ngẫu nhiên 22 câu
+          </button>
+        </div>
 
-          <div className="glass-card flex flex-col justify-between border-emerald-500/30 p-5">
+        {/* EXAM PRESETS GRID */}
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {visiblePresets.map((preset) => {
+            const best = bestScoreByTitle.get(preset.title);
+            const totalQ = preset.format.parts.reduce((s, p) => s + p.count, 0);
+            return (
+              <div
+                key={preset.id}
+                className="glass-card relative flex flex-col justify-between overflow-hidden p-5 transition duration-200 hover:-translate-y-0.5 hover:border-electric/50 hover:shadow-md"
+              >
+                <div
+                  className="absolute inset-x-0 top-0 h-1"
+                  style={{ backgroundColor: preset.badgeColor }}
+                />
+
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-white shadow-sm"
+                      style={{ backgroundColor: preset.badgeColor }}
+                    >
+                      {preset.category === "advanced" ? (
+                        <Flame className="h-3 w-3" />
+                      ) : preset.category === "sprint" ? (
+                        <Zap className="h-3 w-3" />
+                      ) : (
+                        <Target className="h-3 w-3" />
+                      )}
+                      {preset.badge}
+                    </span>
+
+                    {best !== undefined ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                        <Award className="h-3 w-3" />
+                        Cao nhất: {best}/10
+                      </span>
+                    ) : (
+                      <span className="text-[11px] font-semibold text-slate-400">
+                        {preset.difficultyLabel}
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 className="mt-3 text-base font-extrabold leading-snug text-slate-900 dark:text-white">
+                    {preset.title}
+                  </h2>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                    {preset.description}
+                  </p>
+
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {preset.highlights.map((h) => (
+                      <span
+                        key={h}
+                        className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-navy-800 dark:text-slate-300"
+                      >
+                        {h}
+                      </span>
+                    ))}
+                    <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-navy-800 dark:text-slate-300">
+                      {preset.format.parts.map((p) => `${p.count}${p.type === "mcq" ? "TN" : p.type === "tf" ? "ĐS" : "TLN"}`).join(" • ")}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => startExam(preset.title, preset.seed, preset.format, preset.options)}
+                  className="btn-primary mt-4 w-full"
+                  title={`Bắt đầu làm ${totalQ} câu trong ${preset.format.durationMin} phút`}
+                >
+                  <Play className="h-4 w-4" />
+                  Bắt đầu thi ({preset.format.durationMin} phút)
+                </button>
+              </div>
+            );
+          })}
+
+          {/* RANDOM EXAM CARD */}
+          <div className="glass-card relative flex flex-col justify-between overflow-hidden border-emerald-500/30 p-5">
+            <div className="absolute inset-x-0 top-0 h-1 bg-emerald-500" />
             <div>
-              <span className="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                <Sparkles className="h-3 w-3" />
                 Ngẫu nhiên
               </span>
-              <h2 className="mt-2 text-lg font-bold">Tạo đề ngẫu nhiên từ ngân hàng</h2>
-              <p className="mt-1 text-xs text-slate-500">Hệ thống trộn đều các chuyên đề theo đúng tỉ lệ cấu trúc đề thi.</p>
+              <h2 className="mt-3 text-base font-extrabold">Tạo đề ngẫu nhiên từ ngân hàng</h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                Hệ thống tự động trộn đều 111+ câu hỏi từ cả 6 chuyên đề theo đúng cấu trúc 22 câu – 90 phút, không bao giờ trùng lặp nhàm chán.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-navy-800 dark:text-slate-300">
+                  22 câu • 90 phút
+                </span>
+                <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-navy-800 dark:text-slate-300">
+                  Trộn mới mỗi lần
+                </span>
+              </div>
             </div>
-            <button type="button" onClick={() => startExam(`Đề ngẫu nhiên #${Math.floor(Math.random() * 900 + 100)}`)} className="btn-secondary mt-4 w-full">
+            <button
+              type="button"
+              onClick={() =>
+                startExam(`Đề ngẫu nhiên #${Math.floor(Math.random() * 900 + 100)}`, undefined, OFFICIAL_FORMAT)
+              }
+              className="btn-secondary mt-4 w-full border-emerald-500/40 font-bold text-emerald-700 dark:text-emerald-300"
+            >
               <Shuffle className="h-4 w-4" />
               Sinh đề ngẫu nhiên
             </button>
           </div>
+        </div>
+
+        {/* EXAM HISTORY */}
+        <div className="glass-card p-6">
+          <h2 className="mb-3 text-base font-bold">Lịch sử thi thử gần đây</h2>
+          {examHistory.length === 0 ? (
+            <p className="text-sm text-slate-500">
+              Chưa có lượt thi thử nào. Chọn một bộ đề ở trên để bắt đầu thử sức!
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {examHistory.slice(0, 8).map((a) => {
+                const earned = a.items.reduce((s, i) => s + i.fraction * i.weight, 0);
+                const maxW = a.items.reduce((s, i) => s + i.weight, 0);
+                const score10 = maxW > 0 ? Math.round((earned / maxW) * 100) / 10 : 0;
+                return (
+                  <div
+                    key={a.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-100/80 px-4 py-3 text-xs dark:bg-navy-800/70"
+                  >
+                    <div>
+                      <div className="font-bold text-slate-800 dark:text-white">{a.title}</div>
+                      <div className="text-slate-500">{new Date(a.ts).toLocaleString("vi-VN")}</div>
+                    </div>
+                    <div className="flex items-center gap-3 font-mono">
+                      <span className="font-extrabold text-electric">{score10}/10 điểm</span>
+                      <span className="text-slate-500">{fmt(a.durationSec)}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     );

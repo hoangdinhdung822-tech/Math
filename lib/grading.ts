@@ -1,4 +1,9 @@
-import type { Answer, Question } from "./types";
+import type { Answer, Level, Question, TopicId } from "./types";
+
+export interface BuildExamOptions {
+  topics?: TopicId[];
+  preferLevels?: Level[];
+}
 
 export interface ExamFormat {
   id: string;
@@ -83,22 +88,60 @@ export function shuffle<T>(arr: T[], seed?: number): T[] {
   return a;
 }
 
-/** Tạo đề theo cấu trúc; nếu ngân hàng thiếu câu thì báo thiếu. */
-export function buildExam(bank: Question[], fmt: ExamFormat, seed?: number) {
+/** Tạo đề theo cấu trúc; hỗ trợ lọc theo chuyên đề và ưu tiên mức độ tư duy. */
+export function buildExam(bank: Question[], fmt: ExamFormat, seed?: number, options?: BuildExamOptions) {
+  const scopedBank = options?.topics?.length
+    ? bank.filter((q) => options.topics!.includes(q.topic))
+    : bank;
+
   const picked: Question[] = [];
   const missing: string[] = [];
   fmt.parts.forEach((p, idx) => {
-    const pool = shuffle(bank.filter((q) => q.type === p.type), seed === undefined ? undefined : seed + idx * 97);
-    // ưu tiên phân bố chuyên đề đều nhau bằng cách sắp xếp xen kẽ
-    const byTopic = new Map<string, Question[]>();
-    pool.forEach((q) => byTopic.set(q.topic, [...(byTopic.get(q.topic) ?? []), q]));
-    const out: Question[] = [];
-    while (out.length < p.count && [...byTopic.values()].some((l) => l.length)) {
-      for (const l of byTopic.values()) {
-        const x = l.shift();
-        if (x && out.length < p.count) out.push(x);
-      }
+    const byType = scopedBank.filter((q) => q.type === p.type);
+    const partSeed = seed === undefined ? undefined : seed + idx * 97;
+
+    let orderedPool: Question[];
+    if (options?.preferLevels?.length) {
+      const pref = shuffle(
+        byType.filter((q) => options.preferLevels!.includes(q.level)),
+        partSeed
+      );
+      const rest = shuffle(
+        byType.filter((q) => !options.preferLevels!.includes(q.level)),
+        partSeed === undefined ? undefined : partSeed + 31
+      );
+      orderedPool = [...pref, ...rest];
+    } else {
+      orderedPool = shuffle(byType, partSeed);
     }
+
+    // Ưu tiên phân bố chuyên đề đều nhau; nếu có preferLevels thì vẫn giữ ưu tiên mức độ trước
+    const pickBalanced = (list: Question[], limit: number) => {
+      const byTopic = new Map<string, Question[]>();
+      list.forEach((q) => byTopic.set(q.topic, [...(byTopic.get(q.topic) ?? []), q]));
+      const out: Question[] = [];
+      while (out.length < limit && [...byTopic.values()].some((l) => l.length)) {
+        for (const l of byTopic.values()) {
+          const x = l.shift();
+          if (x && out.length < limit) out.push(x);
+        }
+      }
+      return out;
+    };
+
+    let out: Question[];
+    if (options?.preferLevels?.length) {
+      const prefSet = new Set(options.preferLevels);
+      const prefPart = orderedPool.filter((q) => prefSet.has(q.level));
+      const restPart = orderedPool.filter((q) => !prefSet.has(q.level));
+      out = pickBalanced(prefPart, p.count);
+      if (out.length < p.count) {
+        out.push(...pickBalanced(restPart, p.count - out.length));
+      }
+    } else {
+      out = pickBalanced(orderedPool, p.count);
+    }
+
     if (out.length < p.count) missing.push(`${p.label}: thiếu ${p.count - out.length} câu`);
     picked.push(...out);
   });
