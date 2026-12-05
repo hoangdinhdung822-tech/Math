@@ -3,6 +3,8 @@ import { z } from "zod";
 import { checkRateLimit } from "@/lib/ai/rateLimit";
 import { runOfflineTutor } from "@/lib/ai/tutorEngine";
 
+export const dynamic = "force-dynamic";
+
 const RequestSchema = z.object({
   prompt: z.string().max(4000).default(""),
   hintLevel: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).default(2),

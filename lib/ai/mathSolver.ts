@@ -1,6 +1,24 @@
 import { evaluate } from "mathjs";
-import nerdamer from "nerdamer";
 import type { TopicId } from "../types";
+
+// Lazy-load nerdamer at runtime only (prevents Next.js build-time worker crash in nerdamer v2 bundle)
+interface NerdamerEntity {
+  text(): string;
+  toTeX?(): string;
+}
+interface NerdamerModule {
+  (expr: string): NerdamerEntity;
+  solve(eq: string, variable: string): NerdamerEntity;
+}
+let cachedNerdamer: NerdamerModule | null = null;
+function getNerdamer(): NerdamerModule {
+  if (!cachedNerdamer) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require("nerdamer");
+    cachedNerdamer = (mod?.default ?? mod) as NerdamerModule;
+  }
+  return cachedNerdamer;
+}
 
 export interface MathSolution {
   solverType:
@@ -120,7 +138,7 @@ function extractInterval(prompt: string): [number, number] | null {
 
 function parseRealRoots(eqStr: string): number[] {
   try {
-    const sol = nerdamer.solve(eqStr, "x").text();
+    const sol = getNerdamer().solve(eqStr, "x").text();
     const inner = sol.replace(/^[\[{]|[\]}]$/g, "").trim();
     if (!inner) return [];
     const roots: number[] = [];
@@ -180,12 +198,13 @@ function tryDefiniteIntegral(prompt: string): MathSolution | null {
   const bNorm = normalizeMathExpr(bStr);
 
   try {
-    const anti = nerdamer(`integrate(${expr}, x)`);
+    const nd = getNerdamer();
+    const anti = nd(`integrate(${expr}, x)`);
     const antiTex = toTeX(anti);
-    const exact = nerdamer(`defint(${expr}, x, ${aNorm}, ${bNorm})`);
+    const exact = nd(`defint(${expr}, x, ${aNorm}, ${bNorm})`);
     const exactTex = toTeX(exact);
     const numVal = parseNumericToken(exact.text());
-    const exprTex = toTeX(nerdamer(expr));
+    const exprTex = toTeX(nd(expr));
 
     return {
       solverType: "definite_integral",
@@ -206,7 +225,7 @@ function tryDefiniteIntegral(prompt: string): MathSolution | null {
         numVal !== null && exactTex !== fmtNum(numVal)
           ? `$I = ${exactTex} \\approx ${fmtNum(numVal)}$`
           : `$I = ${exactTex}$`,
-      verification: `Đạo hàm ngược lại nguyên hàm: $F'(x) = ${toTeX(nerdamer(`diff(${anti.text()}, x)`))}$, khớp với hàm dưới dấu tích phân.`,
+      verification: `Đạo hàm ngược lại nguyên hàm: $F'(x) = ${toTeX(nd(`diff(${anti.text()}, x)`))}$, khớp với hàm dưới dấu tích phân.`,
       alternativeHint: `Có thể kiểm tra nhanh bằng máy tính cầm tay (phím $\\int_a^b$) với cận từ $${aStr}$ đến $${bStr}$.`,
     };
   } catch {
@@ -222,10 +241,11 @@ function tryIndefiniteIntegral(prompt: string): MathSolution | null {
   if (!expr) return null;
 
   try {
-    const anti = nerdamer(`integrate(${expr}, x)`);
+    const nd = getNerdamer();
+    const anti = nd(`integrate(${expr}, x)`);
     const antiTex = toTeX(anti);
-    const exprTex = toTeX(nerdamer(expr));
-    const checkTex = toTeX(nerdamer(`diff(${anti.text()}, x)`));
+    const exprTex = toTeX(nd(expr));
+    const checkTex = toTeX(nd(`diff(${anti.text()}, x)`));
 
     return {
       solverType: "indefinite_integral",
@@ -270,9 +290,10 @@ function tryExtremaOnInterval(prompt: string): MathSolution | null {
 
   const [a, b] = interval;
   try {
-    const diffExpr = nerdamer(`diff(${expr}, x)`);
+    const nd = getNerdamer();
+    const diffExpr = nd(`diff(${expr}, x)`);
     const diffTex = toTeX(diffExpr);
-    const exprTex = toTeX(nerdamer(expr));
+    const exprTex = toTeX(nd(expr));
 
     const roots = parseRealRoots(`${diffExpr.text()}=0`);
     const insideRoots = roots.filter((r) => r > a + 1e-9 && r < b - 1e-9);
@@ -345,9 +366,10 @@ function tryMonotonicityOrExtrema(prompt: string): MathSolution | null {
   if (!expr) return null;
 
   try {
-    const diff1 = nerdamer(`diff(${expr}, x)`);
-    const diff2 = nerdamer(`diff(${diff1.text()}, x)`);
-    const exprTex = toTeX(nerdamer(expr));
+    const nd = getNerdamer();
+    const diff1 = nd(`diff(${expr}, x)`);
+    const diff2 = nd(`diff(${diff1.text()}, x)`);
+    const exprTex = toTeX(nd(expr));
     const diff1Tex = toTeX(diff1);
     const roots = parseRealRoots(`${diff1.text()}=0`);
 
@@ -425,8 +447,9 @@ function tryDerivative(prompt: string): MathSolution | null {
   if (!expr) return null;
 
   try {
-    const d1 = nerdamer(`diff(${expr}, x)`);
-    const exprTex = toTeX(nerdamer(expr));
+    const nd = getNerdamer();
+    const d1 = nd(`diff(${expr}, x)`);
+    const exprTex = toTeX(nd(expr));
     const d1Tex = toTeX(d1);
 
     return {
@@ -467,10 +490,11 @@ function trySolveEquation(prompt: string): MathSolution | null {
   const rhs = normalizeMathExpr(rhsRaw);
 
   try {
-    const sol = nerdamer.solve(`${lhs}=${rhs}`, "x");
+    const nd = getNerdamer();
+    const sol = nd.solve(`${lhs}=${rhs}`, "x");
     const roots = parseRealRoots(`${lhs}=${rhs}`);
-    const lhsTex = toTeX(nerdamer(lhs));
-    const rhsTex = toTeX(nerdamer(rhs));
+    const lhsTex = toTeX(nd(lhs));
+    const rhsTex = toTeX(nd(rhs));
 
     return {
       solverType: "solve_equation",
@@ -483,7 +507,7 @@ function trySolveEquation(prompt: string): MathSolution | null {
       ],
       steps: [
         `Phương trình đã cho: $${lhsTex} = ${rhsTex}$.`,
-        `Chuyển vế rút gọn: $${toTeX(nerdamer(`(${lhs})-(${rhs})`))} = 0$.`,
+        `Chuyển vế rút gọn: $${toTeX(nd(`(${lhs})-(${rhs})`))} = 0$.`,
         roots.length
           ? `Tìm được tập nghiệm thực: ${roots.map((r) => `$x = ${fmtNum(r)}$`).join(", ")}.`
           : `Kết quả ký hiệu: $${toTeX(sol)}$.`,

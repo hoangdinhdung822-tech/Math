@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { checkRateLimit } from "@/lib/ai/rateLimit";
 
+export const dynamic = "force-dynamic";
+
 const AnalyzeSchema = z.object({
   totalQuestions: z.number().int().min(0),
   accuracyPct: z.number().nullable(),
