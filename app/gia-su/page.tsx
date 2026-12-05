@@ -8,6 +8,7 @@ import {
   ImagePlus,
   Loader2,
   RefreshCw,
+  ScanText,
   Send,
   Sparkles,
   Trash2,
@@ -16,6 +17,7 @@ import {
 import { useStore } from "@/lib/store";
 import { MathText } from "@/components/MathText";
 import type { HintLevel, TutorAction } from "@/lib/ai/systemPrompt";
+import { recognizeTextFromImage } from "@/lib/ai/imageOcr";
 
 const HINT_LEVELS: { level: HintLevel; title: string; desc: string }[] = [
   { level: 1, title: "Cấp độ 1", desc: "Gợi ý kiến thức & công thức" },
@@ -42,7 +44,35 @@ function TutorContent() {
   const [imageBase64, setImageBase64] = useState<string | undefined>();
   const [imageMime, setImageMime] = useState<string | undefined>();
   const [imagePreview, setImagePreview] = useState<string | undefined>();
+  const [ocrLoading, setOcrLoading] = useState(false);
+  const [ocrProgress, setOcrProgress] = useState(0);
+  const [ocrStatus, setOcrStatus] = useState("");
+  const [ocrConfidence, setOcrConfidence] = useState<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  const runOcrOnImage = async (dataUrl: string) => {
+    setOcrLoading(true);
+    setOcrProgress(5);
+    setOcrStatus("Đang khởi tạo bộ đọc ảnh ngoại tuyến...");
+    setOcrConfidence(null);
+    setError(null);
+    try {
+      const res = await recognizeTextFromImage(dataUrl, (info) => {
+        setOcrProgress(info.progress);
+        setOcrStatus(info.status);
+      });
+      setOcrConfidence(res.confidence);
+      if (res.text) {
+        setPrompt((prev) => (prev.trim() ? `${prev.trim()}\n${res.text}` : res.text));
+      } else {
+        setError("Không đọc được chữ rõ ràng từ ảnh. Hãy thử ảnh nét hơn hoặc gõ trực tiếp đề bài.");
+      }
+    } catch {
+      setError("Không thể đọc ảnh lúc này. Bạn có thể nhập trực tiếp đề bài vào ô bên dưới.");
+    } finally {
+      setOcrLoading(false);
+    }
+  };
 
   useEffect(() => {
     const q = searchParams.get("q");
@@ -68,8 +98,10 @@ function TutorContent() {
       setImageBase64(base64);
       setImageMime(file.type);
       setError(null);
+      void runOcrOnImage(result);
     };
     reader.readAsDataURL(file);
+    e.target.value = "";
   };
 
   const sendRequest = async (action: TutorAction = "solve", customPrompt?: string) => {
@@ -292,24 +324,63 @@ function TutorContent() {
           </div>
         )}
 
-        {/* IMAGE PREVIEW */}
+        {/* IMAGE PREVIEW + OFFLINE OCR STATUS */}
         {imagePreview && (
-          <div className="mt-3 flex items-center gap-3 rounded-xl border border-electric/30 bg-electric/5 p-2">
-            <img src={imagePreview} alt="Xem trước" className="h-14 w-14 rounded-lg object-cover" />
-            <div className="flex-1 text-xs">
-              Đã đính kèm ảnh đề bài. Hãy nhập thêm nội dung/biểu thức vào ô bên dưới để bộ máy giải Toán ngoại tuyến tính toán chính xác.
+          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-electric/30 bg-electric/5 p-3">
+            <img src={imagePreview} alt="Xem trước" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
+            <div className="min-w-0 flex-1 space-y-1">
+              {ocrLoading ? (
+                <>
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-electric">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <span>{ocrStatus} ({ocrProgress}%)</span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-navy-800">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-electric to-tech transition-all duration-200"
+                      style={{ width: `${ocrProgress}%` }}
+                    />
+                  </div>
+                </>
+              ) : (
+                <div className="text-xs text-slate-700 dark:text-slate-200">
+                  <div className="flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400">
+                    <ScanText className="h-3.5 w-3.5" />
+                    Đã đọc chữ từ ảnh bằng OCR ngoại tuyến
+                    {ocrConfidence !== null ? ` (độ tin cậy ${ocrConfidence}%)` : ""}
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                    Kiểm tra lại công thức/số liệu trong ô nhập bên dưới (nếu cần) rồi bấm <strong>Gửi</strong> để giải.
+                  </div>
+                </div>
+              )}
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setImageBase64(undefined);
-                setImageMime(undefined);
-                setImagePreview(undefined);
-              }}
-              className="rounded-lg p-1 hover:bg-slate-200 dark:hover:bg-navy-800"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-1">
+              {!ocrLoading && (
+                <button
+                  type="button"
+                  onClick={() => void runOcrOnImage(imagePreview)}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold hover:border-electric dark:border-white/10 dark:bg-navy-900"
+                  title="Đọc lại chữ từ ảnh"
+                >
+                  Đọc lại
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setImageBase64(undefined);
+                  setImageMime(undefined);
+                  setImagePreview(undefined);
+                  setOcrConfidence(null);
+                  setOcrProgress(0);
+                }}
+                className="rounded-lg p-1 hover:bg-slate-200 dark:hover:bg-navy-800"
+                title="Xóa ảnh"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         )}
 
@@ -339,7 +410,7 @@ function TutorContent() {
             placeholder="Nhập bài toán Toán 12 của bạn (hỗ trợ LaTeX dạng $x^2+1$)..."
             className="flex-1 resize-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-electric dark:border-white/10 dark:bg-navy-950"
           />
-          <button type="submit" disabled={loading} className="btn-primary shrink-0">
+          <button type="submit" disabled={loading || ocrLoading} className="btn-primary shrink-0">
             <Send className="h-4 w-4" />
             Gửi (Cấp {hintLevel})
           </button>
