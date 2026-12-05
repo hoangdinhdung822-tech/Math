@@ -108,6 +108,14 @@ async function main() {
   );
 
   await testCase(
+    "Tối ưu doanh thu phòng trọ (thực tế)",
+    "Một cửa hàng bán lẻ có 100 phòng trọ hoặc căn hộ mini cho thuê. Nếu giá thuê mỗi phòng là 2 triệu đồng/tháng thì tất cả đều có người thuê. Cứ mỗi lần tăng giá thêm 100 nghìn đồng/tháng thì có thêm 2 phòng bị trống. Hỏi cần đặt giá thuê bao nhiêu mỗi tháng để tổng doanh thu lớn nhất?",
+    4,
+    "solve",
+    (r) => r.mode === "solver" && r.reply.includes("3{,}5") && r.reply.includes("245")
+  );
+
+  await testCase(
     "Từ chối trung thực câu ngoài phạm vi",
     "Hãy viết một bài thơ ngắn về mùa thu Hà Nội",
     4,

@@ -167,7 +167,7 @@ function TutorContent() {
   const lastUserPrompt = [...data.aiHistory]
     .reverse()
     .find((m) => m.role === "user")
-    ?.text.replace(/^\[[^\]]+\]\s*/, "");
+    ?.text.replace(/^(?:\[[^\]]+\]\s*)+/, "");
 
   return (
     <div className="space-y-5 animate-fadeUp">

@@ -33,6 +33,7 @@ export interface MathSolution {
     | "oxyz_vector"
     | "probability_conditional"
     | "probability_bayes"
+    | "revenue_optimization"
     | "numeric_eval";
   topic: TopicId;
   title: string;
@@ -681,7 +682,93 @@ function tryProbabilitySolver(prompt: string): MathSolution | null {
   return null;
 }
 
-/** 9. Biểu thức số học thuần túy */
+/** 9. Bài toán tối ưu thực tế: doanh thu khi tăng/giảm giá (phòng trọ, vé, sản phẩm) */
+function parseMoneyInThousands(valStr: string, unitRaw: string): number {
+  const num = parseFloat(valStr.replace(",", "."));
+  const u = unitRaw.toLowerCase();
+  if (u.includes("triệu") || u.includes("trieu")) return num * 1000;
+  if (u.includes("nghìn") || u.includes("nghin") || u.includes("ngàn") || u.includes("ngan") || u === "k") return num;
+  if (num >= 10000) return num / 1000; // đơn vị đồng (VD: 200000 đồng -> 200 nghìn)
+  return num;
+}
+
+function tryRevenueOptimization(prompt: string): MathSolution | null {
+  const lower = prompt.toLowerCase();
+  if (
+    !lower.includes("doanh thu") &&
+    !lower.includes("lợi nhuận") &&
+    !(lower.includes("giá thuê") && lower.includes("lớn nhất"))
+  ) {
+    return null;
+  }
+
+  // Tìm số lượng ban đầu N0 (phòng, căn hộ, vé, sản phẩm, ghế, suất, khách...)
+  const qtyMatch = prompt.match(/có\s+(\d+(?:[.,]\d+)?)\s*(?:phòng|căn hộ|vé|sản phẩm|ghế|suất|khách|chiếc)/i);
+  // Tìm giá ban đầu P0
+  const priceMatch = prompt.match(/(?:giá\s*(?:thuê|bán)?(?:\s*mỗi\s*(?:phòng|căn hộ|vé|sản phẩm|chiếc))?\s*(?:là|=)\s*)(\d+(?:[.,]\d+)?)\s*(triệu|trieu|nghìn|nghin|ngàn|ngan|k|đồng|dong)/i);
+  // Tìm bước thay đổi giá dP và thay đổi số lượng dN
+  const deltaPriceMatch = prompt.match(/(tăng|giảm)\s*(?:giá\s*)?(?:thêm\s*)?(\d+(?:[.,]\d+)?)\s*(triệu|trieu|nghìn|nghin|ngàn|ngan|k|đồng|dong)/i);
+  const deltaQtyMatch = prompt.match(/(?:thì|sẽ)\s*(?:có\s*thêm|bị\s*trống|giảm|tăng|bán\s*thêm|mất)?\s*(?:thêm\s*)?(\d+(?:[.,]\d+)?)\s*(?:phòng|căn hộ|vé|sản phẩm|ghế|suất|khách|chiếc)/i);
+
+  if (!qtyMatch || !priceMatch || !deltaPriceMatch || !deltaQtyMatch) return null;
+
+  const N0 = parseFloat(qtyMatch[1].replace(",", "."));
+  const P0 = parseMoneyInThousands(priceMatch[1], priceMatch[2]); // đơn vị: nghìn đồng
+  const isPriceIncrease = deltaPriceMatch[1].toLowerCase().includes("tăng");
+  const dP = parseMoneyInThousands(deltaPriceMatch[2], deltaPriceMatch[3]); // đơn vị: nghìn đồng
+  const dN = parseFloat(deltaQtyMatch[1].replace(",", "."));
+
+  if (N0 <= 0 || P0 <= 0 || dP <= 0 || dN <= 0) return null;
+
+  // Nếu tăng giá -> P(x) = P0 + dP*x, N(x) = N0 - dN*x
+  // Nếu giảm giá -> P(x) = P0 - dP*x, N(x) = N0 + dN*x
+  const s = isPriceIncrease ? 1 : -1;
+  // R(x) = (P0 + s*dP*x)(N0 - s*dN*x) = P0*N0 + s*(dP*N0 - P0*dN)*x - dP*dN*x^2
+  const aCoef = -dP * dN;
+  const bCoef = s * (dP * N0 - P0 * dN);
+  const cCoef = P0 * N0;
+
+  // R'(x) = 2*aCoef*x + bCoef = 0 => xOpt = -bCoef / (2*aCoef)
+  const xOpt = -bCoef / (2 * aCoef);
+  const pOpt = P0 + s * dP * xOpt; // nghìn đồng
+  const nOpt = N0 - s * dN * xOpt;
+  const rMax = pOpt * nOpt; // nghìn đồng
+
+  const fmtMoney = (thousands: number) =>
+    thousands >= 1000
+      ? `${fmtNum(thousands / 1000)} \\text{ triệu đồng}`
+      : `${fmtNum(thousands)} \\text{ nghìn đồng}`;
+
+  const signP = isPriceIncrease ? "+" : "-";
+  const signN = isPriceIncrease ? "-" : "+";
+  const actionWord = isPriceIncrease ? "tăng giá" : "giảm giá";
+
+  return {
+    solverType: "revenue_optimization",
+    topic: "ks-ham",
+    title: "Bài toán tối ưu thực tế: Tìm giá để doanh thu lớn nhất",
+    formulaSummary: [
+      `R(x) = \\text{Giá mới} \\times \\text{Số lượng mới} = (P_0 ${signP} \\Delta P\\cdot x)(N_0 ${signN} \\Delta N\\cdot x)`,
+      `R'(x) = 0 \\text{ và } R''(x) < 0 \\Rightarrow \\text{Doanh thu đạt giá trị lớn nhất}`,
+    ],
+    strategy: [
+      `Đổi các đại lượng tiền tệ về cùng một đơn vị (nghìn đồng): $P_0 = ${fmtNum(P0)}$, $\\Delta P = ${fmtNum(dP)}$.`,
+      `Gọi $x$ là số lần ${actionWord}, lập hàm doanh thu bậc hai $R(x)$ rồi tính đạo hàm $R'(x)=0$ để tìm $x$ tối ưu.`,
+    ],
+    steps: [
+      `Đổi cùng đơn vị nghìn đồng: giá ban đầu $P_0 = ${fmtNum(P0)}$ nghìn đồng, bước ${actionWord} $\\Delta P = ${fmtNum(dP)}$ nghìn đồng, số lượng ban đầu $N_0 = ${fmtNum(N0)}$, mức thay đổi $\\Delta N = ${fmtNum(dN)}$.`,
+      `Gọi $x$ là số lần ${actionWord}: giá mới là $P(x) = ${fmtNum(P0)} ${signP} ${fmtNum(dP)}x$ (nghìn đồng), số lượng là $N(x) = ${fmtNum(N0)} ${signN} ${fmtNum(dN)}x$.`,
+      `Hàm doanh thu: $R(x) = (${fmtNum(P0)} ${signP} ${fmtNum(dP)}x)(${fmtNum(N0)} ${signN} ${fmtNum(dN)}x) = ${fmtNum(aCoef)}x^2 ${bCoef >= 0 ? "+" : ""}${fmtNum(bCoef)}x + ${fmtNum(cCoef)}$ (nghìn đồng).`,
+      `Tính đạo hàm: $R'(x) = ${fmtNum(2 * aCoef)}x ${bCoef >= 0 ? "+" : ""}${fmtNum(bCoef)} = 0 \\Leftrightarrow x = ${fmtNum(xOpt)}$. Vì $R''(x) = ${fmtNum(2 * aCoef)} < 0$ nên $R(x)$ đạt cực đại tại $x = ${fmtNum(xOpt)}$.`,
+      `Giá tối ưu: $P = ${fmtNum(pOpt)}$ nghìn đồng ($= ${fmtMoney(pOpt)}$); số lượng cho thuê/bán: $${fmtNum(nOpt)}$; doanh thu lớn nhất: $${fmtMoney(rMax)}$.`,
+    ],
+    finalAnswer: `Cần đặt giá $${fmtMoney(pOpt)}$ (ứng với $x = ${fmtNum(xOpt)}$ lần ${actionWord}, số lượng $${fmtNum(nOpt)}$), khi đó doanh thu lớn nhất đạt $${fmtMoney(rMax)}$.`,
+    verification: `Kiểm tra đỉnh parabol $x = -\\dfrac{b}{2a} = ${fmtNum(xOpt)}$ và $R(${fmtNum(xOpt)}) = ${fmtNum(pOpt)} \\times ${fmtNum(nOpt)} = ${fmtNum(rMax)}$ nghìn đồng (lớn hơn doanh thu ban đầu $${fmtNum(cCoef)}$ nghìn đồng).`,
+    alternativeHint: `Hàm doanh thu là parabol $R(x) = ax^2 + bx + c$ có $a < 0$, nên đạt GTLN ngay tại hoành độ đỉnh $x = -\\dfrac{b}{2a}$ mà không cần lập bảng biến thiên dài.`,
+  };
+}
+
+/** 10. Biểu thức số học thuần túy */
 function tryNumericEval(prompt: string): MathSolution | null {
   const cleaned = prompt
     .replace(/^(?:tính|bằng bao nhiêu|giá trị của)\s*/i, "")
@@ -715,6 +802,7 @@ function tryNumericEval(prompt: string): MathSolution | null {
 /** Chạy tuần tự các bộ giải Toán 12 chuyên biệt */
 export function solveMathProblem(prompt: string): MathSolution | null {
   return (
+    tryRevenueOptimization(prompt) ??
     tryDefiniteIntegral(prompt) ??
     tryIndefiniteIntegral(prompt) ??
     tryExtremaOnInterval(prompt) ??
