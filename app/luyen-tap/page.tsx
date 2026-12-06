@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { LEVEL_LABEL, TYPE_LABEL, type Answer, type Level, type QType, type Question, type TopicId } from "@/lib/types";
 import { LESSONS, TOPIC_META, TOPIC_ORDER, topicShortName } from "@/lib/data/lessons";
-import { gradeAnswer, isAnswered, shuffle, weightOf } from "@/lib/grading";
+import { gradeAnswer, isAnswered, isRealWorldQuestion, shuffle, weightOf } from "@/lib/grading";
 import { useStore } from "@/lib/store";
 import { QuestionCard } from "@/components/QuestionCard";
 
@@ -28,6 +28,7 @@ export default function PracticePage() {
   const [activeTopic, setActiveTopic] = useState<TopicId | "all">("all");
   const [level, setLevel] = useState<Level | "all">("all");
   const [qtype, setQtype] = useState<QType | "all">("all");
+  const [onlyRealWorld, setOnlyRealWorld] = useState(false);
   const [count, setCount] = useState(5);
 
   const [session, setSession] = useState<Question[] | null>(null);
@@ -40,6 +41,7 @@ export default function PracticePage() {
       if (targetTopic !== "all" && q.topic !== targetTopic) return false;
       if (level !== "all" && q.level !== level) return false;
       if (qtype !== "all" && q.type !== qtype) return false;
+      if (onlyRealWorld && !isRealWorldQuestion(q)) return false;
       return true;
     });
 
@@ -48,9 +50,10 @@ export default function PracticePage() {
       allQuestions.filter((q) => {
         if (level !== "all" && q.level !== level) return false;
         if (qtype !== "all" && q.type !== qtype) return false;
+        if (onlyRealWorld && !isRealWorldQuestion(q)) return false;
         return true;
       }),
-    [allQuestions, level, qtype]
+    [allQuestions, level, qtype, onlyRealWorld]
   );
 
   // Per-topic question counts & user practice progress
@@ -203,8 +206,21 @@ export default function PracticePage() {
                 <Filter className="h-4 w-4 text-electric" />
                 Tùy chỉnh bài luyện
               </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">
-                Tổng cộng <strong className="text-electric">{allMatchingPool.length}</strong> / {allQuestions.length} câu hỏi phù hợp
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setOnlyRealWorld((v) => !v)}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                    onlyRealWorld
+                      ? "bg-teal-600 text-white shadow-sm"
+                      : "border border-slate-200 bg-white text-slate-600 hover:border-teal-500/50 dark:border-white/10 dark:bg-navy-900 dark:text-slate-300"
+                  }`}
+                >
+                  {onlyRealWorld ? "✓ Chỉ câu Thực tế hóa" : "Lọc câu Thực tế hóa"}
+                </button>
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  Tổng cộng <strong className="text-electric">{allMatchingPool.length}</strong> / {allQuestions.length} câu hỏi phù hợp
+                </div>
               </div>
             </div>
 

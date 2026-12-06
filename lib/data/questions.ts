@@ -146,6 +146,37 @@ export const QUESTIONS: Question[] = [
     ],
     solution: r`a) $C(0)=0$: Đúng. b) $C'(t)=\dfrac{4(t^2+4)-8t^2}{(t^2+4)^2}=\dfrac{4(4-t^2)}{(t^2+4)^2}$: Đúng. c) $C'(t)=0\Leftrightarrow t=2$ ($t\ge0$), đổi dấu $+\to-$: Đúng. d) $C(2)=\dfrac{8}{8}=1\neq2$: Sai.`,
   },
+  {
+    id: "A20", topic: "ks-ham", kind: "Bài toán thực tế tối ưu", level: "VD", type: "mcq",
+    text: r`Một bể chứa nước hình hộp chữ nhật không nắp có đáy là hình vuông cạnh $x$ (m) và thể tích bằng $32\text{ m}^3$. Giá trị của $x$ để tổng diện tích các mặt (đáy và bốn mặt bên) nhỏ nhất là`,
+    options: ["4 m", "2 m", "8 m", "6 m"], answer: 0,
+    solution: r`Chiều cao $h=\dfrac{32}{x^2}$. Tổng diện tích $S(x)=x^2+4xh=x^2+\dfrac{128}{x}$ ($x>0$). Ta có $S'(x)=2x-\dfrac{128}{x^2}=0\Leftrightarrow x^3=64\Leftrightarrow x=4$ (m). Vì $S''(4)=6>0$ nên $x=4$ m là giá trị cần tìm.`,
+    commonError: r`Tính nhầm diện tích 5 mặt thành 6 mặt (có nắp) hoặc quên điều kiện $x>0$.`,
+  },
+  {
+    id: "A21", topic: "ks-ham", kind: "Bài toán thực tế tối ưu", level: "VDC", type: "short",
+    text: r`Một công ty du lịch tổ chức tour với giá vé $2$ triệu đồng/người thì có $80$ khách tham gia. Nếu cứ giảm giá vé $100$ nghìn đồng/người thì số khách tăng thêm $10$ người. Để doanh thu đạt lớn nhất, công ty nên đặt giá vé mới bằng bao nhiêu triệu đồng? (viết dạng số thập phân)`,
+    shortAnswer: 1.4,
+    solution: r`Gọi $x$ là số lần giảm giá $0{,}1$ triệu đồng ($0\le x<20$). Giá vé mới $P(x)=2-0{,}1x$ (triệu), số khách $N(x)=80+10x$. Doanh thu $R(x)=(2-0{,}1x)(80+10x)=-x^2+12x+160$. $R'(x)=-2x+12=0\Leftrightarrow x=6$. Giá vé tối ưu: $P(6)=2-0{,}6=1{,}4$ triệu đồng.`,
+  },
+  {
+    id: "A22", topic: "ks-ham", kind: "Mô hình thực tế bằng đạo hàm", level: "VDC", type: "tf",
+    text: r`Số lượng vi khuẩn trong một phòng thí nghiệm sau $t$ giờ ($t\ge0$) được mô hình hóa bởi $N(t)=\dfrac{2000t}{t^2+16}+500$ (con). Xét tính đúng sai của các mệnh đề sau:`,
+    statements: [
+      { text: r`Tại thời điểm ban đầu ($t=0$), số lượng vi khuẩn là $500$ con.`, truth: true },
+      { text: r`Đạo hàm $N'(t)=\dfrac{2000(16-t^2)}{(t^2+16)^2}$.`, truth: true },
+      { text: r`Số lượng vi khuẩn tăng liên tục trong $4$ giờ đầu tiên.`, truth: true },
+      { text: r`Số lượng vi khuẩn đạt cực đại là $1000$ con.`, truth: false },
+    ],
+    solution: r`a) $N(0)=500$: Đúng. b) $N'(t)=\dfrac{2000(t^2+16)-2000t\cdot 2t}{(t^2+16)^2}=\dfrac{2000(16-t^2)}{(t^2+16)^2}$: Đúng. c) Với $t\in(0;4)$ thì $N'(t)>0$: Đúng. d) Cực đại tại $t=4$ với $N(4)=\dfrac{8000}{32}+500=750\neq1000$: Sai.`,
+  },
+  {
+    id: "A23", topic: "ks-ham", kind: "Cực trị chứa tham số", level: "VDC", type: "mcq",
+    text: r`Giá trị thực của tham số $m$ để hàm số $y=x^3-3mx^2+3(m^2-1)x+1$ đạt cực tiểu tại $x=2$ là`,
+    options: ["1", "3", "-1", "2"], answer: 0,
+    solution: r`$y'=3x^2-6mx+3(m^2-1)$, $y''=6x-6m$. Để $x=2$ là điểm cực tiểu cần $y'(2)=0\Leftrightarrow 12-12m+3m^2-3=0\Leftrightarrow (m-2)^2=1\Leftrightarrow m=1$ hoặc $m=3$. Kiểm tra $y''(2)=12-6m>0\Leftrightarrow m<2$, vậy nhận $m=1$.`,
+    commonError: r`Quên kiểm tra điều kiện đủ $y''(2)>0$ nên nhận nhầm cả $m=3$ (là điểm cực đại).`,
+  },
 
   // ===== B. VECTƠ & TỌA ĐỘ KHÔNG GIAN =====
   {
@@ -268,6 +299,35 @@ export const QUESTIONS: Question[] = [
     text: r`Cho tam giác $ABC$ với $A(1;0;0)$, $B(0;1;0)$, $C(0;0;1)$. Diện tích tam giác $ABC$ bằng`,
     options: [r`$\sqrt3$`, r`$\dfrac{\sqrt3}{2}$`, r`$\dfrac{\sqrt3}{4}$`, r`$\dfrac12$`], answer: 1,
     solution: r`$\overrightarrow{AB}=(-1;1;0)$, $\overrightarrow{AC}=(-1;0;1)\Rightarrow[\overrightarrow{AB},\overrightarrow{AC}]=(1;1;1)$. Vậy $S=\dfrac12|[\overrightarrow{AB},\overrightarrow{AC}]|=\dfrac{\sqrt3}{2}$.`,
+  },
+  {
+    id: "B19", topic: "oxyz-vecto", kind: "Ứng dụng thực tế Oxyz: hợp lực", level: "VD", type: "mcq",
+    text: r`Trong không gian $Oxyz$ (đơn vị: Newton), một vật chịu tác dụng đồng thời của ba lực $\vec F_1=(2;3;-1)$, $\vec F_2=(-1;4;5)$ và $\vec F_3=(3;-3;0)$. Độ lớn của hợp lực $\vec F=\vec F_1+\vec F_2+\vec F_3$ bằng`,
+    options: [r`$4\sqrt3$ N`, r`$4\sqrt2$ N`, "12 N", "6 N"], answer: 0,
+    solution: r`$\vec F=(2-1+3;\,3+4-3;\,-1+5+0)=(4;4;4)$. Độ lớn $|\vec F|=\sqrt{4^2+4^2+4^2}=\sqrt{48}=4\sqrt3$ (N).`,
+  },
+  {
+    id: "B20", topic: "oxyz-vecto", kind: "Ứng dụng thực tế Oxyz", level: "VD", type: "short",
+    text: r`Hai flycam đang bay tại các vị trí có tọa độ $A(12;-5;10)$ và $B(4;10;10)$ trong hệ trục $Oxyz$ (đơn vị: mét). Khoảng cách giữa hai flycam lúc này bằng bao nhiêu mét?`,
+    shortAnswer: 17,
+    solution: r`$\overrightarrow{AB}=(-8;15;0)\Rightarrow AB=\sqrt{(-8)^2+15^2+0^2}=\sqrt{64+225}=\sqrt{289}=17$ (m).`,
+  },
+  {
+    id: "B21", topic: "oxyz-vecto", kind: "Mô hình thực tế Oxyz trong kiến trúc", level: "VDC", type: "tf",
+    text: r`Một căn phòng hình hộp chữ nhật dài $6$ m, rộng $4$ m, cao $3$ m. Gắn hệ trục $Oxyz$ có gốc $O(0;0;0)$ tại một góc sàn nhà, ba cạnh lần lượt theo $Ox,Oy,Oz$ ứng với $A(6;0;0)$, $B(0;4;0)$, $C(0;0;3)$. Một bóng đèn treo tại tâm trần nhà $I$. Xét các mệnh đề:`,
+    statements: [
+      { text: r`Tọa độ đỉnh đối diện với $O$ trên trần nhà là $(6;4;3)$.`, truth: true },
+      { text: r`Tọa độ bóng đèn $I$ là $(3;2;3)$.`, truth: true },
+      { text: r`Khoảng cách từ bóng đèn $I$ đến góc sàn nhà $O$ bằng $\sqrt{22}$ m.`, truth: true },
+      { text: r`Góc giữa vectơ $\overrightarrow{OI}$ và trục $Oz$ nhỏ hơn $45^\circ$.`, truth: false },
+    ],
+    solution: r`a) Đúng. b) Tâm trần nhà là trung điểm đường chéo nối $(0;0;3)$ và $(6;4;3)$ nên $I(3;2;3)$: Đúng. c) $OI=\sqrt{3^2+2^2+3^2}=\sqrt{22}$: Đúng. d) $\cos(\overrightarrow{OI},\vec k)=\dfrac{3}{\sqrt{22}}\approx0{,}64<\dfrac{\sqrt2}{2}\Rightarrow$ góc lớn hơn $45^\circ$: Sai.`,
+  },
+  {
+    id: "B22", topic: "oxyz-vecto", kind: "Thể tích tứ diện trong Oxyz", level: "VDC", type: "short",
+    text: r`Trong không gian $Oxyz$, cho tứ diện $ABCD$ với $A(1;0;0)$, $B(0;2;0)$, $C(0;0;3)$ và $D(2;2;3)$. Thể tích khối tứ diện $ABCD$ bằng bao nhiêu?`,
+    shortAnswer: 3,
+    solution: r`$\overrightarrow{AB}=(-1;2;0)$, $\overrightarrow{AC}=(-1;0;3)$, $\overrightarrow{AD}=(1;2;3)$. Tích có hướng $[\overrightarrow{AB},\overrightarrow{AC}]=(6;3;2)$. Vậy $V=\dfrac16|6\cdot1+3\cdot2+2\cdot3|=\dfrac{18}{6}=3$.`,
   },
 
   // ===== C. SỐ ĐẶC TRƯNG MẪU GHÉP NHÓM =====
@@ -402,6 +462,35 @@ export const QUESTIONS: Question[] = [
     ],
     solution: r`Giá trị đại diện: $49{,}5;\ 50{,}5;\ 51{,}5$. a) Do tính đối xứng, $\bar x_1=\bar x_2=50{,}5$: Đúng. b) $s_1^2=\dfrac{4\cdot1+12\cdot0+4\cdot1}{20}=0{,}4$: Đúng. c) $s_2^2=\dfrac{8\cdot1+4\cdot0+8\cdot1}{20}=0{,}8=2s_1^2$: Đúng. d) Vì $s_1^2<s_2^2$ nên dây chuyền I ổn định hơn: Sai.`,
   },
+  {
+    id: "C19", topic: "so-dac-trung", kind: "Ứng dụng thực tế: thể thao & độ lệch chuẩn", level: "VD", type: "mcq",
+    text: r`Thời gian chạy $100$ m (giây) của 20 vận động viên được ghép nhóm: $[11;12)$: 4; $[12;13)$: 10; $[13;14)$: 6. Độ lệch chuẩn $s$ của mẫu số liệu bằng`,
+    options: ["0,70", "0,49", "0,65", "0,82"], answer: 0,
+    solution: r`Giá trị đại diện: $11{,}5;\ 12{,}5;\ 13{,}5$. Số trung bình $\bar x=\dfrac{4\cdot11{,}5+10\cdot12{,}5+6\cdot13{,}5}{20}=12{,}6$. Phương sai $s^2=\dfrac{4(-1{,}1)^2+10(-0{,}1)^2+6(0{,}9)^2}{20}=\dfrac{9{,}8}{20}=0{,}49$. Vậy $s=\sqrt{0{,}49}=0{,}7$.`,
+  },
+  {
+    id: "C20", topic: "so-dac-trung", kind: "Ứng dụng thực tế: thống kê thu nhập", level: "VD", type: "short",
+    text: r`Mức lương (triệu đồng) của 40 nhân viên một công ty được thống kê: $[8;12)$: 8; $[12;16)$: 16; $[16;20)$: 12; $[20;24)$: 4. Tứ phân vị thứ ba $Q_3$ bằng bao nhiêu triệu đồng?`,
+    shortAnswer: 18,
+    solution: r`$n=40\Rightarrow\dfrac{3n}{4}=30$. Tần số tích lũy: $8;24;36;40$. $Q_3$ thuộc nhóm $[16;20)$: $Q_3=16+\dfrac{30-24}{12}\cdot4=18$ (triệu đồng).`,
+  },
+  {
+    id: "C21", topic: "so-dac-trung", kind: "Ứng dụng thực tế: phát hiện giá trị ngoại lệ", level: "VDC", type: "tf",
+    text: r`Tuổi thọ (giờ) của 40 bóng đèn được thống kê: $[800;1000)$: 6; $[1000;1200)$: 14; $[1200;1400)$: 12; $[1400;1600)$: 8. Một giá trị bị coi là ngoại lệ nếu nhỏ hơn $Q_1-1{,}5\Delta_Q$ hoặc lớn hơn $Q_3+1{,}5\Delta_Q$. Xét các mệnh đề:`,
+    statements: [
+      { text: r`$Q_1=\dfrac{7400}{7}\approx 1057{,}14$ giờ.`, truth: true },
+      { text: r`$Q_3=\dfrac{4100}{3}\approx 1366{,}67$ giờ.`, truth: true },
+      { text: r`Khoảng tứ phân vị $\Delta_Q < 320$ giờ.`, truth: true },
+      { text: r`Bóng đèn có tuổi thọ $1800$ giờ là giá trị ngoại lệ.`, truth: false },
+    ],
+    solution: r`a) $n/4=10\Rightarrow Q_1=1000+\frac{10-6}{14}\cdot200=1057{,}14$: Đúng. b) $3n/4=30\Rightarrow Q_3=1200+\frac{30-20}{12}\cdot200=1366{,}67$: Đúng. c) $\Delta_Q\approx 309{,}52<320$: Đúng. d) Ngưỡng trên $Q_3+1{,}5\Delta_Q\approx 1830{,}95>1800$ nên $1800$ không phải ngoại lệ: Sai.`,
+  },
+  {
+    id: "C22", topic: "so-dac-trung", kind: "Tính chất phương sai khi tịnh tiến", level: "VDC", type: "short",
+    text: r`Thời gian tự học mỗi tối (giờ) của một nhóm học sinh được ghép nhóm: $[0;1)$: 2; $[1;2)$: 6; $[2;3)$: 2. Nếu mỗi bạn đều tăng thời gian học thêm $0{,}5$ giờ mỗi tối thì phương sai của mẫu số liệu mới bằng bao nhiêu?`,
+    shortAnswer: 0.4,
+    solution: r`Khi cộng thêm cùng một hằng số $0{,}5$ vào mọi giá trị thì phương sai không đổi. Với mẫu ban đầu (đại diện $0{,}5;\ 1{,}5;\ 2{,}5$), $\bar x=1{,}5$, $s^2=\dfrac{2(-1)^2+6\cdot0+2(1)^2}{10}=0{,}4$.`,
+  },
 
   // ===== D. NGUYÊN HÀM & TÍCH PHÂN =====
   {
@@ -533,6 +622,35 @@ export const QUESTIONS: Question[] = [
     text: r`Một ô tô đang chạy với vận tốc $20$ m/s thì người lái đạp phanh; từ lúc đó ô tô chuyển động chậm dần đều với vận tốc $v(t)=-4t+20$ (m/s), với $t$ tính bằng giây kể từ lúc đạp phanh. Từ lúc đạp phanh đến khi dừng hẳn, ô tô đi thêm bao nhiêu mét?`,
     shortAnswer: 50,
     solution: r`Ô tô dừng hẳn khi $v(t)=0\Leftrightarrow t=5$ (s). Quãng đường đi thêm: $s=\int_0^5(-4t+20)\,dt=[-2t^2+20t]_0^5=-50+100=50$ (m).`,
+  },
+  {
+    id: "D20", topic: "nguyen-ham-tp", kind: "Ứng dụng thực tế: lưu lượng nước", level: "VD", type: "mcq",
+    text: r`Nước chảy vào một bể rỗng với tốc độ $v(t)=3t^2+4t$ (lít/phút), với $t$ tính bằng phút ($t\ge0$). Lượng nước có trong bể sau $4$ phút đầu tiên bằng`,
+    options: ["96 lít", "64 lít", "80 lít", "112 lít"], answer: 0,
+    solution: r`$V=\displaystyle\int_0^4(3t^2+4t)\,dt=\left[t^3+2t^2\right]_0^4=64+32=96$ (lít).`,
+  },
+  {
+    id: "D21", topic: "nguyen-ham-tp", kind: "Ứng dụng thực tế: diện tích thiết kế", level: "VDC", type: "short",
+    text: r`Một biển quảng cáo được giới hạn bởi hai đường parabol $y=x^2$ và $y=18-x^2$ (đơn vị trên mỗi trục là mét). Diện tích của biển quảng cáo đó bằng bao nhiêu $\text{m}^2$?`,
+    shortAnswer: 72,
+    solution: r`Hoành độ giao điểm: $x^2=18-x^2\Leftrightarrow x=\pm3$. $S=\displaystyle\int_{-3}^3(18-2x^2)\,dx=2\left[18x-\dfrac{2x^3}{3}\right]_0^3=2(54-18)=72$ ($\text{m}^2$).`,
+  },
+  {
+    id: "D22", topic: "nguyen-ham-tp", kind: "Ứng dụng thực tế: chuyển động đổi chiều", level: "VDC", type: "tf",
+    text: r`Một vật chuyển động thẳng với gia tốc $a(t)=6t-6$ ($\text{m/s}^2$). Tại thời điểm $t=0$, vận tốc của vật là $v(0)=0$ (m/s). Xét các mệnh đề:`,
+    statements: [
+      { text: r`Vận tốc của vật tại thời điểm $t$ là $v(t)=3t^2-6t$ (m/s).`, truth: true },
+      { text: r`Tại thời điểm $t=2$ giây, vật dừng lại tức thời.`, truth: true },
+      { text: r`Trong $2$ giây đầu tiên, quãng đường vật đi được bằng $4$ m.`, truth: true },
+      { text: r`Độ dịch chuyển của vật từ $t=0$ đến $t=3$ giây bằng $9$ m.`, truth: false },
+    ],
+    solution: r`a) $v(t)=\int(6t-6)dt=3t^2-6t+C$, $v(0)=0\Rightarrow C=0$: Đúng. b) $v(2)=12-12=0$: Đúng. c) Trên $[0;2]$, $v(t)\le0\Rightarrow s=\int_0^2(6t-3t^2)dt=[3t^2-t^3]_0^2=4$ m: Đúng. d) Độ dịch chuyển $\int_0^3(3t^2-6t)dt=[t^3-3t^2]_0^3=0\neq9$: Sai.`,
+  },
+  {
+    id: "D23", topic: "nguyen-ham-tp", kind: "Ứng dụng thực tế: chi phí cận biên", level: "VDC", type: "short",
+    text: r`Một nhà máy có chi phí cận biên khi sản xuất sản phẩm thứ $x$ là $C'(x)=0{,}6x+10$ (nghìn đồng/sản phẩm), với chi phí cố định ban đầu $C(0)=500$ (nghìn đồng). Tổng chi phí để sản xuất $20$ sản phẩm bằng bao nhiêu nghìn đồng?`,
+    shortAnswer: 820,
+    solution: r`$C(x)=\int(0{,}6x+10)\,dx=0{,}3x^2+10x+500$ (do $C(0)=500$). Khi $x=20$: $C(20)=0{,}3\cdot400+200+500=820$ (nghìn đồng).`,
   },
 
   // ===== E. PHƯƠNG TRÌNH MẶT PHẲNG, ĐƯỜNG THẲNG, MẶT CẦU =====
@@ -676,6 +794,35 @@ export const QUESTIONS: Question[] = [
     ],
     solution: r`a) $d(A,(P))=\dfrac{|1+4+6-2|}{3}=3$: Đúng. b) $H=(1+t;2+2t;3+2t)\in(P)\Rightarrow9t+9=0\Rightarrow t=-1\Rightarrow H(0;0;1)$: Đúng. c) $A'=2H-A=(-1;-2;-1)$: Đúng. d) Bán kính bằng $d(A,(P))=3\neq9$: Sai.`,
   },
+  {
+    id: "E20", topic: "oxyz-pt", kind: "Ứng dụng thực tế Oxyz: góc nghiêng đường ống", level: "VD", type: "mcq",
+    text: r`Trong không gian $Oxyz$ (đơn vị: mét), mặt đất là mặt phẳng $(Oxy):z=0$. Một đường ống thẳng đi qua hai điểm $A(1;2;3)$ và $B(4;2;0)$. Góc giữa đường ống và mặt đất bằng`,
+    options: [r`$30^\circ$`, r`$45^\circ$`, r`$60^\circ$`, r`$90^\circ$`], answer: 1,
+    solution: r`$\overrightarrow{AB}=(3;0;-3)$, VTPT mặt đất $\vec k=(0;0;1)$. $\sin\varphi=\dfrac{|3\cdot0+0\cdot0+(-3)\cdot1|}{\sqrt{9+0+9}\cdot1}=\dfrac{3}{3\sqrt2}=\dfrac{1}{\sqrt2}\Rightarrow\varphi=45^\circ$.`,
+  },
+  {
+    id: "E21", topic: "oxyz-pt", kind: "Ứng dụng thực tế Oxyz: vùng phủ sóng Wi-Fi", level: "VDC", type: "short",
+    text: r`Một bộ phát Wi-Fi đặt tại điểm $I(2;3;5)$ (đơn vị: mét) có vùng phủ sóng là hình cầu bán kính $R=13$ m. Mặt sàn nhà là mặt phẳng $(P):z=0$. Vùng phủ sóng trên mặt sàn là một hình tròn có diện tích bằng $k\pi$ ($\text{m}^2$). Tìm $k$.`,
+    shortAnswer: 144,
+    solution: r`Khoảng cách từ $I$ đến sàn $(P):z=0$ là $d=5$ m. Bán kính hình tròn giao tuyến trên sàn: $r=\sqrt{R^2-d^2}=\sqrt{13^2-5^2}=12$ m. Diện tích $S=\pi r^2=144\pi\Rightarrow k=144$.`,
+  },
+  {
+    id: "E22", topic: "oxyz-pt", kind: "Ứng dụng thực tế Oxyz: quỹ đạo máy bay", level: "VDC", type: "tf",
+    text: r`Một máy bay bay thẳng xuất phát từ $A(1;2;3)$ với vectơ vận tốc $\vec v=(2;-1;2)$ (đơn vị tọa độ: km, thời gian $t\ge0$ tính bằng phút). Trạm kiểm soát đặt tại $M(3;4;5)$. Xét các mệnh đề:`,
+    statements: [
+      { text: r`Vị trí của máy bay tại thời điểm $t$ phút là $P(1+2t;\,2-t;\,3+2t)$.`, truth: true },
+      { text: r`Tốc độ bay của máy bay bằng $3$ km/phút.`, truth: true },
+      { text: r`Tại thời điểm $t=1$ phút, máy bay cách trạm $M$ đúng $3$ km.`, truth: true },
+      { text: r`Máy bay không bao giờ đi qua mặt phẳng $(P):x+2y+z-8=0$.`, truth: false },
+    ],
+    solution: r`a) Đúng. b) $|\vec v|=\sqrt{4+1+4}=3$ km/phút: Đúng. c) Tại $t=1$, $P(3;1;5)\Rightarrow PM=\sqrt{0+(-3)^2+0}=3$ km: Đúng. d) Tại $t=0$, thay $A(1;2;3)$ vào $(P)$: $1+4+3-8=0$: Sai.`,
+  },
+  {
+    id: "E23", topic: "oxyz-pt", kind: "Khoảng cách hai đường thẳng chéo nhau", level: "VDC", type: "short",
+    text: r`Trong không gian $Oxyz$, cho hai đường thẳng $d_1:\begin{cases}x=t\\y=1\\z=0\end{cases}$ và $d_2:\begin{cases}x=0\\y=s\\z=3\end{cases}$. Khoảng cách giữa hai đường thẳng $d_1$ và $d_2$ bằng bao nhiêu?`,
+    shortAnswer: 3,
+    solution: r`$d_1$ nằm trong mặt phẳng $z=0$ và song song $Ox$; $d_2$ nằm trong mặt phẳng $z=3$ và song song $Oy$. Khoảng cách ngắn nhất giữa chúng đúng bằng khoảng cách giữa hai mặt phẳng song song $z=0$ và $z=3$, bằng $3$.`,
+  },
 
   // ===== F. XÁC SUẤT CÓ ĐIỀU KIỆN =====
   {
@@ -805,6 +952,35 @@ export const QUESTIONS: Question[] = [
       { text: r`Biết sản phẩm bị lỗi, phân xưởng III có xác suất gây lỗi cao nhất.`, truth: false },
     ],
     solution: r`a) $0{,}3\cdot0{,}04=0{,}012$: Đúng. b) $P(L)=0{,}5\cdot0{,}02+0{,}3\cdot0{,}04+0{,}2\cdot0{,}04=0{,}01+0{,}012+0{,}008=0{,}03$: Đúng. c) $P(II|L)=\dfrac{0{,}012}{0{,}03}=0{,}4$: Đúng. d) $P(I|L)=\dfrac13$, $P(II|L)=0{,}4$, $P(III|L)=\dfrac{4}{15}$ nên phân xưởng II cao nhất: Sai.`,
+  },
+  {
+    id: "F19", topic: "xs-dk", kind: "Ứng dụng thực tế: dự báo thời tiết", level: "VD", type: "mcq",
+    text: r`Tại một thành phố, xác suất trời mưa vào buổi sáng là $30\%$. Nếu trời mưa, xác suất kẹt xe là $80\%$; nếu trời không mưa, xác suất kẹt xe là $20\%$. Chọn ngẫu nhiên một buổi sáng, xác suất bị kẹt xe là`,
+    options: ["0,38", "0,50", "0,24", "0,42"], answer: 0,
+    solution: r`Theo công thức xác suất toàn phần: $P(K)=0{,}3\cdot0{,}8+0{,}7\cdot0{,}2=0{,}24+0{,}14=0{,}38$.`,
+  },
+  {
+    id: "F20", topic: "xs-dk", kind: "Ứng dụng thực tế Bayes: kiểm định nông sản", level: "VDC", type: "short",
+    text: r`Một lô xoài xuất khẩu gồm $75\%$ xoài loại I và $25\%$ xoài loại II. Tỉ lệ quả bị dập ở loại I là $4\%$, ở loại II là $8\%$. Chọn ngẫu nhiên một quả thấy bị dập. Xác suất quả đó thuộc loại II bằng bao nhiêu? (viết dạng số thập phân)`,
+    shortAnswer: 0.4,
+    solution: r`$P(D)=0{,}75\cdot0{,}04+0{,}25\cdot0{,}08=0{,}03+0{,}02=0{,}05$. $P(\text{Loại II}|D)=\dfrac{0{,}02}{0{,}05}=0{,}4$.`,
+  },
+  {
+    id: "F21", topic: "xs-dk", kind: "Ứng dụng thực tế: y tế và bảo hiểm", level: "VDC", type: "tf",
+    text: r`Một phòng khám thống kê thấy $20\%$ bệnh nhân đến khám có bệnh nền tim mạch. Trong số người có bệnh nền, tỉ lệ cần nhập viện là $60\%$; trong số người không có bệnh nền, tỉ lệ cần nhập viện là $10\%$. Xét các mệnh đề:`,
+    statements: [
+      { text: r`Xác suất một bệnh nhân vừa có bệnh nền vừa phải nhập viện là $0{,}12$.`, truth: true },
+      { text: r`Xác suất một bệnh nhân bất kỳ phải nhập viện là $0{,}20$.`, truth: true },
+      { text: r`Biết bệnh nhân phải nhập viện, xác suất người đó có bệnh nền tim mạch là $0{,}60$.`, truth: true },
+      { text: r`Biết bệnh nhân không phải nhập viện, xác suất người đó có bệnh nền lớn hơn $0{,}15$.`, truth: false },
+    ],
+    solution: r`a) $0{,}2\cdot0{,}6=0{,}12$: Đúng. b) $P(N)=0{,}12+0{,}8\cdot0{,}1=0{,}20$: Đúng. c) $P(B|N)=\dfrac{0{,}12}{0{,}20}=0{,}60$: Đúng. d) $P(B|\overline{N})=\dfrac{0{,}2\cdot0{,}4}{0{,}80}=0{,}10<0{,}15$: Sai.`,
+  },
+  {
+    id: "F22", topic: "xs-dk", kind: "Lấy không hoàn lại & Bayes", level: "VDC", type: "short",
+    text: r`Một ngân hàng câu hỏi có $6$ câu dễ và $4$ câu khó. Hệ thống chọn ngẫu nhiên lần lượt không hoàn lại $2$ câu để kiểm tra. Biết câu thứ hai được chọn là câu khó, xác suất để câu thứ nhất cũng là câu khó bằng $\dfrac{a}{b}$ (phân số tối giản). Tính $a+b$.`,
+    shortAnswer: 4,
+    solution: r`$P(K_1\cap K_2)=\dfrac{4}{10}\cdot\dfrac{3}{9}=\dfrac{12}{90}$. $P(K_2)=\dfrac{6}{10}\cdot\dfrac{4}{9}+\dfrac{4}{10}\cdot\dfrac{3}{9}=\dfrac{36}{90}$. Vậy $P(K_1|K_2)=\dfrac{12}{36}=\dfrac13$, suy ra $a+b=1+3=4$.`,
   },
 ];
 

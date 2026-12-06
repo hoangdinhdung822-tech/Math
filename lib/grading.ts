@@ -3,6 +3,14 @@ import type { Answer, Level, Question, TopicId } from "./types";
 export interface BuildExamOptions {
   topics?: TopicId[];
   preferLevels?: Level[];
+  preferRealWorld?: boolean;
+}
+
+const REAL_WORLD_REGEX =
+  /thực tế|tối ưu|doanh thu|lợi nhuận|chi phí|vận tốc|quãng đường|chuyển động|gia tốc|radar|flycam|wi-fi|máy bay|bể|hộp|cổng|biển quảng cáo|nhà máy|dây chuyền|bệnh|xét nghiệm|phòng khám|nông sản|thời tiết|kẹt xe|vận động viên|nhân viên|bóng đèn|căn phòng|đường ống|vi khuẩn|thuốc/i;
+
+export function isRealWorldQuestion(q: Question): boolean {
+  return REAL_WORLD_REGEX.test(q.kind) || REAL_WORLD_REGEX.test(q.text);
 }
 
 export interface ExamFormat {
@@ -100,22 +108,34 @@ export function buildExam(bank: Question[], fmt: ExamFormat, seed?: number, opti
     const byType = scopedBank.filter((q) => q.type === p.type);
     const partSeed = seed === undefined ? undefined : seed + idx * 97;
 
+    const matchesPriority = (q: Question) => {
+      const levelOk = !options?.preferLevels?.length || options.preferLevels.includes(q.level);
+      const rwOk = !options?.preferRealWorld || isRealWorldQuestion(q);
+      return levelOk && rwOk;
+    };
+
     let orderedPool: Question[];
-    if (options?.preferLevels?.length) {
-      const pref = shuffle(
-        byType.filter((q) => options.preferLevels!.includes(q.level)),
-        partSeed
+    if (options?.preferLevels?.length || options?.preferRealWorld) {
+      const tier1 = shuffle(byType.filter(matchesPriority), partSeed);
+      const tier2 = shuffle(
+        byType.filter(
+          (q) =>
+            !matchesPriority(q) &&
+            ((options?.preferRealWorld && isRealWorldQuestion(q)) ||
+              (options?.preferLevels?.length && options.preferLevels.includes(q.level)))
+        ),
+        partSeed === undefined ? undefined : partSeed + 19
       );
-      const rest = shuffle(
-        byType.filter((q) => !options.preferLevels!.includes(q.level)),
-        partSeed === undefined ? undefined : partSeed + 31
+      const tier3 = shuffle(
+        byType.filter((q) => !tier1.includes(q) && !tier2.includes(q)),
+        partSeed === undefined ? undefined : partSeed + 37
       );
-      orderedPool = [...pref, ...rest];
+      orderedPool = [...tier1, ...tier2, ...tier3];
     } else {
       orderedPool = shuffle(byType, partSeed);
     }
 
-    // Ưu tiên phân bố chuyên đề đều nhau; nếu có preferLevels thì vẫn giữ ưu tiên mức độ trước
+    // Ưu tiên phân bố chuyên đề đều nhau theo từng tầng ưu tiên
     const pickBalanced = (list: Question[], limit: number) => {
       const byTopic = new Map<string, Question[]>();
       list.forEach((q) => byTopic.set(q.topic, [...(byTopic.get(q.topic) ?? []), q]));
@@ -130,10 +150,10 @@ export function buildExam(bank: Question[], fmt: ExamFormat, seed?: number, opti
     };
 
     let out: Question[];
-    if (options?.preferLevels?.length) {
-      const prefSet = new Set(options.preferLevels);
-      const prefPart = orderedPool.filter((q) => prefSet.has(q.level));
-      const restPart = orderedPool.filter((q) => !prefSet.has(q.level));
+    if (options?.preferLevels?.length || options?.preferRealWorld) {
+      const prioritySet = new Set(byType.filter(matchesPriority).map((q) => q.id));
+      const prefPart = orderedPool.filter((q) => prioritySet.has(q.id));
+      const restPart = orderedPool.filter((q) => !prioritySet.has(q.id));
       out = pickBalanced(prefPart, p.count);
       if (out.length < p.count) {
         out.push(...pickBalanced(restPart, p.count - out.length));
