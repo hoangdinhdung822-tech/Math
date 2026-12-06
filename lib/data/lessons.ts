@@ -34,11 +34,47 @@ export const LESSONS: Lesson[] = [
     mindmap: {
       root: "Khảo sát hàm số",
       branches: [
-        { label: "Tính đơn điệu", children: ["Xét dấu f'(x)", "Bảng biến thiên"] },
-        { label: "Cực trị", children: ["f' đổi dấu", "Dùng f''(x)"] },
-        { label: "GTLN – GTNN", children: ["Trên đoạn [a;b]", "Trên khoảng (BBT)"] },
-        { label: "Tiệm cận", children: ["Đứng: giới hạn ±∞", "Ngang: giới hạn ở ∞", "Xiên: y = ax + b"] },
-        { label: "Vẽ đồ thị", children: ["Giao trục", "Điểm đặc biệt", "Đối xứng"] },
+        {
+          label: "Tính đơn điệu",
+          children: [
+            r`Tìm TXĐ $D$, tính $f'(x)$`,
+            r`$f'(x)\ge 0$ trên $K \Rightarrow$ đồng biến`,
+            r`$f'(x)\le 0$ trên $K \Rightarrow$ nghịch biến`,
+            r`Không dùng dấu $\cup$ khi kết luận`,
+          ],
+        },
+        {
+          label: "Cực trị",
+          children: [
+            r`$f'(x_0)=0$ và $f'$ đổi dấu qua $x_0$`,
+            r`$f''(x_0)<0 \Rightarrow$ CĐ; $f''(x_0)>0 \Rightarrow$ CT`,
+            r`Phân biệt điểm $x_0$ và giá trị $y(x_0)$`,
+          ],
+        },
+        {
+          label: "GTLN – GTNN",
+          children: [
+            r`Trên $[a;b]$: so sánh $f(a), f(b), f(x_i)$`,
+            r`Trên khoảng: lập bảng biến thiên`,
+            r`Bài toán tối ưu doanh thu, diện tích`,
+          ],
+        },
+        {
+          label: "Tiệm cận",
+          children: [
+            r`TCĐ $x=x_0$: $\lim_{x\to x_0^\pm}f(x)=\pm\infty$`,
+            r`TCN $y=y_0$: $\lim_{x\to\pm\infty}f(x)=y_0$`,
+            r`TCX $y=ax+b$ ($a=\lim\frac{f(x)}{x}\neq0$)`,
+          ],
+        },
+        {
+          label: "Đồ thị & Tương giao",
+          children: [
+            r`Giao $Ox, Oy$ & điểm đặc biệt`,
+            r`Tâm đối xứng (bậc 3, phân thức)`,
+            r`Số nghiệm $f(x)=m$ qua đồ thị`,
+          ],
+        },
       ],
     },
     types: [
@@ -108,12 +144,41 @@ export const LESSONS: Lesson[] = [
       { name: "Trung điểm, trọng tâm", latex: r`M=\left(\tfrac{x_A+x_B}{2};\tfrac{y_A+y_B}{2};\tfrac{z_A+z_B}{2}\right);\ G=\left(\tfrac{x_A+x_B+x_C}{3};\tfrac{y_A+y_B+y_C}{3};\tfrac{z_A+z_B+z_C}{3}\right)` },
     ],
     mindmap: {
-      root: "Oxyz",
+      root: "Vectơ & Tọa độ Oxyz",
       branches: [
-        { label: "Tọa độ", children: ["Điểm M(x;y;z)", "Vectơ (x;y;z)"] },
-        { label: "Phép toán", children: ["Cộng, trừ", "Nhân với số"] },
-        { label: "Tích vô hướng", children: ["Độ dài", "Góc", "Vuông góc: a·b=0"] },
-        { label: "Ứng dụng", children: ["Trung điểm", "Trọng tâm", "Tam giác"] },
+        {
+          label: "Tọa độ điểm & Vectơ",
+          children: [
+            r`$\overrightarrow{AB}=(x_B-x_A;y_B-y_A;z_B-z_A)$`,
+            r`Trung điểm $M=\frac{A+B}{2}$`,
+            r`Trọng tâm $G=\frac{A+B+C}{3}$`,
+            r`Chiếu lên $(Oxy)$ cho $z=0$`,
+          ],
+        },
+        {
+          label: "Phép toán & Độ dài",
+          children: [
+            r`$\vec a\pm\vec b=(x_1\pm x_2;y_1\pm y_2;z_1\pm z_2)$`,
+            r`$|\vec a|=\sqrt{x^2+y^2+z^2}$`,
+            r`Hình bình hành: $\overrightarrow{AB}=\overrightarrow{DC}$`,
+          ],
+        },
+        {
+          label: "Tích vô hướng",
+          children: [
+            r`$\vec a\cdot\vec b=x_1x_2+y_1y_2+z_1z_2$`,
+            r`Vuông góc $\Leftrightarrow \vec a\cdot\vec b=0$`,
+            r`$\cos(\vec a,\vec b)=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}$`,
+          ],
+        },
+        {
+          label: "Tích có hướng & Hình khối",
+          children: [
+            r`$[\vec a,\vec b]=(a_2b_3-a_3b_2;\dots)$`,
+            r`$S_{\triangle ABC}=\frac12|[\overrightarrow{AB},\overrightarrow{AC}]|$`,
+            r`$V_{ABCD}=\frac16|[\overrightarrow{AB},\overrightarrow{AC}]\cdot\overrightarrow{AD}|$`,
+          ],
+        },
       ],
     },
     types: [
@@ -168,11 +233,40 @@ export const LESSONS: Lesson[] = [
       { name: "Độ lệch chuẩn", latex: r`s=\sqrt{s^2}` },
     ],
     mindmap: {
-      root: "Mẫu ghép nhóm",
+      root: "Số đặc trưng ghép nhóm",
       branches: [
-        { label: "Giá trị đại diện", children: ["Trung điểm nhóm"] },
-        { label: "Đo mức độ phân tán", children: ["Khoảng biến thiên R", "Khoảng tứ phân vị ΔQ", "Phương sai", "Độ lệch chuẩn"] },
-        { label: "Ứng dụng", children: ["So sánh hai mẫu", "Nhận xét độ đồng đều"] },
+        {
+          label: "Bảng tần số ghép nhóm",
+          children: [
+            r`Giá trị đại diện $c_i=\frac{u_i+u_{i+1}}{2}$`,
+            r`Tần số tích lũy $C_i$`,
+            r`Số trung bình $\bar x=\frac{1}{n}\sum n_ic_i$`,
+          ],
+        },
+        {
+          label: "Biến thiên & Tứ phân vị",
+          children: [
+            r`Khoảng biến thiên $R=u_{k+1}-u_1$`,
+            r`$Q_1$: nhóm đầu có $C_m\ge\frac{n}{4}$`,
+            r`$Q_3$: nhóm đầu có $C_p\ge\frac{3n}{4}$`,
+            r`$\Delta_Q=Q_3-Q_1$ (ít bị ngoại lệ)`,
+          ],
+        },
+        {
+          label: "Phương sai & Độ lệch chuẩn",
+          children: [
+            r`$s^2=\frac{1}{n}\sum n_ic_i^2-\bar x^2$`,
+            r`Độ lệch chuẩn $s=\sqrt{s^2}$`,
+            r`Cộng thêm $k \Rightarrow s^2$ không đổi`,
+          ],
+        },
+        {
+          label: "So sánh & Ngoại lệ",
+          children: [
+            r`$s$ càng nhỏ $\Rightarrow$ càng đồng đều`,
+            r`Ngoại lệ: $<Q_1-1{,}5\Delta_Q$ hoặc $>Q_3+1{,}5\Delta_Q$`,
+          ],
+        },
       ],
     },
     types: [
@@ -232,9 +326,40 @@ export const LESSONS: Lesson[] = [
     mindmap: {
       root: "Nguyên hàm – Tích phân",
       branches: [
-        { label: "Nguyên hàm", children: ["Bảng nguyên hàm", "Đổi biến", "Từng phần"] },
-        { label: "Tích phân", children: ["Newton–Leibniz", "Tính chất"] },
-        { label: "Ứng dụng", children: ["Diện tích", "Thể tích", "Quãng đường"] },
+        {
+          label: "Nguyên hàm cơ bản",
+          children: [
+            r`$\int x^\alpha dx=\frac{x^{\alpha+1}}{\alpha+1}+C$ ($\alpha\neq-1$)`,
+            r`$\int\frac{1}{x}dx=\ln|x|+C$`,
+            r`$\int e^{ax}dx=\frac{1}{a}e^{ax}+C$`,
+            r`$\int\cos x\,dx=\sin x+C$; $\int\sin x\,dx=-\cos x+C$`,
+          ],
+        },
+        {
+          label: "Phương pháp tính",
+          children: [
+            r`Đổi biến: đặt $u=u(x)\Rightarrow du=u'(x)dx$`,
+            r`Từng phần: $\int u\,dv=uv-\int v\,du$`,
+            r`Kiểm tra lại: $F'(x)=f(x)$`,
+          ],
+        },
+        {
+          label: "Tích phân xác định",
+          children: [
+            r`Newton–Leibniz: $\int_a^b f(x)dx=F(b)-F(a)$`,
+            r`Đổi biến nhớ đổi cận $a\to u(a)$`,
+            r`Tách cận: $\int_a^c+\int_c^b=\int_a^b$`,
+          ],
+        },
+        {
+          label: "Ứng dụng thực tiễn",
+          children: [
+            r`Diện tích: $S=\int_a^b|f(x)-g(x)|dx$`,
+            r`Tròn xoay $Ox$: $V=\pi\int_a^b[f(x)]^2dx$`,
+            r`Thiết diện: $V=\int_a^b S(x)dx$`,
+            r`Quãng đường: $s=\int_{t_1}^{t_2}|v(t)|dt$`,
+          ],
+        },
       ],
     },
     types: [
@@ -302,11 +427,41 @@ export const LESSONS: Lesson[] = [
       { name: "Khoảng cách điểm – mặt phẳng", latex: r`d(M,(P))=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}` },
     ],
     mindmap: {
-      root: "PT trong không gian",
+      root: "Phương trình trong Oxyz",
       branches: [
-        { label: "Mặt phẳng", children: ["VTPT", "Khoảng cách", "Vị trí tương đối"] },
-        { label: "Đường thẳng", children: ["VTCP", "Tham số", "Giao điểm"] },
-        { label: "Mặt cầu", children: ["Tâm – bán kính", "Tiếp xúc mặt phẳng: R = d"] },
+        {
+          label: "Mặt phẳng (P)",
+          children: [
+            r`$Ax+By+Cz+D=0$, VTPT $\vec n=(A;B;C)$`,
+            r`Đoạn chắn: $\frac{x}{a}+\frac{y}{b}+\frac{z}{c}=1$`,
+            r`$d(M,(P))=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}$`,
+          ],
+        },
+        {
+          label: "Đường thẳng d",
+          children: [
+            r`Tham số: $x=x_0+at,\ y=y_0+bt,\ z=z_0+ct$`,
+            r`Chính tắc: $\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$`,
+            r`Góc $(d,(P))$: $\sin\varphi=\frac{|\vec u_d\cdot\vec n_P|}{|\vec u_d||\vec n_P|}$`,
+          ],
+        },
+        {
+          label: "Mặt cầu (S)",
+          children: [
+            r`$(x-a)^2+(y-b)^2+(z-c)^2=R^2$`,
+            r`$R=\sqrt{a^2+b^2+c^2-d}$`,
+            r`Tiếp xúc $(P)$: $R=d(I,(P))$`,
+            r`Cắt $(P)$ theo đường tròn: $r=\sqrt{R^2-d^2}$`,
+          ],
+        },
+        {
+          label: "Vị trí & Hình chiếu",
+          children: [
+            r`Giao $d\cap(P)$: thế tham số vào $(P)$`,
+            r`Hình chiếu & đối xứng qua $(P)$`,
+            r`Khoảng cách 2 mặt phẳng song song`,
+          ],
+        },
       ],
     },
     types: [
@@ -367,10 +522,37 @@ export const LESSONS: Lesson[] = [
     mindmap: {
       root: "Xác suất có điều kiện",
       branches: [
-        { label: "Định nghĩa", children: ["P(A|B)=P(AB)/P(B)"] },
-        { label: "Công thức", children: ["Nhân", "Toàn phần", "Bayes"] },
-        { label: "Độc lập", children: ["P(AB)=P(A)P(B)"] },
-        { label: "Công cụ", children: ["Sơ đồ cây", "Bảng hai chiều"] },
+        {
+          label: "Định nghĩa cơ bản",
+          children: [
+            r`$P(A|B)=\frac{P(AB)}{P(B)}$ ($P(B)>0$)`,
+            r`Biến cố đối: $P(\overline{A}|B)=1-P(A|B)$`,
+            r`Không hoàn lại: thu hẹp không gian mẫu`,
+          ],
+        },
+        {
+          label: "Quy tắc nhân & Độc lập",
+          children: [
+            r`$P(AB)=P(A)P(B|A)=P(B)P(A|B)$`,
+            r`Độc lập $\Leftrightarrow P(AB)=P(A)P(B)$`,
+            r`Độc lập $\Rightarrow P(A|B)=P(A)$`,
+          ],
+        },
+        {
+          label: "Xác suất toàn phần",
+          children: [
+            r`$P(A)=P(B)P(A|B)+P(\overline{B})P(A|\overline{B})$`,
+            r`Cộng xác suất các nhánh dẫn tới $A$`,
+          ],
+        },
+        {
+          label: "Công thức Bayes & Sơ đồ cây",
+          children: [
+            r`$P(B|A)=\frac{P(B)P(A|B)}{P(A)}$`,
+            r`Sơ đồ cây: nhân dọc nhánh, cộng giữa nhánh`,
+            r`Ứng dụng: xét nghiệm y tế, kiểm định lỗi`,
+          ],
+        },
       ],
     },
     types: [
