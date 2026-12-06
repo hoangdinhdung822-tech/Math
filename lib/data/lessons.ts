@@ -19,6 +19,7 @@ export const LESSONS: Lesson[] = [
       { term: "GTLN, GTNN", text: r`$M=\max_{[a;b]}f$ nếu $f(x)\le M\ \forall x$ và tồn tại $x_0$ để $f(x_0)=M$. Tương tự cho GTNN.` },
       { term: "Tiệm cận ngang", text: r`Đường thẳng $y=y_0$ là TCN nếu $\lim_{x\to+\infty}f(x)=y_0$ hoặc $\lim_{x\to-\infty}f(x)=y_0$.` },
       { term: "Tiệm cận đứng", text: r`Đường thẳng $x=x_0$ là TCĐ nếu ít nhất một trong các giới hạn một phía của $f(x)$ tại $x_0$ bằng $\pm\infty$.` },
+      { term: "Tiệm cận xiên", text: r`Đường thẳng $y=ax+b$ ($a\ne0$) là TCX nếu $\lim_{x\to+\infty}[f(x)-(ax+b)]=0$ hoặc $\lim_{x\to-\infty}[f(x)-(ax+b)]=0$.` },
     ],
     formulas: [
       { name: "Điều kiện đơn điệu", latex: r`f'(x)>0\ \forall x\in K\Rightarrow f\text{ đồng biến};\quad f'(x)<0\Rightarrow f\text{ nghịch biến}` },
@@ -26,6 +27,9 @@ export const LESSONS: Lesson[] = [
       { name: "Điều kiện đủ (đạo hàm cấp hai)", latex: r`f'(x_0)=0,\ f''(x_0)<0\Rightarrow\text{cực đại};\ f''(x_0)>0\Rightarrow\text{cực tiểu}` },
       { name: "Hàm bậc ba $y=ax^3+bx^2+cx+d$", latex: r`y'=3ax^2+2bx+c` },
       { name: "Hàm phân thức $y=\\frac{ax+b}{cx+d}$", latex: r`TCĐ:\ x=-\frac dc;\quad TCN:\ y=\frac ac\quad(c\ne0,\ ad-bc\ne0)` },
+      { name: "Tiệm cận đứng (tổng quát)", latex: r`x=x_0\text{ là TCĐ}\Leftrightarrow \lim_{x\to x_0^+}f(x)=\pm\infty\ \text{hoặc}\ \lim_{x\to x_0^-}f(x)=\pm\infty` },
+      { name: "Tiệm cận ngang (tổng quát)", latex: r`y=y_0\text{ là TCN}\Leftrightarrow \lim_{x\to+\infty}f(x)=y_0\ \text{hoặc}\ \lim_{x\to-\infty}f(x)=y_0` },
+      { name: "Tiệm cận xiên", latex: r`y=ax+b\ (a\ne0):\quad a=\lim_{x\to\pm\infty}\frac{f(x)}{x},\quad b=\lim_{x\to\pm\infty}\big[f(x)-ax\big]` },
     ],
     mindmap: {
       root: "Khảo sát hàm số",
@@ -33,7 +37,7 @@ export const LESSONS: Lesson[] = [
         { label: "Tính đơn điệu", children: ["Xét dấu f'(x)", "Bảng biến thiên"] },
         { label: "Cực trị", children: ["f' đổi dấu", "Dùng f''(x)"] },
         { label: "GTLN – GTNN", children: ["Trên đoạn [a;b]", "Trên khoảng (BBT)"] },
-        { label: "Tiệm cận", children: ["Đứng: giới hạn ±∞", "Ngang: giới hạn ở ∞"] },
+        { label: "Tiệm cận", children: ["Đứng: giới hạn ±∞", "Ngang: giới hạn ở ∞", "Xiên: y = ax + b"] },
         { label: "Vẽ đồ thị", children: ["Giao trục", "Điểm đặc biệt", "Đối xứng"] },
       ],
     },
