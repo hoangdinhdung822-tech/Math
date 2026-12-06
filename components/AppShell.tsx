@@ -54,10 +54,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100">
-      {/* Background decorative mesh */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-electric/15 blur-3xl dark:bg-electric/20" />
-        <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-tech/10 blur-3xl dark:bg-tech/15" />
+      {/* Background decorative mesh + math grid */}
+      <div className="bg-math-grid pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="animate-floatSlow absolute -left-24 -top-24 h-96 w-96 rounded-full bg-electric/15 blur-3xl dark:bg-electric/25" />
+        <div className="animate-floatSlow absolute right-0 top-1/3 h-[28rem] w-[28rem] rounded-full bg-tech/15 blur-3xl [animation-delay:3s] dark:bg-tech/20" />
+        <div className="animate-floatSlow absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl [animation-delay:6s] dark:bg-cyan-500/10" />
       </div>
 
       {/* Offline Banner */}
@@ -101,8 +102,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto flex max-w-[1440px]">
         {/* Desktop Sidebar */}
         <aside className="sticky top-0 hidden h-screen w-68 shrink-0 flex-col border-r border-slate-200/80 bg-white/80 p-4 backdrop-blur-xl dark:border-white/10 dark:bg-navy-900/60 lg:flex">
-          <Link href="/" className="mb-6 flex items-center gap-3 px-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-electric to-tech text-white shadow-lg shadow-electric/30">
+          <Link href="/" className="group mb-6 flex items-center gap-3 px-2">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-electric to-tech text-white shadow-lg shadow-electric/30 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-6">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
@@ -113,7 +114,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </Link>
 
-          <nav className="flex-1 space-y-1 overflow-y-auto">
+          <nav className="flex-1 space-y-1 overflow-y-auto pr-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
@@ -121,16 +122,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+                  className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
                     active
                       ? "bg-gradient-to-r from-electric to-tech text-white shadow-md shadow-electric/25"
                       : item.highlight
-                      ? "bg-tech/10 text-tech-600 hover:bg-tech/20 dark:text-tech-400"
-                      : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-navy-800/70"
+                      ? "bg-tech/10 text-tech-600 hover:translate-x-1 hover:bg-tech/20 dark:text-tech-400"
+                      : "text-slate-600 hover:translate-x-1 hover:bg-slate-100/90 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-navy-800/70 dark:hover:text-white"
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span>{item.label}</span>
+                  <Icon
+                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                      active ? "scale-110" : "group-hover:scale-110"
+                    }`}
+                  />
+                  <span className="flex-1">{item.label}</span>
+                  {item.highlight && !active && (
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-tech" />
+                  )}
                 </Link>
               );
             })}
@@ -177,8 +185,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Mobile Drawer */}
         {open && (
           <div className="fixed inset-0 z-50 flex lg:hidden">
-            <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
-            <div className="relative z-10 flex w-72 flex-col bg-white p-4 shadow-2xl dark:bg-navy-900">
+            <div className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onClick={() => setOpen(false)} />
+            <div className="animate-slideInLeft relative z-10 flex w-72 flex-col bg-white p-4 shadow-2xl dark:bg-navy-900">
               <div className="mb-4 flex items-center justify-between">
                 <span className="font-extrabold text-electric">MATHVERSE AI</span>
                 <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-1">
@@ -212,7 +220,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Main Content */}
         <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-          <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+          <main key={pathname} className="animate-fadeUp flex-1 px-4 py-6 sm:px-6 lg:px-8">
+            {children}
+          </main>
           <footer className="border-t border-slate-200/80 px-4 py-4 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400 sm:px-6 lg:px-8">
             Website được phát triển bởi <span className="font-semibold text-slate-700 dark:text-slate-200">Hoàng Đình Dũng – 11A1</span>.
           </footer>

@@ -13,20 +13,58 @@
   }
 }
 
+.bg-math-grid {
+  background-image:
+    linear-gradient(to right, rgba(100, 116, 139, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 116, 139, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .bg-math-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
 .glass-card {
-  @apply rounded-2xl border border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-navy-900/75 dark:shadow-lg dark:shadow-black/20;
+  @apply rounded-2xl border border-slate-200/80 bg-white/85 shadow-sm backdrop-blur-xl transition-all duration-300 dark:border-white/10 dark:bg-navy-900/75 dark:shadow-lg dark:shadow-black/25;
+}
+
+.card-interactive {
+  @apply glass-card hover:-translate-y-1 hover:border-electric/45 hover:shadow-lg hover:shadow-electric/10 dark:hover:border-electric/50 dark:hover:shadow-electric/15;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-electric to-tech px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-electric/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-electric to-tech px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-electric/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-electric/35 hover:brightness-110 active:translate-y-0 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-white/15 dark:bg-navy-800/80 dark:text-slate-200 dark:hover:bg-navy-700/80;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white/90 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-electric/35 hover:bg-slate-50 hover:shadow active:translate-y-0 active:scale-[0.98] dark:border-white/15 dark:bg-navy-800/80 dark:text-slate-200 dark:hover:border-electric/40 dark:hover:bg-navy-700/80;
 }
 
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300/80 hover:bg-slate-400 dark:bg-navy-700 dark:hover:bg-electric/60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

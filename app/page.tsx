@@ -88,31 +88,43 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6 animate-fadeUp">
       {/* HERO BANNER */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-electric-600 p-6 text-white shadow-xl sm:p-8">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-tech/30 blur-3xl" />
+      <section className="animate-gradientMove relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-800 to-electric-600 bg-[length:200%_200%] p-6 text-white shadow-2xl shadow-electric/20 sm:p-8">
+        <div className="animate-floatSlow pointer-events-none absolute -right-12 -top-12 h-72 w-72 rounded-full bg-tech/35 blur-3xl" />
+        <div className="animate-floatSlow pointer-events-none absolute -bottom-16 left-1/4 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl [animation-delay:4s]" />
+        {/* Floating decorative math glyphs */}
+        <span className="animate-float pointer-events-none absolute right-1/3 top-6 hidden select-none font-serif text-3xl font-bold text-white/10 lg:block">
+          ∫
+        </span>
+        <span className="animate-float pointer-events-none absolute bottom-6 right-1/4 hidden select-none font-serif text-2xl font-bold text-white/10 [animation-delay:2s] lg:block">
+          ∑
+        </span>
+        <span className="animate-float pointer-events-none absolute left-1/2 top-1/2 hidden select-none font-serif text-2xl font-bold text-white/10 [animation-delay:3.5s] lg:block">
+          π
+        </span>
+
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/15 px-3.5 py-1 text-xs font-semibold backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-300" />
               Hội thi STEM: Sáng tạo cùng AI • Toán 12 THPT
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
               Xin chào, {user ? user.name : "bạn học sinh lớp 12"}!
             </h1>
-            <p className="text-sm text-blue-100/90 sm:text-base">
-              Chào mừng đến với <strong>MATHVERSE AI</strong> — nền tảng ôn thi tốt nghiệp THPT thông minh giúp bạn hiểu bản chất Toán học, phát hiện lỗ hổng kiến thức và tối ưu lộ trình học cá nhân hóa.
+            <p className="text-sm leading-relaxed text-blue-100/90 sm:text-base">
+              Chào mừng đến với <strong className="text-white">MATHVERSE AI</strong> — nền tảng ôn thi tốt nghiệp THPT thông minh giúp bạn hiểu bản chất Toán học, phát hiện lỗ hổng kiến thức và tối ưu lộ trình học cá nhân hóa.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
-              <Link href="/gia-su" className="btn-primary bg-white !text-navy-900 hover:bg-blue-50">
+              <Link href="/gia-su" className="btn-primary bg-white !text-navy-900 shadow-lg shadow-black/20 hover:bg-blue-50">
                 <Bot className="h-4 w-4" />
                 Hỏi AI Gia sư ngay
               </Link>
               <Link
                 href="/thi-thu"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:scale-[0.98]"
               >
                 Vào phòng thi thử
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>
@@ -153,8 +165,13 @@ export default function DashboardPage() {
                   { v: countdown.mins, l: "Phút" },
                   { v: countdown.secs, l: "Giây" },
                 ].map((c) => (
-                  <div key={c.l} className="rounded-xl bg-white/10 py-2">
-                    <div className="font-mono text-xl font-extrabold">{String(c.v).padStart(2, "0")}</div>
+                  <div
+                    key={c.l}
+                    className="rounded-xl border border-white/10 bg-white/10 py-2 transition-transform duration-200 hover:scale-105 hover:bg-white/15"
+                  >
+                    <div className="font-mono text-xl font-extrabold tabular-nums">
+                      {String(c.v).padStart(2, "0")}
+                    </div>
                     <div className="text-[10px] text-blue-200">{c.l}</div>
                   </div>
                 ))}
@@ -167,21 +184,29 @@ export default function DashboardPage() {
 
       {/* QUICK ACCESS */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {QUICK_ACTIONS.map((q) => {
+        {QUICK_ACTIONS.map((q, idx) => {
           const Icon = q.icon;
           return (
             <Link
               key={q.href}
               href={q.href}
-              className="glass-card group flex flex-col justify-between p-4 transition hover:-translate-y-0.5 hover:border-electric/50"
+              style={{ animationDelay: `${idx * 60}ms` }}
+              className="card-interactive animate-fadeUp group relative flex flex-col justify-between overflow-hidden p-4"
             >
-              <div className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${q.color} text-white shadow`}>
+              <div
+                className={`mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${q.color} text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}
+              >
                 <Icon className="h-5 w-5" />
               </div>
               <div>
-                <div className="font-bold text-slate-900 group-hover:text-electric dark:text-white">{q.label}</div>
+                <div className="font-bold text-slate-900 transition-colors group-hover:text-electric dark:text-white">
+                  {q.label}
+                </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">{q.desc}</div>
               </div>
+              <div
+                className={`absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r ${q.color} transition-transform duration-300 group-hover:scale-x-100`}
+              />
             </Link>
           );
         })}
@@ -189,22 +214,29 @@ export default function DashboardPage() {
 
       {/* 4 KPI CARDS (100% REAL USER DATA) */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="glass-card p-5">
+        <div className="card-interactive p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>Tiến độ ôn tập lý thuyết</span>
-            <BookOpen className="h-4 w-4 text-electric" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-electric/10 text-electric">
+              <BookOpen className="h-4 w-4" />
+            </span>
           </div>
           <div className="mt-2 text-2xl font-extrabold">{lessonProgressPct}%</div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-navy-800">
-            <div className="h-full rounded-full bg-gradient-to-r from-electric to-tech" style={{ width: `${lessonProgressPct}%` }} />
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-electric to-tech transition-all duration-700"
+              style={{ width: `${lessonProgressPct}%` }}
+            />
           </div>
           <div className="mt-1.5 text-xs text-slate-500">{data.completedLessons.length}/{LESSONS.length} chuyên đề đã hoàn thành</div>
         </div>
 
-        <div className="glass-card p-5">
+        <div className="card-interactive p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>Điểm trung bình bài kiểm tra</span>
-            <Target className="h-4 w-4 text-tech" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-tech/10 text-tech">
+              <Target className="h-4 w-4" />
+            </span>
           </div>
           <div className="mt-2 text-2xl font-extrabold">
             {analytics.avgScore10 !== null ? `${analytics.avgScore10}/10` : "Chưa có"}
@@ -216,10 +248,12 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="glass-card p-5">
+        <div className="card-interactive p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>Số câu hỏi đã hoàn thành</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500">
+              <CheckCircle2 className="h-4 w-4" />
+            </span>
           </div>
           <div className="mt-2 text-2xl font-extrabold">{analytics.totalQuestions}</div>
           <div className="mt-2 text-xs text-slate-500">
@@ -229,10 +263,12 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="glass-card p-5">
+        <div className="card-interactive p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>Chuỗi ngày học liên tiếp</span>
-            <Flame className="h-4 w-4 text-amber-500" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500">
+              <Flame className="h-4 w-4" />
+            </span>
           </div>
           <div className="mt-2 text-2xl font-extrabold">{streak} ngày</div>
           <div className="mt-2 text-xs text-slate-500">
