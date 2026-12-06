@@ -1,15 +1,19 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
+  AlertTriangle,
   Award,
   CheckCircle2,
   ClipboardCheck,
   Clock,
   Flag,
   Flame,
+  Maximize2,
   Play,
+  ShieldAlert,
+  ShieldCheck,
   Shuffle,
   Sparkles,
   Target,
@@ -39,6 +43,7 @@ interface DraftState {
   answers: Record<string, Answer>;
   flagged: string[];
   remainingSec: number;
+  exitViolations?: number;
 }
 
 const CATEGORY_TABS: { id: ExamCategory | "all"; label: string }[] = [
@@ -61,6 +66,45 @@ export default function ExamPage() {
   const [submitted, setSubmitted] = useState(false);
   const [missingNote, setMissingNote] = useState<string[]>([]);
   const [hasDraft, setHasDraft] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [exitViolations, setExitViolations] = useState(0);
+  const wasInFullscreenRef = useRef(false);
+
+  const enterFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch {
+      // Trình duyệt có thể chặn nếu không có thao tác người dùng trực tiếp
+    }
+  };
+
+  const exitFullscreenSafe = () => {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        void document.exitFullscreen().catch(() => {});
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    const onFsChange = () => {
+      const fs = Boolean(document.fullscreenElement);
+      setIsFullscreen(fs);
+      if (fs) {
+        wasInFullscreenRef.current = true;
+      } else if (wasInFullscreenRef.current && activeTitle && !submitted) {
+        wasInFullscreenRef.current = false;
+        setExitViolations((v) => v + 1);
+      }
+    };
+    setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
+  }, [activeTitle, submitted]);
 
   useEffect(() => {
     try {
@@ -81,13 +125,14 @@ export default function ExamPage() {
       answers,
       flagged,
       remainingSec,
+      exitViolations,
     };
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
     } catch {
       // ignore
     }
-  }, [activeTitle, activeFormat, questions, answers, flagged, remainingSec, submitted]);
+  }, [activeTitle, activeFormat, questions, answers, flagged, remainingSec, exitViolations, submitted]);
 
   // Đồng hồ đếm ngược
   useEffect(() => {
@@ -128,6 +173,9 @@ export default function ExamPage() {
     setCurrentIdx(0);
     setRemainingSec(format.durationMin * 60);
     setSubmitted(false);
+    setExitViolations(0);
+    wasInFullscreenRef.current = Boolean(document.fullscreenElement);
+    void enterFullscreen();
   };
 
   const resumeDraft = () => {
@@ -145,7 +193,10 @@ export default function ExamPage() {
       setAnswers(d.answers);
       setFlagged(d.flagged);
       setRemainingSec(d.remainingSec);
+      setExitViolations(d.exitViolations ?? 0);
       setSubmitted(false);
+      wasInFullscreenRef.current = Boolean(document.fullscreenElement);
+      void enterFullscreen();
     } catch {
       // ignore
     }
@@ -154,6 +205,8 @@ export default function ExamPage() {
   const submitExam = () => {
     if (submitted || questions.length === 0) return;
     setSubmitted(true);
+    wasInFullscreenRef.current = false;
+    exitFullscreenSafe();
     try {
       localStorage.removeItem(DRAFT_KEY);
       setHasDraft(false);
@@ -463,6 +516,56 @@ export default function ExamPage() {
 
   return (
     <div className="space-y-5 animate-fadeUp">
+      {/* FULLSCREEN ENFORCEMENT OVERLAY */}
+      {!submitted && !isFullscreen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md">
+          <div className="glass-card w-full max-w-md space-y-4 border-amber-500/40 bg-white p-6 text-center shadow-2xl dark:bg-navy-900">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-500">
+              {exitViolations > 0 ? <ShieldAlert className="h-7 w-7" /> : <Maximize2 className="h-7 w-7" />}
+            </div>
+            <div>
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                {exitViolations > 0
+                  ? "Cảnh báo: Bạn đã thoát toàn màn hình!"
+                  : "Yêu cầu bật chế độ Toàn màn hình"}
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                Để mô phỏng phòng thi nghiêm túc, bạn cần giữ chế độ <strong>Toàn màn hình</strong> trong suốt thời gian làm bài. Mọi lần thoát màn hình (ESC / F11 / thu nhỏ) đều được ghi nhận vào báo cáo.
+              </p>
+            </div>
+
+            <div
+              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold ${
+                exitViolations > 0
+                  ? "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+                  : "bg-slate-100 text-slate-600 dark:bg-navy-800 dark:text-slate-300"
+              }`}
+            >
+              <AlertTriangle className="h-4 w-4" />
+              Số lần vi phạm thoát màn hình: <span className="font-mono text-sm">{exitViolations}</span> lần
+            </div>
+
+            <div className="flex flex-col gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => void enterFullscreen()}
+                className="btn-primary w-full py-3"
+              >
+                <Maximize2 className="h-4 w-4" />
+                Bật toàn màn hình để tiếp tục làm bài
+              </button>
+              <button
+                type="button"
+                onClick={submitExam}
+                className="btn-secondary w-full text-xs text-slate-500"
+              >
+                Kết thúc & Nộp bài ngay
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* EXAM TOP BAR */}
       <div className="glass-card sticky top-2 z-20 flex flex-wrap items-center justify-between gap-3 p-4">
         <div>
@@ -471,7 +574,28 @@ export default function ExamPage() {
             Đã làm {questions.filter((q) => isAnswered(q, answers[q.id])).length}/{questions.length} câu • Tự động lưu tiến trình
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div
+            className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold ${
+              exitViolations > 0
+                ? "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+                : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+            }`}
+            title="Số lần thoát chế độ toàn màn hình khi đang làm bài"
+          >
+            {exitViolations > 0 ? <ShieldAlert className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />}
+            Vi phạm thoát màn hình: <span className="font-mono">{exitViolations}</span>
+          </div>
+          {!submitted && !isFullscreen && (
+            <button
+              type="button"
+              onClick={() => void enterFullscreen()}
+              className="btn-secondary px-3 py-2 text-xs"
+            >
+              <Maximize2 className="h-3.5 w-3.5" />
+              Toàn màn hình
+            </button>
+          )}
           <div
             className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-sm font-extrabold ${
               remainingSec < 300 ? "bg-rose-500/20 text-rose-500" : "bg-electric/15 text-electric-600 dark:text-electric-400"
@@ -511,6 +635,16 @@ export default function ExamPage() {
               </div>
               <div className="text-xs text-slate-500">
                 Tổng điểm phần thi: {result.earned}/{result.maxW} • +50 XP hoàn thành đề thi
+              </div>
+              <div
+                className={`mt-2 inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold ${
+                  exitViolations > 0
+                    ? "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+                    : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                }`}
+              >
+                {exitViolations > 0 ? <ShieldAlert className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />}
+                Báo cáo giám sát: {exitViolations} lần vi phạm thoát màn hình
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
