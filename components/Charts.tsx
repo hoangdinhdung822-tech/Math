@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { TopicStat } from "@/lib/analysis";
 import { TOPIC_META } from "@/lib/data/lessons";
 import type { Lesson } from "@/lib/types";
@@ -106,35 +106,217 @@ export function ProgressLineChart({
   );
 }
 
+const BRANCH_COLORS = [
+  "#2f6bff",
+  "#7c4dff",
+  "#06b6d4",
+  "#f59e0b",
+  "#ec4899",
+  "#10b981",
+];
+
+interface ConnectorPath {
+  d: string;
+  color: string;
+  dashed?: boolean;
+}
+
 export function MindMapView({ mindmap }: { mindmap: Lesson["mindmap"] }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const branchRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const childRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const [paths, setPaths] = useState<ConnectorPath[]>([]);
+  const [svgSize, setSvgSize] = useState({ w: 0, h: 0 });
+
+  const measure = () => {
+    const container = containerRef.current;
+    const rootEl = rootRef.current;
+    if (!container || !rootEl) return;
+
+    const cRect = container.getBoundingClientRect();
+    if (cRect.width === 0 || cRect.height === 0) return;
+
+    const rRect = rootEl.getBoundingClientRect();
+    const rx = rRect.right - cRect.left;
+    const ry = rRect.top + rRect.height / 2 - cRect.top;
+
+    const nextPaths: ConnectorPath[] = [];
+
+    mindmap.branches.forEach((b, bIdx) => {
+      const bEl = branchRefs.current[bIdx];
+      if (!bEl) return;
+      const color = BRANCH_COLORS[bIdx % BRANCH_COLORS.length];
+      const bRect = bEl.getBoundingClientRect();
+      const bxLeft = bRect.left - cRect.left;
+      const bxRight = bRect.right - cRect.left;
+      const by = bRect.top + bRect.height / 2 - cRect.top;
+
+      // Đường cong Bézier từ nút gốc -> nhánh chính
+      const mid1X = rx + (bxLeft - rx) * 0.52;
+      nextPaths.push({
+        d: `M ${rx} ${ry} C ${mid1X} ${ry}, ${mid1X} ${by}, ${bxLeft} ${by}`,
+        color,
+      });
+
+      // Đường cong Bézier từ nhánh chính -> các nhánh con
+      b.children.forEach((_, cIdx) => {
+        const chEl = childRefs.current[`${bIdx}-${cIdx}`];
+        if (!chEl) return;
+        const chRect = chEl.getBoundingClientRect();
+        const cxLeft = chRect.left - cRect.left;
+        const cy = chRect.top + chRect.height / 2 - cRect.top;
+        const mid2X = bxRight + (cxLeft - bxRight) * 0.5;
+        nextPaths.push({
+          d: `M ${bxRight} ${by} C ${mid2X} ${by}, ${mid2X} ${cy}, ${cxLeft} ${cy}`,
+          color,
+          dashed: true,
+        });
+      });
+    });
+
+    setSvgSize({ w: cRect.width, h: cRect.height });
+    setPaths(nextPaths);
+  };
+
+  useLayoutEffect(() => {
+    measure();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mindmap]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(container);
+    window.addEventListener("resize", measure);
+    const t = setTimeout(measure, 80);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+      clearTimeout(t);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mindmap]);
+
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-navy-950/60">
-      <div className="flex flex-col items-center gap-4">
-        <div className="rounded-xl bg-gradient-to-r from-electric to-tech px-5 py-2.5 text-sm font-bold text-white shadow-md">
+    <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-6 dark:border-white/10 dark:bg-navy-950/60">
+      {/* Desktop / Tablet: Sơ đồ cây ngang với đường nối SVG mượt */}
+      <div ref={containerRef} className="relative hidden md:block">
+        {svgSize.w > 0 && (
+          <svg
+            width={svgSize.w}
+            height={svgSize.h}
+            className="pointer-events-none absolute inset-0"
+          >
+            {paths.map((p, idx) => (
+              <path
+                key={idx}
+                d={p.d}
+                fill="none"
+                stroke={p.color}
+                strokeWidth={p.dashed ? 1.75 : 2.5}
+                strokeOpacity={p.dashed ? 0.55 : 0.8}
+                strokeDasharray={p.dashed ? "4 3" : undefined}
+                strokeLinecap="round"
+              />
+            ))}
+          </svg>
+        )}
+
+        <div className="relative z-10 flex items-center gap-8 lg:gap-12">
+          {/* Nút gốc bên trái */}
+          <div className="shrink-0">
+            <div
+              ref={rootRef}
+              className="rounded-2xl bg-gradient-to-br from-electric to-tech px-5 py-3.5 text-center text-sm font-extrabold text-white shadow-lg shadow-electric/25"
+            >
+              {mindmap.root}
+            </div>
+          </div>
+
+          {/* Các hàng nhánh chính -> nhánh con */}
+          <div className="flex flex-1 flex-col gap-4">
+            {mindmap.branches.map((b, bIdx) => {
+              const color = BRANCH_COLORS[bIdx % BRANCH_COLORS.length];
+              return (
+                <div key={bIdx} className="flex items-center gap-6 lg:gap-10">
+                  <div
+                    ref={(el) => {
+                      branchRefs.current[bIdx] = el;
+                    }}
+                    className="w-44 shrink-0 rounded-xl border-2 bg-white px-3.5 py-2.5 text-xs font-bold shadow-sm dark:bg-navy-900/95 lg:w-48 lg:text-sm"
+                    style={{ borderColor: color, color }}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: color }}
+                      />
+                      <span>{b.label}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col gap-2">
+                    {b.children.map((c, cIdx) => (
+                      <div
+                        key={cIdx}
+                        ref={(el) => {
+                          childRefs.current[`${bIdx}-${cIdx}`] = el;
+                        }}
+                        className="w-fit max-w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm dark:border-white/10 dark:bg-navy-900 dark:text-slate-200"
+                      >
+                        {c}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile: Sơ đồ cây dọc với đường nối nhánh */}
+      <div className="space-y-4 md:hidden">
+        <div className="inline-block rounded-xl bg-gradient-to-r from-electric to-tech px-4 py-2 text-sm font-extrabold text-white shadow-md">
           {mindmap.root}
         </div>
-        <div className="grid w-full gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {mindmap.branches.map((b, idx) => (
-            <div
-              key={idx}
-              className="rounded-xl border border-electric/25 bg-white p-3 shadow-sm dark:bg-navy-900/90"
-            >
-              <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-electric-600 dark:text-electric-400">
-                <span className="h-2 w-2 rounded-full bg-tech" />
-                {b.label}
+        <div className="ml-3 space-y-4 border-l-2 border-electric/40 pl-4">
+          {mindmap.branches.map((b, bIdx) => {
+            const color = BRANCH_COLORS[bIdx % BRANCH_COLORS.length];
+            return (
+              <div key={bIdx} className="relative">
+                <span
+                  className="absolute -left-[18px] top-3.5 h-0.5 w-4"
+                  style={{ backgroundColor: color }}
+                />
+                <div
+                  className="inline-flex items-center gap-2 rounded-xl border bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-navy-900"
+                  style={{ borderColor: color, color }}
+                >
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
+                  {b.label}
+                </div>
+                <div
+                  className="ml-3 mt-2 space-y-1.5 border-l-2 pl-3"
+                  style={{ borderColor: `${color}66` }}
+                >
+                  {b.children.map((c, cIdx) => (
+                    <div key={cIdx} className="relative flex items-center">
+                      <span
+                        className="absolute -left-3 h-0.5 w-2.5"
+                        style={{ backgroundColor: `${color}88` }}
+                      />
+                      <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-navy-900 dark:text-slate-200">
+                        {c}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {b.children.map((c, j) => (
-                  <span
-                    key={j}
-                    className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs text-slate-700 dark:bg-navy-800 dark:text-slate-200"
-                  >
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
