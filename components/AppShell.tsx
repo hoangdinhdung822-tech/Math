@@ -140,7 +140,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="bg-gradient-to-r from-electric to-tech bg-clip-text text-lg font-extrabold tracking-tight text-transparent">
                 MATHVERSE AI
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">Ôn thi Toán THPT • Hoàng Đình Dũng – 11A1</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">Hoàng Đình Dũng • THPT Số 1 Phan Đình Phùng</div>
             </div>
           </Link>
 
@@ -253,19 +253,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {/* Top Author Banner — visible immediately on all pages */}
           <div className="border-b border-electric/15 bg-gradient-to-r from-electric/10 via-tech/10 to-electric/10 px-4 py-2 text-center text-xs font-medium text-slate-700 backdrop-blur-sm dark:border-white/10 dark:text-slate-200 sm:px-6 lg:px-8">
             <span className="inline-flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-electric" />
-              Website được phát triển bởi{" "}
-              <strong className="bg-gradient-to-r from-electric to-tech bg-clip-text font-extrabold text-transparent">
-                Hoàng Đình Dũng – 11A1
-              </strong>
-              .
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-electric" />
+              <span>
+                Website được phát triển bởi{" "}
+                <strong className="bg-gradient-to-r from-electric to-tech bg-clip-text font-extrabold text-transparent">
+                  Hoàng Đình Dũng – Học sinh Trường THPT Số 1 Phan Đình Phùng
+                </strong>
+              </span>
             </span>
           </div>
           <main key={pathname} className="animate-fadeUp flex-1 px-4 py-6 sm:px-6 lg:px-8">
             {children}
           </main>
           <footer className="border-t border-slate-200/80 px-4 py-4 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400 sm:px-6 lg:px-8">
-            Website được phát triển bởi <span className="font-semibold text-slate-700 dark:text-slate-200">Hoàng Đình Dũng – 11A1</span>.
+            Website được phát triển bởi{" "}
+            <span className="font-semibold text-slate-700 dark:text-slate-200">
+              Hoàng Đình Dũng – Học sinh Trường THPT Số 1 Phan Đình Phùng
+            </span>
           </footer>
         </div>
       </div>
