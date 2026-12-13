@@ -27,6 +27,7 @@ const TYPE_SHORT: Record<QType, string> = {
 export default function PracticePage() {
   const { allQuestions, data, recordAttempt, toggleFavorite } = useStore();
   const [activeTopic, setActiveTopic] = useState<TopicId | "all">("all");
+  const [gradeFilter, setGradeFilter] = useState<10 | 11 | 12 | "all">("all");
   const [level, setLevel] = useState<Level | "all">("all");
   const [qtype, setQtype] = useState<QType | "all">("all");
   const [onlyRealWorld, setOnlyRealWorld] = useState(false);
@@ -89,6 +90,7 @@ export default function PracticePage() {
         topicId,
         code: meta.code,
         color: meta.color,
+        grade: meta.grade,
         shortName: topicShortName[topicId],
         description: lesson?.short ?? "",
         totalCount: totalInTopic.length,
@@ -99,6 +101,14 @@ export default function PracticePage() {
       };
     });
   }, [allQuestions, allMatchingPool, data.attempts]);
+
+  const visibleTopicCards = useMemo(
+    () =>
+      gradeFilter === "all"
+        ? topicCards
+        : topicCards.filter((c) => c.grade === gradeFilter),
+    [topicCards, gradeFilter]
+  );
 
   useEffect(() => {
     if (!session || submitted) return;
@@ -171,7 +181,7 @@ export default function PracticePage() {
             Luyện tập thông minh
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Chọn từng chuyên đề ôn tập hoặc luyện tổng hợp theo mức độ tư duy và dạng câu hỏi.
+            Chọn từng chuyên đề ôn tập (Lớp 10, 11 và 12) hoặc luyện tổng hợp theo mức độ tư duy và dạng câu hỏi.
           </p>
         </div>
         {session && (
@@ -289,18 +299,31 @@ export default function PracticePage() {
 
           {/* TOPIC CARDS GRID */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-800 dark:text-white">
                 <Layers className="h-4 w-4 text-electric" />
-                Luyện tập theo từng chuyên đề Toán 12
+                Luyện tập theo từng chuyên đề (Lớp 10 – 11 – 12)
               </h2>
-              <span className="text-xs text-slate-500 dark:text-slate-400">
-                {topicCards.length} chuyên đề trọng tâm
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(["all", 12, 11, 10] as const).map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => setGradeFilter(g)}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                      gradeFilter === g
+                        ? "bg-electric text-white"
+                        : "border border-slate-200 bg-white text-slate-600 hover:border-electric/40 dark:border-white/10 dark:bg-navy-900 dark:text-slate-300"
+                    }`}
+                  >
+                    {g === "all" ? `Tất cả (${topicCards.length})` : `Toán ${g}`}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {topicCards.map((card, idx) => {
+              {visibleTopicCards.map((card, idx) => {
                 const disabled = card.matchingCount === 0;
                 return (
                   <Reveal
@@ -330,7 +353,7 @@ export default function PracticePage() {
                               className="text-[11px] font-bold uppercase tracking-wider"
                               style={{ color: card.color }}
                             >
-                              Chuyên đề {card.code}
+                              Lớp {card.grade} • Chuyên đề {card.code}
                             </div>
                             <h3 className="text-sm font-extrabold leading-snug text-slate-900 dark:text-white">
                               {card.shortName}

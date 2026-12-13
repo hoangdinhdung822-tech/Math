@@ -11,8 +11,8 @@ const assert = (cond: boolean, msg: string) => {
   }
 };
 
-// 1. Kiểm tra đủ 6 chuyên đề
-assert(LESSONS.length === 6, `Phải có đúng 6 chuyên đề, hiện có ${LESSONS.length}`);
+// 1. Kiểm tra đủ 10 chuyên đề (Toán 10, 11, 12)
+assert(LESSONS.length === 10, `Phải có đúng 10 chuyên đề, hiện có ${LESSONS.length}`);
 for (const t of TOPIC_ORDER) {
   assert(LESSONS.some((l) => l.topic === t), `Thiếu bài học cho ${t}`);
   assert(QUESTIONS.filter((q) => q.topic === t).length >= 5, `Chuyên đề ${t} có quá ít câu hỏi`);

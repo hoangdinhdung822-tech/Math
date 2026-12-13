@@ -982,6 +982,229 @@ export const QUESTIONS: Question[] = [
     shortAnswer: 4,
     solution: r`$P(K_1\cap K_2)=\dfrac{4}{10}\cdot\dfrac{3}{9}=\dfrac{12}{90}$. $P(K_2)=\dfrac{6}{10}\cdot\dfrac{4}{9}+\dfrac{4}{10}\cdot\dfrac{3}{9}=\dfrac{36}{90}$. Vậy $P(K_1|K_2)=\dfrac{12}{36}=\dfrac13$, suy ra $a+b=1+3=4$.`,
   },
+
+  // ===== G. TOÁN 10: BẤT PHƯƠNG TRÌNH, QUY HOẠCH & HỆ THỨC LƯỢNG =====
+  {
+    id: "G01", topic: "toan10-bpt", kind: "Bất phương trình bậc hai", level: "NB", type: "mcq",
+    text: r`Tập nghiệm của bất phương trình $x^2-5x+6\le0$ là`,
+    options: [r`$[2;3]$`, r`$(2;3)$`, r`$(-\infty;2]\cup[3;+\infty)$`, r`$[1;6]$`], answer: 0,
+    solution: r`Tam thức $x^2-5x+6$ có 2 nghiệm $x=2, x=3$ và hệ số $a=1>0$ nên $x^2-5x+6\le0\Leftrightarrow 2\le x\le3$.`,
+  },
+  {
+    id: "G02", topic: "toan10-bpt", kind: "Dấu tam thức bậc hai", level: "TH", type: "mcq",
+    text: r`Tất cả giá trị thực của tham số $m$ để $x^2-2mx+4>0$ với mọi $x\in\mathbb{R}$ là`,
+    options: [r`$m>2$`, r`$-2<m<2$`, r`$-2\le m\le2$`, r`$m<-2$ hoặc $m>2$`], answer: 1,
+    solution: r`Vì $a=1>0$ nên cần $\Delta'=m^2-4<0\Leftrightarrow -2<m<2$.`,
+    commonError: r`Quên điều kiện nghiêm ngặt $\Delta'<0$ (nếu $=0$ thì tam thức có thể bằng $0$).`,
+  },
+  {
+    id: "G03", topic: "toan10-bpt", kind: "Định lý côsin", level: "TH", type: "mcq",
+    text: r`Tam giác $ABC$ có $AC=6$, $AB=8$ và $\widehat{A}=60^\circ$. Độ dài cạnh $BC$ bằng`,
+    options: [r`$2\sqrt{37}$`, r`$10$`, r`$2\sqrt{13}$`, r`$52$`], answer: 2,
+    solution: r`Theo định lý côsin: $BC^2=6^2+8^2-2\cdot6\cdot8\cdot\cos60^\circ=36+64-48=52\Rightarrow BC=2\sqrt{13}$.`,
+  },
+  {
+    id: "G04", topic: "toan10-bpt", kind: "Ứng dụng thực tế: công thức Heron", level: "VD", type: "mcq",
+    text: r`Một mảnh đất hình tam giác có độ dài ba cạnh lần lượt là $13$ m, $14$ m và $15$ m. Diện tích của mảnh đất đó bằng`,
+    options: [r`$84\text{ m}^2$`, r`$91\text{ m}^2$`, r`$78\text{ m}^2$`, r`$105\text{ m}^2$`], answer: 0,
+    solution: r`Nửa chu vi $p=\dfrac{13+14+15}{2}=21$. Theo Heron: $S=\sqrt{21(21-13)(21-14)(21-15)}=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$ ($\text{m}^2$).`,
+  },
+  {
+    id: "G05", topic: "toan10-bpt", kind: "Quy hoạch tuyến tính", level: "VD", type: "short",
+    text: r`Tìm giá trị lớn nhất của biểu thức $F=3x+2y$ với $(x;y)$ thỏa mãn hệ bất phương trình $\begin{cases}x\ge0,\ y\ge0\\x+y\le4\\x\le3\end{cases}$.`,
+    shortAnswer: 11,
+    solution: r`Miền nghiệm là tứ giác có các đỉnh $O(0;0)$, $A(3;0)$, $B(3;1)$, $C(0;4)$. Tính giá trị: $F(0;0)=0$, $F(3;0)=9$, $F(3;1)=11$, $F(0;4)=8$. Vậy $F_{\max}=11$.`,
+  },
+  {
+    id: "G06", topic: "toan10-bpt", kind: "Ứng dụng thực tế: đo chiều cao bằng hệ thức lượng", level: "VDC", type: "short",
+    text: r`Để đo chiều cao $h$ của một tòa tháp, người ta đứng tại hai điểm $A$ và $B$ thẳng hàng hướng về chân tháp (cách nhau $20$ m) đo được góc nâng lên đỉnh tháp lần lượt là $30^\circ$ và $60^\circ$. Tính giá trị $h^2$.`,
+    shortAnswer: 300,
+    solution: r`Gọi $H$ là chân tháp. Ta có $BH=\dfrac{h}{\tan60^\circ}=\dfrac{h}{\sqrt3}$ và $AH=\dfrac{h}{\tan30^\circ}=h\sqrt3$. Do $AH-BH=20\Rightarrow h\left(\sqrt3-\dfrac{1}{\sqrt3}\right)=20\Rightarrow \dfrac{2h}{\sqrt3}=20\Rightarrow h=10\sqrt3$. Vậy $h^2=300$.`,
+  },
+  {
+    id: "G07", topic: "toan10-bpt", kind: "Bất phương trình bậc hai", level: "VD", type: "tf",
+    text: r`Cho bất phương trình $x^2-4x+3\le0$. Xét các mệnh đề:`,
+    statements: [
+      { text: r`Tam thức $x^2-4x+3$ có hai nghiệm là $x=1$ và $x=3$.`, truth: true },
+      { text: r`Tập nghiệm của bất phương trình là $S=[1;3]$.`, truth: true },
+      { text: r`Bất phương trình có đúng $3$ nghiệm nguyên.`, truth: true },
+      { text: r`Giá trị $x=0$ là một nghiệm của bất phương trình.`, truth: false },
+    ],
+    solution: r`a), b), c) đều đúng (nghiệm nguyên là $1,2,3$). d) Thay $x=0$: $3\le0$ vô lý: Sai.`,
+  },
+  {
+    id: "G08", topic: "toan10-bpt", kind: "Ứng dụng thực tế: tối ưu sản xuất (Quy hoạch)", level: "VDC", type: "short",
+    text: r`Một xưởng sản xuất $x$ chiếc bàn và $y$ chiếc ghế mỗi ngày ($x,y\ge0$). Mỗi bàn cần $2$ giờ gia công, mỗi ghế cần $1$ giờ (tối đa $8$ giờ/ngày); tổng số sản phẩm không vượt quá $5$. Biết mỗi bàn lãi $400$ nghìn đồng, mỗi ghế lãi $300$ nghìn đồng. Tiền lãi lớn nhất mỗi ngày bằng bao nhiêu nghìn đồng?`,
+    shortAnswer: 1800,
+    solution: r`Hệ ràng buộc: $x\ge0,y\ge0,2x+y\le8,x+y\le5$. Các đỉnh miền nghiệm: $(0;0)$, $(4;0)$, $(3;2)$, $(0;5)$. Lãi $L=400x+300y$: tại $(3;2)$ đạt $400\cdot3+300\cdot2=1800$ (nghìn đồng).`,
+  },
+
+  // ===== H. TOÁN 10: TỌA ĐỘ OXY & XÁC SUẤT CỔ ĐIỂN =====
+  {
+    id: "H01", topic: "toan10-oxy", kind: "Phương trình đường thẳng Oxy", level: "NB", type: "mcq",
+    text: r`Trong mặt phẳng $Oxy$, đường thẳng $\Delta:3x-4y+5=0$ có một vectơ pháp tuyến là`,
+    options: [r`$(3;-4)$`, r`$(4;3)$`, r`$(3;4)$`, r`$(-4;5)$`], answer: 0,
+    solution: r`Đường thẳng $ax+by+c=0$ có VTPT $(a;b)=(3;-4)$.`,
+  },
+  {
+    id: "H02", topic: "toan10-oxy", kind: "Khoảng cách trong Oxy", level: "TH", type: "mcq",
+    text: r`Khoảng cách từ điểm $M(1;2)$ đến đường thẳng $\Delta:3x+4y-1=0$ bằng`,
+    options: ["1", "2", "10", "5"], answer: 1,
+    solution: r`$d(M,\Delta)=\dfrac{|3\cdot1+4\cdot2-1|}{\sqrt{3^2+4^2}}=\dfrac{10}{5}=2$.`,
+  },
+  {
+    id: "H03", topic: "toan10-oxy", kind: "Phương trình đường tròn Oxy", level: "TH", type: "mcq",
+    text: r`Đường tròn $(C):(x-2)^2+(y+3)^2=16$ có tâm $I$ và bán kính $R$ là`,
+    options: [r`$I(-2;3),\ R=4$`, r`$I(2;-3),\ R=16$`, r`$I(2;-3),\ R=4$`, r`$I(2;3),\ R=4$`], answer: 2,
+    solution: r`Tâm $I(2;-3)$ và $R=\sqrt{16}=4$.`,
+  },
+  {
+    id: "H04", topic: "toan10-oxy", kind: "Tổ hợp cơ bản", level: "NB", type: "mcq",
+    text: r`Số cách chọn $3$ học sinh từ một tổ gồm $10$ học sinh để đi trực nhật là`,
+    options: ["120", "720", "30", "1000"], answer: 0,
+    solution: r`Chọn không phân biệt thứ tự: $C_{10}^3=\dfrac{10\cdot9\cdot8}{6}=120$.`,
+  },
+  {
+    id: "H05", topic: "toan10-oxy", kind: "Ứng dụng thực tế: chỉnh hợp", level: "VD", type: "mcq",
+    text: r`Từ các chữ số $\{1;2;3;4;5\}$, có thể lập được bao nhiêu mã khóa gồm $3$ chữ số đôi một khác nhau?`,
+    options: ["125", "60", "10", "15"], answer: 1,
+    solution: r`Chọn $3$ chữ số có sắp xếp thứ tự từ $5$ chữ số: $A_5^3=5\cdot4\cdot3=60$.`,
+  },
+  {
+    id: "H06", topic: "toan10-oxy", kind: "Xác suất cổ điển", level: "VD", type: "tf",
+    text: r`Một hộp có $6$ bi đỏ và $4$ bi xanh. Lấy ngẫu nhiên đồng thời $3$ viên bi. Xét các mệnh đề:`,
+    statements: [
+      { text: r`Số phần tử không gian mẫu là $n(\Omega)=120$.`, truth: true },
+      { text: r`Số cách lấy được $3$ bi đều màu đỏ là $20$.`, truth: true },
+      { text: r`Xác suất để $3$ viên bi lấy ra cùng màu bằng $0{,}2$.`, truth: true },
+      { text: r`Xác suất để có ít nhất $1$ bi xanh nhỏ hơn $0{,}8$.`, truth: false },
+    ],
+    solution: r`a) $C_{10}^3=120$: Đúng. b) $C_6^3=20$: Đúng. c) $\dfrac{C_6^3+C_4^3}{120}=\dfrac{24}{120}=0{,}2$: Đúng. d) $P=1-\dfrac{20}{120}=\dfrac56\approx0{,}833>0{,}8$: Sai.`,
+  },
+  {
+    id: "H07", topic: "toan10-oxy", kind: "Xác suất cổ điển", level: "VD", type: "short",
+    text: r`Gieo đồng thời hai con xúc xắc cân đối. Xác suất để tổng số chấm trên hai mặt bằng $7$ là $\dfrac{a}{b}$ (phân số tối giản). Tính $a+b$.`,
+    shortAnswer: 7,
+    solution: r`$n(\Omega)=36$. Các cặp tổng bằng $7$: $(1;6),(2;5),(3;4),(4;3),(5;2),(6;1)$ gồm $6$ cặp. $P=\dfrac{6}{36}=\dfrac16$, nên $a+b=1+6=7$.`,
+  },
+  {
+    id: "H08", topic: "toan10-oxy", kind: "Bài toán đếm & xác suất", level: "VDC", type: "short",
+    text: r`Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Xác suất để số được chọn chia hết cho $5$ bằng bao nhiêu? (viết dạng số thập phân)`,
+    shortAnswer: 0.2,
+    solution: r`Có $90$ số tự nhiên có $2$ chữ số (từ $10$ đến $99$). Các số chia hết cho $5$ là $10;15;\dots;95$ gồm $\dfrac{95-10}{5}+1=18$ số. Vậy $P=\dfrac{18}{90}=0{,}2$.`,
+  },
+
+  // ===== I. TOÁN 11: LƯỢNG GIÁC, CẤP SỐ & MŨ – LOGARIT =====
+  {
+    id: "I01", topic: "toan11-luong-cap", kind: "Cấp số cộng", level: "NB", type: "mcq",
+    text: r`Cho cấp số cộng $(u_n)$ có $u_1=2$ và công sai $d=3$. Giá trị của $u_5$ bằng`,
+    options: ["14", "17", "11", "162"], answer: 0,
+    solution: r`$u_5=u_1+4d=2+4\cdot3=14$.`,
+  },
+  {
+    id: "I02", topic: "toan11-luong-cap", kind: "Cấp số nhân", level: "TH", type: "mcq",
+    text: r`Cho cấp số nhân $(u_n)$ có $u_1=3$ và công bội $q=2$. Tổng $5$ số hạng đầu tiên $S_5$ bằng`,
+    options: ["48", "93", "96", "45"], answer: 1,
+    solution: r`$S_5=u_1\dfrac{q^5-1}{q-1}=3\cdot\dfrac{32-1}{2-1}=93$.`,
+  },
+  {
+    id: "I03", topic: "toan11-luong-cap", kind: "Phương trình logarit", level: "NB", type: "mcq",
+    text: r`Nghiệm của phương trình $\log_2(x-1)=3$ là`,
+    options: [r`$x=7$`, r`$x=10$`, r`$x=9$`, r`$x=8$`], answer: 2,
+    solution: r`Điều kiện $x>1$. $\log_2(x-1)=3\Leftrightarrow x-1=2^3=8\Leftrightarrow x=9$ (nhận).`,
+  },
+  {
+    id: "I04", topic: "toan11-luong-cap", kind: "Bất phương trình logarit", level: "TH", type: "mcq",
+    text: r`Tập nghiệm của bất phương trình $\log_{0{,}5}(x-1)>-2$ là`,
+    options: [r`$(1;5)$`, r`$(5;+\infty)$`, r`$(-\infty;5)$`, r`$(1;3)$`], answer: 0,
+    solution: r`Do cơ số $0{,}5\in(0;1)$ nên đổi chiều: $0<x-1<(0{,}5)^{-2}=4\Leftrightarrow 1<x<5$.`,
+    commonError: r`Quên điều kiện $x-1>0$ hoặc quên đổi chiều khi cơ số nhỏ hơn $1$.`,
+  },
+  {
+    id: "I05", topic: "toan11-luong-cap", kind: "Ứng dụng thực tế: lãi kép ngân hàng", level: "VD", type: "mcq",
+    text: r`Một người gửi $100$ triệu đồng tiết kiệm với lãi suất $6\%$/năm theo thể thức lãi kép. Sau $5$ năm, tổng số tiền nhận được gần nhất với giá trị nào sau đây?`,
+    options: ["130,00 triệu đồng", "133,82 triệu đồng", "126,25 triệu đồng", "140,26 triệu đồng"], answer: 1,
+    solution: r`$T_5=100(1+0{,}06)^5\approx 133{,}82$ (triệu đồng).`,
+  },
+  {
+    id: "I06", topic: "toan11-luong-cap", kind: "Phương trình lượng giác", level: "VD", type: "tf",
+    text: r`Cho phương trình lượng giác $\sin x=\dfrac12$. Xét tính đúng sai của các mệnh đề sau:`,
+    statements: [
+      { text: r`Phương trình tương đương $\sin x=\sin\dfrac{\pi}{6}$.`, truth: true },
+      { text: r`Phương trình có hai họ nghiệm $x=\dfrac{\pi}{6}+k2\pi$ và $x=\dfrac{5\pi}{6}+k2\pi$ ($k\in\mathbb{Z}$).`, truth: true },
+      { text: r`Trên đoạn $[0;2\pi]$, phương trình có đúng $2$ nghiệm.`, truth: true },
+      { text: r`Nghiệm dương nhỏ nhất của phương trình là $x=\dfrac{\pi}{3}$.`, truth: false },
+    ],
+    solution: r`a), b), c) đúng. d) Nghiệm dương nhỏ nhất là $\dfrac{\pi}{6}\neq\dfrac{\pi}{3}$: Sai.`,
+  },
+  {
+    id: "I07", topic: "toan11-luong-cap", kind: "Ứng dụng thực tế: cấp số cộng", level: "VD", type: "short",
+    text: r`Một rạp hát có $10$ hàng ghế, hàng đầu tiên có $15$ ghế, mỗi hàng sau nhiều hơn hàng ngay trước đó $2$ ghế. Tổng số ghế trong rạp bằng bao nhiêu?`,
+    shortAnswer: 240,
+    solution: r`Số ghế mỗi hàng lập thành CSC với $u_1=15$, $d=2$, $n=10$. Tổng $S_{10}=\dfrac{10}{2}(2\cdot15+9\cdot2)=5\cdot48=240$ (ghế).`,
+  },
+  {
+    id: "I08", topic: "toan11-luong-cap", kind: "Ứng dụng thực tế: logarit & độ pH", level: "VDC", type: "short",
+    text: r`Độ pH của dung dịch được tính theo công thức $\text{pH}=-\log_{10}[H^+]$. Nếu nồng độ ion $[H^+]$ tăng lên $100$ lần thì độ pH của dung dịch giảm đi bao nhiêu đơn vị?`,
+    shortAnswer: 2,
+    solution: r`$\text{pH}_{\text{mới}}=-\log_{10}(100[H^+])=-\log_{10}[H^+]-\log_{10}100=\text{pH}_{\text{cũ}}-2$. Vậy độ pH giảm đi $2$ đơn vị.`,
+  },
+
+  // ===== K. TOÁN 11: QUAN HỆ VUÔNG GÓC & THỂ TÍCH ĐA DIỆN =====
+  {
+    id: "K01", topic: "toan11-kg", kind: "Thể tích khối chóp", level: "NB", type: "mcq",
+    text: r`Một khối chóp có diện tích đáy $B=12$ và chiều cao $h=5$. Thể tích của khối chóp đó bằng`,
+    options: ["20", "60", "30", "15"], answer: 0,
+    solution: r`$V=\dfrac13 B\cdot h=\dfrac13\cdot12\cdot5=20$.`,
+    commonError: r`Quên hệ số $\dfrac13$ (ra $60$ là thể tích khối lăng trụ).`,
+  },
+  {
+    id: "K02", topic: "toan11-kg", kind: "Thể tích khối lăng trụ", level: "TH", type: "mcq",
+    text: r`Khối lăng trụ đứng có đáy là tam giác đều cạnh $2$ và chiều cao $h=4$. Thể tích của khối lăng trụ đó bằng`,
+    options: [r`$\dfrac{4\sqrt3}{3}$`, r`$4\sqrt3$`, r`$8\sqrt3$`, r`$2\sqrt3$`], answer: 1,
+    solution: r`Diện tích đáy $B=\dfrac{2^2\sqrt3}{4}=\sqrt3$. Thể tích $V=B\cdot h=4\sqrt3$.`,
+  },
+  {
+    id: "K03", topic: "toan11-kg", kind: "Góc giữa đường thẳng và mặt phẳng", level: "TH", type: "mcq",
+    text: r`Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, cạnh bên $SA\perp(ABCD)$ và $SA=a\sqrt2$. Góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ bằng`,
+    options: [r`$30^\circ$`, r`$45^\circ$`, r`$60^\circ$`, r`$90^\circ$`], answer: 1,
+    solution: r`Hình chiếu của $SC$ lên $(ABCD)$ là $AC=a\sqrt2$. Trong tam giác vuông $SAC$, $\tan\widehat{SCA}=\dfrac{SA}{AC}=\dfrac{a\sqrt2}{a\sqrt2}=1\Rightarrow\widehat{SCA}=45^\circ$.`,
+  },
+  {
+    id: "K04", topic: "toan11-kg", kind: "Ứng dụng thực tế: thể tích mái nhà", level: "VD", type: "mcq",
+    text: r`Một mái nhà dạng hình chóp tứ giác đều có đáy hình vuông cạnh $6$ m và chiều cao $4$ m. Thể tích phần không gian bên dưới mái nhà bằng`,
+    options: [r`$48\text{ m}^3$`, r`$144\text{ m}^3$`, r`$72\text{ m}^3$`, r`$36\text{ m}^3$`], answer: 0,
+    solution: r`$V=\dfrac13 B\cdot h=\dfrac13\cdot6^2\cdot4=48$ ($\text{m}^3$).`,
+  },
+  {
+    id: "K05", topic: "toan11-kg", kind: "Ứng dụng thực tế: thể tích chóp cụt đều", level: "VD", type: "short",
+    text: r`Một chậu cây hình chóp cụt tứ giác đều có chiều cao $30$ cm, đáy dưới là hình vuông cạnh $20$ cm và đáy trên là hình vuông cạnh $40$ cm. Thể tích của chậu cây bằng bao nhiêu $\text{dm}^3$?`,
+    shortAnswer: 28,
+    solution: r`Đổi đơn vị: $h=3$ dm, đáy dưới cạnh $2$ dm ($B_1=4\text{ dm}^2$), đáy trên cạnh $4$ dm ($B_2=16\text{ dm}^2$). Thể tích $V=\dfrac{h}{3}(B_1+\sqrt{B_1B_2}+B_2)=\dfrac33(4+\sqrt{64}+16)=28$ ($\text{dm}^3$).`,
+  },
+  {
+    id: "K06", topic: "toan11-kg", kind: "Quan hệ vuông góc trong không gian", level: "VD", type: "tf",
+    text: r`Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $2$, $SA\perp(ABCD)$ và $SA=2$. Xét các mệnh đề:`,
+    statements: [
+      { text: r`$BC\perp(SAB)$.`, truth: true },
+      { text: r`$BD\perp(SAC)$.`, truth: true },
+      { text: r`Thể tích khối chóp $S.ABCD$ bằng $\dfrac83$.`, truth: true },
+      { text: r`Khoảng cách từ $A$ đến mặt phẳng $(SBC)$ bằng $2$.`, truth: false },
+    ],
+    solution: r`a) $BC\perp AB, BC\perp SA\Rightarrow BC\perp(SAB)$: Đúng. b) $BD\perp AC, BD\perp SA\Rightarrow BD\perp(SAC)$: Đúng. c) $V=\frac13\cdot4\cdot2=\frac83$: Đúng. d) $d(A,(SBC))=\frac{SA\cdot AB}{\sqrt{SA^2+AB^2}}=\frac{4}{2\sqrt2}=\sqrt2\neq2$: Sai.`,
+  },
+  {
+    id: "K07", topic: "toan11-kg", kind: "Khoảng cách từ điểm đến mặt phẳng", level: "VDC", type: "short",
+    text: r`Cho hình chóp $S.ABC$ có đáy $ABC$ vuông tại $B$ với $AB=3$, $BC=4$, $SA\perp(ABC)$ và $SA=4$. Khoảng cách từ $A$ đến mặt phẳng $(SBC)$ bằng bao nhiêu? (viết dạng số thập phân)`,
+    shortAnswer: 2.4,
+    solution: r`Vì $BC\perp AB$ và $BC\perp SA\Rightarrow BC\perp(SAB)$, do đó khoảng cách từ $A$ đến $(SBC)$ chính là đường cao $AH$ trong tam giác vuông $SAB$: $\dfrac{1}{AH^2}=\dfrac{1}{SA^2}+\dfrac{1}{AB^2}\Rightarrow AH=\dfrac{4\cdot3}{5}=2{,}4$.`,
+  },
+  {
+    id: "K08", topic: "toan11-kg", kind: "Ứng dụng thực tế: góc nhị diện kim tự tháp", level: "VDC", type: "short",
+    text: r`Một mô hình kim tự tháp dạng hình chóp tứ giác đều có cạnh đáy $6$ m, mỗi mặt bên tạo với mặt đáy một góc nhị diện bằng $45^\circ$. Thể tích của mô hình kim tự tháp đó bằng bao nhiêu $\text{m}^3$?`,
+    shortAnswer: 36,
+    solution: r`Gọi $O$ là tâm đáy, $M$ là trung điểm một cạnh đáy $\Rightarrow OM=3$ m. Góc nhị diện giữa mặt bên và đáy là $\widehat{SMO}=45^\circ\Rightarrow$ chiều cao $SO=OM\tan45^\circ=3$ m. Thể tích $V=\dfrac13\cdot6^2\cdot3=36$ ($\text{m}^3$).`,
+  },
 ];
 
 export function getQuestion(id: string, extra: Question[] = []): Question | undefined {

@@ -1,4 +1,14 @@
-export type TopicId = "ks-ham" | "oxyz-vecto" | "so-dac-trung" | "nguyen-ham-tp" | "oxyz-pt" | "xs-dk";
+export type TopicId =
+  | "ks-ham"
+  | "oxyz-vecto"
+  | "so-dac-trung"
+  | "nguyen-ham-tp"
+  | "oxyz-pt"
+  | "xs-dk"
+  | "toan10-bpt"
+  | "toan10-oxy"
+  | "toan11-luong-cap"
+  | "toan11-kg";
 export type Level = "NB" | "TH" | "VD" | "VDC";
 export type QType = "mcq" | "tf" | "short";
 

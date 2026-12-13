@@ -23,6 +23,7 @@ function LibraryContent() {
   const [selected, setSelected] = useState<TopicId>(
     LESSONS.some((l) => l.topic === initialTopic) ? initialTopic : "ks-ham"
   );
+  const [gradeFilter, setGradeFilter] = useState<10 | 11 | 12 | "all">("all");
   const [query, setQuery] = useState("");
   const [practiceAns, setPracticeAns] = useState<Record<string, Answer>>({});
   const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
@@ -31,11 +32,12 @@ function LibraryContent() {
 
   const filteredLessons = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return LESSONS;
-    return LESSONS.filter((l) =>
-      JSON.stringify(l).toLowerCase().includes(q)
-    );
-  }, [query]);
+    return LESSONS.filter((l) => {
+      if (gradeFilter !== "all" && TOPIC_META[l.topic].grade !== gradeFilter) return false;
+      if (!q) return true;
+      return JSON.stringify(l).toLowerCase().includes(q);
+    });
+  }, [query, gradeFilter]);
 
   const lesson = LESSONS.find((l) => l.topic === selected) ?? LESSONS[0];
   const isDone = data.completedLessons.includes(lesson.topic);
@@ -48,9 +50,9 @@ function LibraryContent() {
     <div className="space-y-6 animate-fadeUp">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">Thư viện kiến thức Toán 12</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">Thư viện kiến thức Toán THPT (10 – 11 – 12)</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Hệ thống hóa đầy đủ 6 chuyên đề theo Chương trình GDPT 2018 hiện hành.
+            Hệ thống hóa đầy đủ {LESSONS.length} chuyên đề trọng tâm ôn thi Tốt nghiệp theo Chương trình GDPT 2018.
           </p>
         </div>
         <div className="relative w-full sm:w-72">
@@ -63,6 +65,24 @@ function LibraryContent() {
             className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-electric dark:border-white/10 dark:bg-navy-900"
           />
         </div>
+      </div>
+
+      {/* GRADE FILTER */}
+      <div className="flex flex-wrap gap-2">
+        {(["all", 12, 11, 10] as const).map((g) => (
+          <button
+            key={g}
+            type="button"
+            onClick={() => setGradeFilter(g)}
+            className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+              gradeFilter === g
+                ? "bg-gradient-to-r from-electric to-tech text-white shadow-sm"
+                : "border border-slate-200 bg-white text-slate-600 hover:border-electric/40 dark:border-white/10 dark:bg-navy-900 dark:text-slate-300"
+            }`}
+          >
+            {g === "all" ? `Tất cả (${LESSONS.length})` : `Toán ${g}`}
+          </button>
+        ))}
       </div>
 
       {/* TOPIC TABS */}
@@ -91,7 +111,12 @@ function LibraryContent() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="truncate text-sm font-bold">{l.title}</span>
-                  {done && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />}
+                  <div className="flex shrink-0 items-center gap-1">
+                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:bg-navy-800 dark:text-slate-300">
+                      Lớp {meta.grade}
+                    </span>
+                    {done && <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
+                  </div>
                 </div>
                 <p className="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{l.short}</p>
               </div>

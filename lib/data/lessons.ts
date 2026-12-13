@@ -586,18 +586,290 @@ export const LESSONS: Lesson[] = [
       r`Phép "biết rằng..." chính là điều kiện, đứng sau dấu $|$.`,
     ],
   },
+  {
+    topic: "toan10-bpt",
+    title: "Tập hợp, Bất phương trình & Hệ thức lượng (Toán 10)",
+    short: "Bất phương trình bậc hai, quy hoạch tuyến tính, định lý sin/côsin và diện tích tam giác.",
+    summary: [
+      r`Xét dấu tam thức bậc hai $f(x)=ax^2+bx+c$ dựa vào $\Delta$ và dấu của $a$ ("trong trái, ngoài cùng").`,
+      r`Hệ bất phương trình bậc nhất hai ẩn mô tả miền nghiệm đa giác; GTLN–GTNN của hàm mục tiêu $F=mx+ny$ đạt tại một trong các đỉnh của miền nghiệm.`,
+      r`Hệ thức lượng trong tam giác (định lý côsin, định lý sin, công thức Heron) là công cụ cốt lõi giải bài toán đo đạc thực tế.`,
+    ],
+    definitions: [
+      { term: "Tam thức bậc hai", text: r`$f(x)=ax^2+bx+c$ ($a\neq0$). Nếu $\Delta<0$ thì $f(x)$ luôn cùng dấu với $a$; nếu có 2 nghiệm $x_1<x_2$ thì trong khoảng $(x_1;x_2)$ trái dấu $a$, ngoài khoảng cùng dấu $a$.` },
+      { term: "Miền nghiệm hệ BPT", text: r`Giao của các nửa mặt phẳng nghiệm từng BPT bậc nhất hai ẩn $ax+by\le c$.` },
+      { term: "Định lý côsin & sin", text: r`$a^2=b^2+c^2-2bc\cos A$ và $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$.` },
+    ],
+    formulas: [
+      { name: "Định lý côsin", latex: r`a^2 = b^2 + c^2 - 2bc\cos A` },
+      { name: "Định lý sin", latex: r`\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R` },
+      { name: "Diện tích tam giác", latex: r`S = \frac{1}{2}bc\sin A = \sqrt{p(p-a)(p-b)(p-c)}\quad\left(p=\frac{a+b+c}{2}\right)` },
+      { name: "Dấu tam thức bậc hai", latex: r`\Delta < 0 \Rightarrow a\cdot f(x) > 0\ \forall x\in\mathbb{R}` },
+    ],
+    mindmap: {
+      root: "Toán 10: BPT & Tam giác",
+      branches: [
+        {
+          label: "Tam thức bậc hai",
+          children: [
+            r`$\Delta<0$: luôn cùng dấu $a$`,
+            r`$\Delta>0$: trong trái, ngoài cùng`,
+            r`Điều kiện $ax^2+bx+c\ge0\ \forall x$: $a>0,\ \Delta\le0$`,
+          ],
+        },
+        {
+          label: "Quy hoạch tuyến tính",
+          children: [
+            r`Vẽ miền nghiệm đa giác`,
+            r`Tìm tọa độ các đỉnh`,
+            r`Thử $F=mx+ny$ tại các đỉnh`,
+          ],
+        },
+        {
+          label: "Hệ thức lượng",
+          children: [
+            r`Côsin: $a^2=b^2+c^2-2bc\cos A$`,
+            r`Sin: $\frac{a}{\sin A}=2R$`,
+            r`Diện tích: $S=\frac12 bc\sin A$, Heron`,
+          ],
+        },
+      ],
+    },
+    types: [
+      {
+        name: "Bài toán tối ưu bằng hệ bất phương trình",
+        method: [r`Đặt ẩn $x, y\ge0$, lập hệ BPT ràng buộc từ đề bài.`, r`Xác định các đỉnh của miền nghiệm đa giác.`, r`Tính hàm mục tiêu $F(x;y)$ tại từng đỉnh để chọn GTLN/GTNN.`],
+        exampleProblem: r`Tìm giá trị lớn nhất của $F=3x+2y$ trên miền $x\ge0,\ y\ge0,\ x+y\le4,\ x\le3$.`,
+        exampleSolution: [r`Các đỉnh miền nghiệm: $(0;0)$, $(3;0)$, $(3;1)$, $(0;4)$.`, r`Thử $F$: $F(0;0)=0$, $F(3;0)=9$, $F(3;1)=11$, $F(0;4)=8$.`, r`Vậy $F_{\max}=11$ tại $(3;1)$.`],
+      },
+      {
+        name: "Đo đạc thực tế bằng hệ thức lượng",
+        method: [r`Vẽ hình mô tả tam giác với các góc và cạnh đã biết.`, r`Dùng định lý sin hoặc côsin tính cạnh/góc cần tìm.`],
+        exampleProblem: r`Tam giác $ABC$ có $b=6$, $c=8$, $\widehat{A}=60^\circ$. Tính cạnh $a$.`,
+        exampleSolution: [r`$a^2=6^2+8^2-2\cdot6\cdot8\cos60^\circ=36+64-48=52\Rightarrow a=2\sqrt{13}$.`],
+      },
+    ],
+    mistakes: [
+      r`Quên đổi chiều bất đẳng thức khi nhân hoặc chia hai vế cho số âm.`,
+      r`Trong bài toán quy hoạch tuyến tính, quên điều kiện $x\ge0, y\ge0$ (sản phẩm không âm).`,
+    ],
+    tips: [
+      r`Khi $\Delta>0$, tam thức $ax^2+bx+c$ trái dấu với $a$ ở giữa hai nghiệm.`,
+    ],
+  },
+  {
+    topic: "toan10-oxy",
+    title: "Tọa độ Oxy & Xác suất cổ điển (Toán 10)",
+    short: "Đường thẳng, đường tròn trong Oxy, quy tắc đếm, chỉnh hợp – tổ hợp và xác suất cổ điển.",
+    summary: [
+      r`Đường thẳng $ax+by+c=0$ có VTPT $\vec n=(a;b)$; khoảng cách từ $M(x_0;y_0)$ đến $\Delta$ là $\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$.`,
+      r`Quy tắc cộng (các phương án rời nhau), quy tắc nhân (các bước liên tiếp), chỉnh hợp $A_n^k$ (có thứ tự) và tổ hợp $C_n^k$ (không thứ tự).`,
+      r`Xác suất cổ điển của biến cố $A$ là $P(A)=\dfrac{n(A)}{n(\Omega)}$.`,
+    ],
+    definitions: [
+      { term: "Chỉnh hợp & Tổ hợp", text: r`$A_n^k=\dfrac{n!}{(n-k)!}$ (chọn $k$ phần tử **có thứ tự**); $C_n^k=\dfrac{n!}{k!(n-k)!}$ (chọn $k$ phần tử **không thứ tự**).` },
+      { term: "Xác suất cổ điển", text: r`Trong không gian mẫu đồng khả năng $\Omega$: $P(A)=\dfrac{n(A)}{n(\Omega)}$ và $P(\overline A)=1-P(A)$.` },
+    ],
+    formulas: [
+      { name: "Khoảng cách trong Oxy", latex: r`d(M,\Delta)=\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}` },
+      { name: "Đường tròn tâm I(a;b)", latex: r`(x-a)^2+(y-b)^2=R^2` },
+      { name: "Chỉnh hợp và Tổ hợp", latex: r`A_n^k=\frac{n!}{(n-k)!};\quad C_n^k=\frac{n!}{k!(n-k)!}` },
+      { name: "Xác suất cổ điển", latex: r`P(A)=\frac{n(A)}{n(\Omega)}` },
+    ],
+    mindmap: {
+      root: "Toán 10: Oxy & Tổ hợp",
+      branches: [
+        {
+          label: "Hình học Oxy",
+          children: [
+            r`Đường thẳng: $ax+by+c=0$, VTPT $(a;b)$`,
+            r`Khoảng cách $d(M,\Delta)=\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$`,
+            r`Đường tròn: $(x-a)^2+(y-b)^2=R^2$`,
+          ],
+        },
+        {
+          label: "Quy tắc đếm",
+          children: [
+            r`Quy tắc cộng: phương án độc lập`,
+            r`Quy tắc nhân: công đoạn liên tiếp`,
+            r`$A_n^k$ có thứ tự; $C_n^k$ không thứ tự`,
+          ],
+        },
+        {
+          label: "Xác suất cổ điển",
+          children: [
+            r`$P(A)=\frac{n(A)}{n(\Omega)}$`,
+            r`Biến cố đối: $P(\overline A)=1-P(A)$`,
+          ],
+        },
+      ],
+    },
+    types: [
+      {
+        name: "Đếm và tính xác suất cổ điển",
+        method: [r`Tính số phần tử không gian mẫu $n(\Omega)$.`, r`Đếm $n(A)$ trực tiếp hoặc qua biến cố đối $\overline A$.`],
+        exampleProblem: r`Từ $6$ nam và $4$ nữ, chọn ngẫu nhiên $3$ người. Tính xác suất chọn được ít nhất $1$ nữ.`,
+        exampleSolution: [r`$n(\Omega)=C_{10}^3=120$. Biến cố đối (chỉ có nam): $C_6^3=20$.`, r`$P=1-\dfrac{20}{120}=\dfrac{5}{6}$.`],
+      },
+    ],
+    mistakes: [
+      r`Nhầm lẫn giữa chỉnh hợp $A_n^k$ (có phân biệt thứ tự) và tổ hợp $C_n^k$ (không phân biệt thứ tự).`,
+    ],
+    tips: [
+      r`Gặp từ khóa "ít nhất 1..." hãy ưu tiên tính qua biến cố đối $\overline A$.`,
+    ],
+  },
+  {
+    topic: "toan11-luong-cap",
+    title: "Lượng giác, Cấp số & Mũ – Logarit (Toán 11)",
+    short: "Phương trình lượng giác, cấp số cộng/nhân, lũy thừa, mũ và logarit.",
+    summary: [
+      r`Cấp số cộng: $u_n=u_1+(n-1)d$, $S_n=\dfrac{n(u_1+u_n)}{2}$. Cấp số nhân: $u_n=u_1q^{n-1}$, $S_n=u_1\dfrac{1-q^n}{1-q}$ ($q\neq1$).`,
+      r`Logarit: $\log_a b=c\Leftrightarrow a^c=b$ ($0<a\neq1,\ b>0$).`,
+      r`Khi giải bất phương trình mũ/logarit $a^{f(x)}>a^{g(x)}$ hoặc $\log_a f(x)>\log_a g(x)$: giữ chiều nếu $a>1$, **đổi chiều** nếu $0<a<1$.`,
+    ],
+    definitions: [
+      { term: "Cấp số cộng & nhân", text: r`CSC có công sai $d=u_{n+1}-u_n$; CSN có công bội $q=\dfrac{u_{n+1}}{u_n}$.` },
+      { term: "Logarit", text: r`Với $a>0, a\neq1, b>0$: $\log_a(bc)=\log_ab+\log_ac$, $\log_a b^\alpha=\alpha\log_a b$, $\log_{a^\beta}b=\frac1\beta\log_a b$.` },
+    ],
+    formulas: [
+      { name: "Cấp số cộng", latex: r`u_n=u_1+(n-1)d;\quad S_n=\frac{n(2u_1+(n-1)d)}{2}` },
+      { name: "Cấp số nhân", latex: r`u_n=u_1q^{n-1};\quad S_n=u_1\frac{1-q^n}{1-q}\ (q\neq1)` },
+      { name: "Công thức lãi kép", latex: r`T_n = T_0(1+r)^n` },
+      { name: "PT & BPT Logarit", latex: r`\log_a f(x)=\log_a g(x)\Leftrightarrow f(x)=g(x)>0` },
+    ],
+    mindmap: {
+      root: "Toán 11: Lượng giác – Cấp số – Mũ Log",
+      branches: [
+        {
+          label: "Lượng giác",
+          children: [
+            r`$\sin x=\sin\alpha\Leftrightarrow x=\alpha+k2\pi$ hoặc $\pi-\alpha+k2\pi$`,
+            r`$\cos x=\cos\alpha\Leftrightarrow x=\pm\alpha+k2\pi$`,
+          ],
+        },
+        {
+          label: "Cấp số cộng & nhân",
+          children: [
+            r`CSC: $u_n=u_1+(n-1)d$`,
+            r`CSN: $u_n=u_1q^{n-1}$, lãi kép $T_0(1+r)^n$`,
+          ],
+        },
+        {
+          label: "Mũ & Logarit",
+          children: [
+            r`Điều kiện $\log_a f(x)$: $f(x)>0,\ 0<a\neq1$`,
+            r`$a>1$: giữ chiều; $0<a<1$: đổi chiều BPT`,
+            r`Đạo hàm: $(e^x)'=e^x$, $(\ln x)'=\frac1x$`,
+          ],
+        },
+      ],
+    },
+    types: [
+      {
+        name: "Bài toán thực tế lãi kép & tăng trưởng",
+        method: [r`Áp dụng $T_n=T_0(1+r)^n$ hoặc $N(t)=N_0 e^{kt}$.`, r`Lấy $\log$ hai vế để tìm thời gian $n$ hoặc $t$.`],
+        exampleProblem: r`Gửi $100$ triệu lãi suất $6\%$/năm theo lãi kép. Sau $5$ năm số tiền thu được gần nhất là bao nhiêu?`,
+        exampleSolution: [r`$T_5=100(1+0{,}06)^5\approx 133{,}82$ triệu đồng.`],
+      },
+    ],
+    mistakes: [
+      r`Quên điều kiện $f(x)>0$ khi giải phương trình/bất phương trình logarit.`,
+      r`Quên đổi chiều bất phương trình khi cơ số $0<a<1$ (như $\log_{0,5}x>2$).`,
+    ],
+    tips: [
+      r`Với bài toán lãi kép, nhớ đổi lãi suất $r$ về cùng chu kỳ tính với số kỳ $n$.`,
+    ],
+  },
+  {
+    topic: "toan11-kg",
+    title: "Quan hệ vuông góc & Thể tích khối đa diện (Toán 11)",
+    short: "Vuông góc đường–mặt, góc nhị diện, khoảng cách và thể tích khối chóp, lăng trụ.",
+    summary: [
+      r`Đường thẳng $d\perp(P)$ nếu $d$ vuông góc với hai đường thẳng cắt nhau nằm trong $(P)$.`,
+      r`Thể tích khối chóp $V=\dfrac13 B\cdot h$; thể tích khối lăng trụ $V=B\cdot h$.`,
+      r`Góc nhị diện $[P, d, Q]$ đo bằng góc phẳng nhị diện tạo bởi hai tia nằm trong $(P),(Q)$ và cùng vuông góc với cạnh $d$.`,
+    ],
+    definitions: [
+      { term: "Đường vuông góc mặt", text: r`$d\perp(P)\Leftrightarrow d$ vuông góc với mọi đường thẳng nằm trong $(P)$ (chỉ cần kiểm tra 2 đường cắt nhau).` },
+      { term: "Góc giữa đường và mặt", text: r`Là góc giữa đường thẳng $d$ và hình chiếu vuông góc $d'$ của nó lên $(P)$.` },
+    ],
+    formulas: [
+      { name: "Thể tích khối chóp", latex: r`V_{\text{chóp}} = \frac{1}{3}B\cdot h` },
+      { name: "Thể tích khối lăng trụ", latex: r`V_{\text{lăng trụ}} = B\cdot h` },
+      { name: "Thể tích chóp cụt đều", latex: r`V = \frac{h}{3}\left(B_1 + \sqrt{B_1B_2} + B_2\right)` },
+      { name: "Độ dài đường cao đều", latex: r`\text{Tam giác đều cạnh }a:\ h=\frac{a\sqrt3}{2},\ S=\frac{a^2\sqrt3}{4}` },
+    ],
+    mindmap: {
+      root: "Toán 11: Hình không gian",
+      branches: [
+        {
+          label: "Quan hệ vuông góc",
+          children: [
+            r`$d\perp a,\ d\perp b\ (a\cap b\subset(P))\Rightarrow d\perp(P)$`,
+            r`Định lý 3 đường vuông góc`,
+          ],
+        },
+        {
+          label: "Góc & Khoảng cách",
+          children: [
+            r`Góc $(d,(P))$: góc giữa $d$ và hình chiếu $d'$`,
+            r`Góc nhị diện $[P,d,Q]$`,
+            r`Khoảng cách từ điểm đến mặt phẳng`,
+          ],
+        },
+        {
+          label: "Thể tích đa diện",
+          children: [
+            r`Khối chóp: $V=\frac13 B\cdot h$`,
+            r`Khối lăng trụ: $V=B\cdot h$`,
+            r`Chóp cụt đều: $V=\frac{h}{3}(B_1+\sqrt{B_1B_2}+B_2)$`,
+          ],
+        },
+      ],
+    },
+    types: [
+      {
+        name: "Tính thể tích khối chóp & lăng trụ",
+        method: [r`Xác định diện tích đáy $B$.`, r`Tìm chân đường cao $H$ để tính chiều cao $h=SH$.`, r`Áp dụng $V=\frac13 B\cdot h$ (chóp) hoặc $V=B\cdot h$ (lăng trụ).`],
+        exampleProblem: r`Hình chóp $S.ABCD$ có đáy vuông cạnh $a=3$, $SA\perp(ABCD)$ và $SA=4$. Tính thể tích $V$.`,
+        exampleSolution: [r`$B=3^2=9$, $h=SA=4$. Vậy $V=\dfrac13\cdot9\cdot4=12$.`],
+      },
+    ],
+    mistakes: [
+      r`Quên hệ số $\dfrac{1}{3}$ khi tính thể tích khối chóp (nhầm với lăng trụ).`,
+    ],
+    tips: [
+      r`Với chóp tam giác hoặc tứ diện có cạnh vuông góc đáy, có thể gắn hệ trục $Oxyz$ để kiểm tra lại kết quả rất nhanh.`,
+    ],
+  },
 ];
 
-export const TOPIC_META: Record<TopicId, { code: string; color: string }> = {
-  "ks-ham": { code: "A", color: "#2f6bff" },
-  "oxyz-vecto": { code: "B", color: "#7c4dff" },
-  "so-dac-trung": { code: "C", color: "#06b6d4" },
-  "nguyen-ham-tp": { code: "D", color: "#f59e0b" },
-  "oxyz-pt": { code: "E", color: "#ec4899" },
-  "xs-dk": { code: "F", color: "#10b981" },
+export const TOPIC_META: Record<TopicId, { code: string; color: string; grade: 10 | 11 | 12 }> = {
+  "toan10-bpt": { code: "G", color: "#ef4444", grade: 10 },
+  "toan10-oxy": { code: "H", color: "#f97316", grade: 10 },
+  "toan11-luong-cap": { code: "I", color: "#14b8a6", grade: 11 },
+  "toan11-kg": { code: "K", color: "#6366f1", grade: 11 },
+  "ks-ham": { code: "A", color: "#2f6bff", grade: 12 },
+  "oxyz-vecto": { code: "B", color: "#7c4dff", grade: 12 },
+  "so-dac-trung": { code: "C", color: "#06b6d4", grade: 12 },
+  "nguyen-ham-tp": { code: "D", color: "#f59e0b", grade: 12 },
+  "oxyz-pt": { code: "E", color: "#ec4899", grade: 12 },
+  "xs-dk": { code: "F", color: "#10b981", grade: 12 },
 };
 
-export const TOPIC_ORDER: TopicId[] = ["ks-ham", "oxyz-vecto", "so-dac-trung", "nguyen-ham-tp", "oxyz-pt", "xs-dk"];
+export const TOPIC_ORDER: TopicId[] = [
+  "ks-ham",
+  "oxyz-vecto",
+  "so-dac-trung",
+  "nguyen-ham-tp",
+  "oxyz-pt",
+  "xs-dk",
+  "toan10-bpt",
+  "toan10-oxy",
+  "toan11-luong-cap",
+  "toan11-kg",
+];
 export const topicTitle = (id: TopicId) => LESSONS.find((l) => l.topic === id)!.title;
 export const topicShortName: Record<TopicId, string> = {
   "ks-ham": "Khảo sát hàm số",
@@ -606,4 +878,8 @@ export const topicShortName: Record<TopicId, string> = {
   "nguyen-ham-tp": "Nguyên hàm – Tích phân",
   "oxyz-pt": "PT mặt phẳng, đường thẳng, mặt cầu",
   "xs-dk": "Xác suất có điều kiện",
+  "toan10-bpt": "BPT, Quy hoạch & Hệ thức lượng (10)",
+  "toan10-oxy": "Tọa độ Oxy & Xác suất cổ điển (10)",
+  "toan11-luong-cap": "Lượng giác, Cấp số & Mũ–Log (11)",
+  "toan11-kg": "Vuông góc & Thể tích đa diện (11)",
 };

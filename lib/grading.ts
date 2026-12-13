@@ -7,7 +7,7 @@ export interface BuildExamOptions {
 }
 
 const REAL_WORLD_REGEX =
-  /thực tế|tối ưu|doanh thu|lợi nhuận|chi phí|vận tốc|quãng đường|chuyển động|gia tốc|radar|flycam|wi-fi|máy bay|bể|hộp|cổng|biển quảng cáo|nhà máy|dây chuyền|bệnh|xét nghiệm|phòng khám|nông sản|thời tiết|kẹt xe|vận động viên|nhân viên|bóng đèn|căn phòng|đường ống|vi khuẩn|thuốc/i;
+  /thực tế|tối ưu|doanh thu|lợi nhuận|chi phí|vận tốc|quãng đường|chuyển động|gia tốc|radar|flycam|wi-fi|máy bay|bể|hộp|cổng|biển quảng cáo|nhà máy|dây chuyền|bệnh|xét nghiệm|phòng khám|nông sản|thời tiết|kẹt xe|vận động viên|nhân viên|bóng đèn|căn phòng|đường ống|vi khuẩn|thuốc|lãi kép|rạp hát|kim tự tháp|chậu cây|mái nhà|mảnh đất|tòa tháp|độ pH|mã khóa|quy hoạch/i;
 
 export function isRealWorldQuestion(q: Question): boolean {
   return REAL_WORLD_REGEX.test(q.kind) || REAL_WORLD_REGEX.test(q.text);

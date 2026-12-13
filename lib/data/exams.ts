@@ -232,6 +232,20 @@ export const EXAM_PRESETS: ExamPreset[] = [
     format: FORMAT_50_MIN,
     options: { preferLevels: ["NB", "TH"] },
   },
+  {
+    id: "de-10-11",
+    code: "10-11",
+    category: "sprint",
+    badge: "Nền tảng 10 & 11",
+    badgeColor: "#6366f1",
+    title: "Đề Tổng ôn Kiến thức Lớp 10 & Lớp 11",
+    description: "100% câu hỏi trọng tâm thi Tốt nghiệp thuộc chương trình Lớp 10 & 11: quy hoạch tuyến tính, xác suất cổ điển, cấp số, mũ–logarit, thể tích đa diện.",
+    difficultyLabel: "Toán 10 & 11",
+    highlights: ["16 câu • 50 phút", "Full Toán 10 & 11"],
+    seed: 1011,
+    format: FORMAT_50_MIN,
+    options: { topics: ["toan10-bpt", "toan10-oxy", "toan11-luong-cap", "toan11-kg"] },
+  },
 ];
 
 export function findExamFormatById(id?: string): ExamFormat {

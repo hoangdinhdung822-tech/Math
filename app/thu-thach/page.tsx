@@ -199,7 +199,7 @@ export default function ChallengePage() {
               <div>
                 <RotateCw className="mb-3 h-8 w-8 text-tech" />
                 <h2 className="text-base font-bold">Vòng quay câu hỏi</h2>
-                <p className="mt-1 text-xs text-slate-500">Quay chọn ngẫu nhiên 1 trong 6 chuyên đề và giải nhanh nhận XP.</p>
+                <p className="mt-1 text-xs text-slate-500">Quay chọn ngẫu nhiên 1 trong {TOPIC_ORDER.length} chuyên đề (10–11–12) và giải nhanh nhận XP.</p>
               </div>
               <button type="button" onClick={() => setMode("wheel")} className="btn-primary mt-4 w-full text-xs">
                 Quay ngay

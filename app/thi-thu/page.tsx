@@ -456,7 +456,7 @@ export default function ExamPage() {
               </span>
               <h2 className="mt-3 text-base font-extrabold">Tạo đề ngẫu nhiên từ ngân hàng</h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                Hệ thống tự động trộn đều 111+ câu hỏi từ cả 6 chuyên đề theo đúng cấu trúc 22 câu – 90 phút, không bao giờ trùng lặp nhàm chán.
+                Hệ thống tự động trộn đều {allQuestions.length}+ câu hỏi từ cả {Object.keys(topicShortName).length} chuyên đề (Toán 10, 11 và 12) theo đúng cấu trúc 22 câu – 90 phút.
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-navy-800 dark:text-slate-300">
