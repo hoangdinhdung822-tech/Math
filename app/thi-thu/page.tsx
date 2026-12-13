@@ -31,6 +31,7 @@ import {
 import type { Answer, Question } from "@/lib/types";
 import { useStore } from "@/lib/store";
 import { QuestionCard } from "@/components/QuestionCard";
+import { Reveal } from "@/components/Motion";
 import { topicShortName } from "@/lib/data/lessons";
 import { EXAM_PRESETS, findExamFormatById, type ExamCategory } from "@/lib/data/exams";
 
@@ -368,13 +369,14 @@ export default function ExamPage() {
 
         {/* EXAM PRESETS GRID */}
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {visiblePresets.map((preset) => {
+          {visiblePresets.map((preset, idx) => {
             const best = bestScoreByTitle.get(preset.title);
             const totalQ = preset.format.parts.reduce((s, p) => s + p.count, 0);
             return (
-              <div
+              <Reveal
                 key={preset.id}
-                className="glass-card relative flex flex-col justify-between overflow-hidden p-5 transition duration-200 hover:-translate-y-0.5 hover:border-electric/50 hover:shadow-md"
+                delay={idx * 45}
+                className="card-interactive relative flex flex-col justify-between overflow-hidden p-5"
               >
                 <div
                   className="absolute inset-x-0 top-0 h-1"
@@ -440,7 +442,7 @@ export default function ExamPage() {
                   <Play className="h-4 w-4" />
                   Bắt đầu thi ({preset.format.durationMin} phút)
                 </button>
-              </div>
+              </Reveal>
             );
           })}
 

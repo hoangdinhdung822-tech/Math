@@ -16,6 +16,7 @@ import { LESSONS, TOPIC_META, TOPIC_ORDER, topicShortName } from "@/lib/data/les
 import { gradeAnswer, isAnswered, isRealWorldQuestion, shuffle, weightOf } from "@/lib/grading";
 import { useStore } from "@/lib/store";
 import { QuestionCard } from "@/components/QuestionCard";
+import { Reveal } from "@/components/Motion";
 
 const TYPE_SHORT: Record<QType, string> = {
   mcq: "TN",
@@ -299,15 +300,14 @@ export default function PracticePage() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {topicCards.map((card) => {
+              {topicCards.map((card, idx) => {
                 const disabled = card.matchingCount === 0;
                 return (
-                  <div
+                  <Reveal
                     key={card.topicId}
-                    className={`glass-card group relative flex flex-col justify-between overflow-hidden p-5 transition duration-200 ${
-                      disabled
-                        ? "opacity-60"
-                        : "hover:-translate-y-0.5 hover:border-electric/50 hover:shadow-md"
+                    delay={idx * 55}
+                    className={`card-interactive group relative flex flex-col justify-between overflow-hidden p-5 ${
+                      disabled ? "opacity-60" : ""
                     }`}
                   >
                     {/* Top color accent bar */}
@@ -399,7 +399,7 @@ export default function PracticePage() {
                         Luyện ngay
                       </button>
                     </div>
-                  </div>
+                  </Reveal>
                 );
               })}
             </div>

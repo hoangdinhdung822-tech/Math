@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { MathText } from "@/components/MathText";
+import { TypingDots } from "@/components/Motion";
 import type { HintLevel, TutorAction } from "@/lib/ai/systemPrompt";
 import { recognizeTextFromImage } from "@/lib/ai/imageOcr";
 
@@ -243,7 +244,7 @@ function TutorContent() {
             data.aiHistory.map((m) => (
               <div
                 key={m.id}
-                className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
+                className={`animate-fadeUp flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
                   className={`max-w-[90%] rounded-2xl p-4 text-sm sm:max-w-[82%] ${
@@ -280,9 +281,8 @@ function TutorContent() {
             ))
           )}
           {loading && (
-            <div className="flex items-center gap-2 text-xs text-electric">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              AI đang phân tích đề bài và kiểm chứng lời giải...
+            <div className="animate-fadeUp pt-1">
+              <TypingDots label="Trợ lý Toán 12 đang phân tích đề bài và kiểm chứng lời giải..." />
             </div>
           )}
         </div>

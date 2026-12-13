@@ -8,16 +8,22 @@ import type { Lesson } from "@/lib/types";
 import { MathText } from "@/components/MathText";
 
 export function TopicCompetencyChart({ stats }: { stats: TopicStat[] }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setMounted(true), 60);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <div className="space-y-3">
-      {stats.map((s) => {
+      {stats.map((s, idx) => {
         const color = TOPIC_META[s.topic].color;
         return (
           <div key={s.topic} className="space-y-1">
             <div className="flex items-center justify-between text-xs sm:text-sm">
-              <span className="font-medium text-slate-700 dark:text-slate-200 truncate pr-2">
+              <span className="truncate pr-2 font-medium text-slate-700 dark:text-slate-200">
                 <span
-                  className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-md text-[11px] font-bold text-white"
+                  className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-md text-[11px] font-bold text-white shadow-sm"
                   style={{ backgroundColor: color }}
                 >
                   {TOPIC_META[s.topic].code}
@@ -28,11 +34,12 @@ export function TopicCompetencyChart({ stats }: { stats: TopicStat[] }) {
                 {s.hasData ? `${s.accuracy}% (${s.attempted} câu)` : "Chưa có dữ liệu"}
               </span>
             </div>
-            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-navy-800">
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/90 dark:bg-navy-800">
               <div
-                className="h-full rounded-full transition-all duration-700"
+                className="h-full rounded-full transition-all duration-700 ease-out"
                 style={{
-                  width: s.hasData ? `${Math.max(4, s.accuracy)}%` : "0%",
+                  width: mounted && s.hasData ? `${Math.max(4, s.accuracy)}%` : "0%",
+                  transitionDelay: `${idx * 70}ms`,
                   backgroundColor: color,
                 }}
               />
@@ -91,9 +98,19 @@ export function ProgressLineChart({
             </g>
           );
         })}
-        {pts.length > 1 && <path d={pathD} fill="none" stroke="url(#lineGrad)" strokeWidth="3" strokeLinecap="round" />}
+        {pts.length > 1 && (
+          <path
+            d={pathD}
+            fill="none"
+            stroke="url(#lineGrad)"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeDasharray="1000"
+            className="animate-lineDraw"
+          />
+        )}
         {pts.map((p, i) => (
-          <g key={i}>
+          <g key={i} className="animate-pop" style={{ animationDelay: `${i * 75}ms` }}>
             <circle cx={p.x} cy={p.y} r="5" fill="#2f6bff" stroke="#fff" strokeWidth="2" />
             <text x={p.x} y={p.y - 10} textAnchor="middle" fontSize="10" fontWeight="600" fill="currentColor" className="text-slate-700 dark:text-slate-200">
               {p.score10}

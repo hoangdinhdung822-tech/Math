@@ -21,6 +21,7 @@ import { useStore } from "@/lib/store";
 import { computeAnalytics } from "@/lib/analysis";
 import { LESSONS, topicShortName } from "@/lib/data/lessons";
 import { TopicCompetencyChart } from "@/components/Charts";
+import { CountUp, Reveal } from "@/components/Motion";
 
 function useCountdown(targetIso: string) {
   const [now, setNow] = useState<number>(() => Date.now());
@@ -91,40 +92,42 @@ export default function DashboardPage() {
       <section className="animate-gradientMove relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-800 to-electric-600 bg-[length:200%_200%] p-6 text-white shadow-2xl shadow-electric/20 sm:p-8">
         <div className="animate-floatSlow pointer-events-none absolute -right-12 -top-12 h-72 w-72 rounded-full bg-tech/35 blur-3xl" />
         <div className="animate-floatSlow pointer-events-none absolute -bottom-16 left-1/4 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl [animation-delay:4s]" />
-        {/* Floating decorative math glyphs */}
-        <span className="animate-float pointer-events-none absolute right-1/3 top-6 hidden select-none font-serif text-3xl font-bold text-white/10 lg:block">
-          ∫
+        {/* Floating decorative math formulas & geometric shapes */}
+        <span className="animate-float pointer-events-none absolute right-[28%] top-6 hidden select-none font-serif text-lg font-semibold text-white/15 lg:block">
+          f&apos;(x) = 0
         </span>
-        <span className="animate-float pointer-events-none absolute bottom-6 right-1/4 hidden select-none font-serif text-2xl font-bold text-white/10 [animation-delay:2s] lg:block">
-          ∑
+        <span className="animate-float pointer-events-none absolute bottom-6 right-[22%] hidden select-none font-serif text-base font-semibold text-white/15 [animation-delay:2s] lg:block">
+          ∫ f(x)dx
         </span>
-        <span className="animate-float pointer-events-none absolute left-1/2 top-1/2 hidden select-none font-serif text-2xl font-bold text-white/10 [animation-delay:3.5s] lg:block">
-          π
+        <span className="animate-float pointer-events-none absolute left-[48%] top-1/2 hidden select-none font-serif text-base font-semibold text-white/15 [animation-delay:3.5s] lg:block">
+          P(A|B)
         </span>
+        <div className="animate-floatSlow pointer-events-none absolute right-12 bottom-6 hidden h-16 w-16 rounded-2xl border border-white/10 rotate-12 lg:block" />
+        <div className="animate-float pointer-events-none absolute left-1/3 -top-4 hidden h-12 w-12 rounded-full border border-white/10 lg:block" />
 
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/15 px-3.5 py-1 text-xs font-semibold backdrop-blur-md">
+            <div className="animate-fadeUp inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/15 px-3.5 py-1 text-xs font-semibold backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-300" />
               Hội thi STEM: Sáng tạo cùng AI • Toán 12 THPT
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
+            <h1 className="animate-fadeUp text-2xl font-extrabold tracking-tight [animation-delay:80ms] sm:text-3xl lg:text-4xl">
               Xin chào, {user ? user.name : "bạn học sinh lớp 12"}!
             </h1>
-            <p className="text-sm leading-relaxed text-blue-100/90 sm:text-base">
+            <p className="animate-fadeUp text-sm leading-relaxed text-blue-100/90 [animation-delay:160ms] sm:text-base">
               Chào mừng đến với <strong className="text-white">MATHVERSE AI</strong> — nền tảng ôn thi tốt nghiệp THPT thông minh giúp bạn hiểu bản chất Toán học, phát hiện lỗ hổng kiến thức và tối ưu lộ trình học cá nhân hóa.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="animate-fadeUp flex flex-wrap gap-3 pt-1 [animation-delay:240ms]">
               <Link href="/gia-su" className="btn-primary bg-white !text-navy-900 shadow-lg shadow-black/20 hover:bg-blue-50">
                 <Bot className="h-4 w-4" />
                 Hỏi AI Gia sư ngay
               </Link>
               <Link
                 href="/thi-thu"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:scale-[0.98]"
+                className="group inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:scale-[0.98]"
               >
                 Vào phòng thi thử
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
@@ -214,14 +217,16 @@ export default function DashboardPage() {
 
       {/* 4 KPI CARDS (100% REAL USER DATA) */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="card-interactive p-5">
+        <Reveal delay={0} className="card-interactive p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>Tiến độ ôn tập lý thuyết</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-electric/10 text-electric">
               <BookOpen className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-2 text-2xl font-extrabold">{lessonProgressPct}%</div>
+          <div className="mt-2 text-2xl font-extrabold">
+            <CountUp value={lessonProgressPct} suffix="%" />
+          </div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-navy-800">
             <div
               className="h-full rounded-full bg-gradient-to-r from-electric to-tech transition-all duration-700"
@@ -229,9 +234,9 @@ export default function DashboardPage() {
             />
           </div>
           <div className="mt-1.5 text-xs text-slate-500">{data.completedLessons.length}/{LESSONS.length} chuyên đề đã hoàn thành</div>
-        </div>
+        </Reveal>
 
-        <div className="card-interactive p-5">
+        <Reveal delay={70} className="card-interactive p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>Điểm trung bình bài kiểm tra</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-tech/10 text-tech">
@@ -239,46 +244,55 @@ export default function DashboardPage() {
             </span>
           </div>
           <div className="mt-2 text-2xl font-extrabold">
-            {analytics.avgScore10 !== null ? `${analytics.avgScore10}/10` : "Chưa có"}
+            {analytics.avgScore10 !== null ? (
+              <CountUp value={analytics.avgScore10} decimals={1} suffix="/10" />
+            ) : (
+              "Chưa có"
+            )}
           </div>
           <div className="mt-2 text-xs text-slate-500">
             {analytics.totalAttempts > 0
               ? `Tính trên ${analytics.totalAttempts} lượt làm bài thực tế`
               : "Làm bài luyện tập hoặc thi thử để ghi nhận"}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="card-interactive p-5">
+        <Reveal delay={140} className="card-interactive p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>Số câu hỏi đã hoàn thành</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500">
               <CheckCircle2 className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-2 text-2xl font-extrabold">{analytics.totalQuestions}</div>
+          <div className="mt-2 text-2xl font-extrabold">
+            <CountUp value={analytics.totalQuestions} />
+          </div>
           <div className="mt-2 text-xs text-slate-500">
             {analytics.accuracyPct !== null
               ? `Tỉ lệ chính xác: ${analytics.accuracyPct}%`
               : "Chưa có câu hỏi nào được hoàn thành"}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="card-interactive p-5">
+        <Reveal delay={210} className="card-interactive p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>Chuỗi ngày học liên tiếp</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500">
               <Flame className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-2 text-2xl font-extrabold">{streak} ngày</div>
+          <div className="mt-2 text-2xl font-extrabold">
+            <CountUp value={streak} suffix=" ngày" />
+          </div>
           <div className="mt-2 text-xs text-slate-500">
             {streak > 0 ? "Tiếp tục duy trì mỗi ngày nhé!" : "Học hôm nay để bắt đầu chuỗi ngày mới"}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* MAIN GRID: COMPETENCY CHART + SUGGESTION & TASKS */}
-      <section className="grid gap-6 lg:grid-cols-3">
+      <Reveal delay={80}>
+        <section className="grid gap-6 lg:grid-cols-3">
         <div className="glass-card p-6 lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <div>
@@ -360,6 +374,7 @@ export default function DashboardPage() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 }

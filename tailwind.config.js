@@ -40,6 +40,10 @@ module.exports = {
           "0%, 100%": { backgroundPosition: "0% 50%" },
           "50%": { backgroundPosition: "100% 50%" },
         },
+        lineDraw: {
+          from: { strokeDashoffset: "1000" },
+          to: { strokeDashoffset: "0" },
+        },
       },
       animation: {
         float: "float 6s ease-in-out infinite",
@@ -49,6 +53,7 @@ module.exports = {
         slideInLeft: "slideInLeft .3s cubic-bezier(0.16, 1, 0.3, 1) both",
         shimmer: "shimmer 3s linear infinite",
         gradientMove: "gradientMove 8s ease infinite",
+        lineDraw: "lineDraw 1.1s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },

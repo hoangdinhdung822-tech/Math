@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -40,6 +40,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { theme, toggleTheme, user, data, streak, level } = useStore();
   const [open, setOpen] = useState(false);
   const [offline, setOffline] = useState(false);
+  const orb1Ref = useRef<HTMLDivElement>(null);
+  const orb2Ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const update = () => setOffline(!navigator.onLine);
@@ -52,13 +54,41 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  // Subtle GPU-only scroll parallax on ambient background orbs
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (orb1Ref.current) {
+          orb1Ref.current.style.transform = `translate3d(0, ${y * 0.08}px, 0)`;
+        }
+        if (orb2Ref.current) {
+          orb2Ref.current.style.transform = `translate3d(0, ${-y * 0.06}px, 0)`;
+        }
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100">
-      {/* Background decorative mesh + math grid */}
+      {/* Background decorative mesh + math grid with subtle scroll parallax */}
       <div className="bg-math-grid pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="animate-floatSlow absolute -left-24 -top-24 h-96 w-96 rounded-full bg-electric/15 blur-3xl dark:bg-electric/25" />
-        <div className="animate-floatSlow absolute right-0 top-1/3 h-[28rem] w-[28rem] rounded-full bg-tech/15 blur-3xl [animation-delay:3s] dark:bg-tech/20" />
-        <div className="animate-floatSlow absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl [animation-delay:6s] dark:bg-cyan-500/10" />
+        <div
+          ref={orb1Ref}
+          className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-electric/12 blur-3xl transition-transform duration-150 ease-out dark:bg-electric/20"
+        />
+        <div
+          ref={orb2Ref}
+          className="absolute right-0 top-1/3 h-[28rem] w-[28rem] rounded-full bg-tech/12 blur-3xl transition-transform duration-150 ease-out dark:bg-tech/18"
+        />
+        <div className="animate-floatSlow absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl dark:bg-cyan-500/10" />
       </div>
 
       {/* Offline Banner */}

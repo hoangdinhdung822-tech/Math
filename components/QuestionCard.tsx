@@ -42,7 +42,7 @@ export function QuestionCard({
     : (question.statements ?? []).map(() => null);
 
   return (
-    <div className="glass-card p-5 transition">
+    <div className="glass-card animate-fadeUp p-5 hover:border-electric/35">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {index !== undefined && (

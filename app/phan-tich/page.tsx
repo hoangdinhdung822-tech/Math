@@ -7,6 +7,7 @@ import { useStore } from "@/lib/store";
 import { computeAnalytics } from "@/lib/analysis";
 import { ProgressLineChart, TopicCompetencyChart } from "@/components/Charts";
 import { MathText } from "@/components/MathText";
+import { CountUp, Reveal } from "@/components/Motion";
 
 export default function AnalyticsPage() {
   const { data } = useStore();
@@ -111,32 +112,34 @@ export default function AnalyticsPage() {
 
       {/* KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="glass-card p-4">
+        <Reveal delay={0} className="card-interactive p-4">
           <div className="text-xs text-slate-500">Tổng số câu đã giải</div>
-          <div className="mt-1 text-2xl font-extrabold">{analytics.totalQuestions}</div>
-        </div>
-        <div className="glass-card p-4">
+          <div className="mt-1 text-2xl font-extrabold">
+            <CountUp value={analytics.totalQuestions} />
+          </div>
+        </Reveal>
+        <Reveal delay={60} className="card-interactive p-4">
           <div className="text-xs text-slate-500">Tỉ lệ chính xác</div>
           <div className="mt-1 text-2xl font-extrabold text-electric">
-            {analytics.accuracyPct !== null ? `${analytics.accuracyPct}%` : "—"}
+            {analytics.accuracyPct !== null ? <CountUp value={analytics.accuracyPct} suffix="%" /> : "—"}
           </div>
-        </div>
-        <div className="glass-card p-4">
+        </Reveal>
+        <Reveal delay={120} className="card-interactive p-4">
           <div className="flex items-center gap-1 text-xs text-slate-500">
             <Clock className="h-3.5 w-3.5" /> Thời gian TB / câu
           </div>
           <div className="mt-1 text-2xl font-extrabold">
-            {analytics.avgTimePerQuestionSec !== null ? `${analytics.avgTimePerQuestionSec}s` : "—"}
+            {analytics.avgTimePerQuestionSec !== null ? <CountUp value={analytics.avgTimePerQuestionSec} suffix="s" /> : "—"}
           </div>
-        </div>
-        <div className="glass-card p-4">
+        </Reveal>
+        <Reveal delay={180} className="card-interactive p-4">
           <div className="flex items-center gap-1 text-xs text-slate-500">
             <TrendingUp className="h-3.5 w-3.5" /> Điểm TB thang 10
           </div>
           <div className="mt-1 text-2xl font-extrabold text-tech">
-            {analytics.avgScore10 !== null ? analytics.avgScore10 : "—"}
+            {analytics.avgScore10 !== null ? <CountUp value={analytics.avgScore10} decimals={1} /> : "—"}
           </div>
-        </div>
+        </Reveal>
       </div>
 
       {/* CHARTS */}
